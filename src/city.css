@@ -174,6 +174,15 @@ html, body { overscroll-behavior: none; }
 .start-tagline { margin: 0 0 22px; font-family: 'Nunito Sans', var(--font); font-weight: 800; font-size: clamp(1.05rem, 2.6vw, 1.6rem); color: #fff; text-shadow: 2px 2px 0 var(--line), 0 0 12px rgba(0, 0, 0, 0.5); animation: cw-rise2 0.6s 0.5s ease-out both; }
 .start-play { font-family: 'Nunito Sans', var(--font); font-weight: 800; font-size: clamp(1.3rem, 3vw, 1.7rem); color: #fff; background: #2e8b47; border: 3px solid #1b5e2f; border-radius: 10px; box-shadow: 0 5px 0 #1b5e2f; padding: 12px 48px; cursor: pointer; animation: cw-rise2 0.5s 0.3s ease-out both; }
 .start-play:hover { background: #36a052; }
+.start-center { overflow-y: auto; justify-content: safe center; }
+.start-form { display: grid; justify-items: center; gap: 16px; width: min(100%, 480px); }
+.start-cities { margin: 0; padding: 8px 0 0; border: 0; min-width: 0; font-family: 'Nunito Sans', var(--font); font-weight: 800; }
+.start-cities legend { padding: 0; color: #fff; font-size: 1.15rem; text-shadow: 2px 2px 0 var(--line); }
+.start-city-options { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.start-city-options label { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 12px; background: #fff8e1; color: var(--line); border: 3px solid var(--line); border-radius: 8px; cursor: pointer; }
+.start-city-options label:has(input:checked) { background: #bce69e; }
+.start-city-options label:has(input:focus-visible) { outline: 2px solid #fff; outline-offset: 2px; }
+.start-city-options input { margin: 0; accent-color: #1b5e2f; }
 .start-play:active { transform: translateY(4px); box-shadow: 0 1px 0 #1b5e2f; }
 @keyframes cw-rise2 { from { transform: translateY(20px); opacity: 0; } }
 .start-points { margin: 0; color: #fff; font-family: 'Nunito Sans', var(--font); font-weight: 800; font-size: 1.1rem; text-shadow: 2px 2px 0 var(--line); }
