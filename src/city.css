@@ -162,7 +162,7 @@ html, body { overscroll-behavior: none; }
 /* ---- Tela de abertura ---- */
 .start-screen .cw { cursor: default; }
 .start-shade { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, rgba(12, 32, 24, 0.15), rgba(12, 32, 24, 0.6)); }
-.start-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px 16px; text-align: center; pointer-events: none; }
+.start-center { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px 16px; text-align: center; pointer-events: none; }
 .start-center > * { pointer-events: auto; }
 .start-center .city-logo { animation: cw-drop 0.6s ease-out both; }
 @keyframes cw-drop { from { transform: translateY(-40px) scale(0.8); opacity: 0; } }
@@ -339,7 +339,7 @@ button.visit-dove { left: 6%; top: 34%; background: none; border: 0; padding: 0;
 
 /* ---- Criação de personagem (/personagem) ---- */
 .hc { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom)); overflow-y: auto; font-family: 'Nunito Sans', var(--font); color: var(--line); }
-.hc.hc-first { justify-content: center; }
+.hc { justify-content: safe center; }
 .hc-title { margin: 0; text-align: center; font-family: var(--font-pixel); font-size: clamp(1.6rem, 4.4vw, 2.8rem); color: #fff; text-transform: uppercase; text-shadow: 3px 3px 0 var(--line), 0 0 12px rgba(0, 0, 0, 0.5); animation: cw-drop 0.5s ease-out both; }
 .hc-gender { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
 .hc-g { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 150px; background: #fffdf5; color: var(--line); border: 4px solid var(--line); border-radius: 10px; box-shadow: 0 6px 0 var(--line); padding: 10px 22px; font-family: inherit; font-weight: 800; font-size: 1.4rem; text-transform: uppercase; cursor: pointer; animation: cw-rise2 0.5s ease-out both; }
@@ -349,7 +349,7 @@ button.visit-dove { left: 6%; top: 34%; background: none; border: 0; padding: 0;
 .hc-g-menina.on { background: #ec6a8c; color: #fff; }
 .hc-g-menino.on { background: #2f8fd8; color: #fff; }
 .hc:not(.hc-first) .hc-g { min-width: 130px; padding: 6px 18px; font-size: 1.15rem; box-shadow: 0 4px 0 var(--line); animation: none; }
-.hc-body { display: flex; gap: 16px; align-items: flex-start; justify-content: center; width: min(860px, 100%); animation: cw-rise2 0.4s ease-out both; }
+.hc-body { display: flex; gap: 16px; align-items: center; justify-content: center; width: min(860px, 100%); animation: cw-rise2 0.4s ease-out both; }
 .hc-stage { display: flex; flex-direction: column; align-items: center; gap: 12px; flex: none; }
 .hc-stage .avatar { border: 4px solid var(--line); border-radius: 10px; box-shadow: 0 6px 0 var(--line); }
 .hc-panel { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; background: #fffdf5; border: 4px solid var(--line); border-radius: 10px; box-shadow: 0 6px 0 var(--line); padding: 14px 16px; }
@@ -368,7 +368,8 @@ button.visit-dove { left: 6%; top: 34%; background: none; border: 0; padding: 0;
   .hc-stage { flex-direction: row; justify-content: center; }
   .hc-stage .avatar { height: 150px; width: auto; }
   .hc-row { flex-direction: column; align-items: stretch; gap: 6px; }
-  .hc-label { width: auto; }
+  .hc-label { width: auto; text-align: center; }
+  .hc-swatches { justify-content: center; }
   .hc-swatches button { width: 34px; height: 34px; }
   .hc-done { position: sticky; bottom: 4px; z-index: 3; }
 }
@@ -411,3 +412,51 @@ button.visit-dove { left: 6%; top: 34%; background: none; border: 0; padding: 0;
 .hc-party.go .hc-wipe { animation: hc-wipe 0.6s 0.45s ease-in both; }
 @keyframes hc-wipe { from { clip-path: circle(0% at 50% 50%); opacity: 1; } to { clip-path: circle(75% at 50% 50%); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .hc-rays, .hc-hero-jump, .hc-party-title, .hc-hero { animation: none !important; } }
+
+/* ---- Cidades novas: Leopoldina e Itamarati de Minas ---- */
+/* Água caindo (cachoeira), névoa ("poeira d'água"), arco-íris e as luzes de Itamarati acendendo uma a uma */
+.w-fall { transform-box: fill-box; animation: w-fall 0.9s linear infinite; }
+@keyframes w-fall { from { transform: translateY(0); opacity: 0.9; } to { transform: translateY(16px); opacity: 0; } }
+.w-mist { transform-box: fill-box; transform-origin: 50% 50%; animation: w-mist 2.4s ease-in-out infinite; }
+@keyframes w-mist { 0%, 100% { transform: translate(0, 0) scale(0.8); opacity: 0.25; } 50% { transform: translate(1px, -2px) scale(1.25); opacity: 0.55; } }
+.cw-rainbow { animation: cw-rainbow 14s ease-in-out infinite; }
+@keyframes cw-rainbow { 0%, 35%, 100% { opacity: 0; } 50%, 80% { opacity: 1; } }
+.cw-lightup { animation: cw-lightup 0.7s steps(3) both; }
+@keyframes cw-lightup { from { opacity: 0; } to { opacity: 1; } }
+
+/* Faixa de chegada: o nome da cidade entra e sai, como uma placa de estrada */
+.cw-arrival { position: absolute; z-index: 15; left: 50%; top: 26%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 2px; pointer-events: none; padding: 10px 28px 12px; background: #fff8e1; border: 4px solid var(--line); border-radius: 10px; box-shadow: 0 6px 0 var(--line), inset 0 -6px 0 var(--city-c, #c8443a); animation: cw-arrival 3.6s ease-in-out both; text-align: center; }
+.cw-arrival strong { font-family: 'Pixelify Sans', var(--font-pixel); font-size: clamp(1.8rem, 5vw, 3rem); line-height: 1; color: var(--city-c, #c8443a); -webkit-text-stroke: 1px var(--line); paint-order: stroke fill; text-shadow: 0 3px 0 var(--line); }
+.cw-arrival-small { font-family: 'Nunito Sans', var(--font); font-weight: 800; font-size: clamp(0.85rem, 1.8vw, 1.1rem); color: var(--line); }
+@keyframes cw-arrival { 0% { transform: translate(-50%, -40px) scale(0.7); opacity: 0; } 12% { transform: translate(-50%, 0) scale(1.06); opacity: 1; } 18%, 82% { transform: translate(-50%, 0) scale(1); opacity: 1; } 100% { transform: translate(-50%, -30px) scale(0.9); opacity: 0; } }
+
+/* Escolha da cidade */
+.choice-screen { position: fixed; inset: 0; overflow: hidden; background: #7dbb45; }
+.choice-screen .cw { cursor: default; }
+/* Cataguases ao fundo, desfocada e escurecida nas bordas, para os cartões saltarem à frente. */
+.menu-shade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse at 50% 45%, rgba(12, 32, 24, 0.55), rgba(8, 20, 16, 0.88)); backdrop-filter: blur(12px) saturate(0.8); -webkit-backdrop-filter: blur(12px) saturate(0.8); }
+.choice-top { position: absolute; z-index: 3; top: calc(12px + env(safe-area-inset-top)); left: 16px; right: 16px; display: flex; align-items: center; justify-content: space-between; gap: 8px; pointer-events: none; }
+.choice-top > * { pointer-events: auto; }
+/* Tudo o que é escolha fica no centro da tela, na vertical e na horizontal. */
+.choice-main { position: absolute; inset: 0; z-index: 2; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 14px; padding: calc(84px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom)); text-align: center; }
+.choice-top .city-sound { font-size: 1.8rem; line-height: 1; }
+.choice-spacer { width: 44px; }
+.choice-title { margin: 4px 0 6px; display: flex; align-items: center; gap: 10px; font-family: 'Pixelify Sans', var(--font-pixel); font-size: clamp(1.5rem, 4vw, 2.4rem); color: #fff; -webkit-text-stroke: 1px #13295a; paint-order: stroke fill; text-shadow: 0 3px 0 #13295a; text-align: center; justify-content: center; flex-wrap: wrap; }
+.choice-cards { width: 100%; max-width: 1100px; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+.choice-card { flex: 1 1 260px; max-width: 340px; display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 10px 10px 14px; background: #fff8e1; color: var(--line); border: 4px solid var(--line); border-radius: 12px; box-shadow: 0 6px 0 var(--line), inset 0 -6px 0 var(--city-c); cursor: pointer; text-align: center; font-family: 'Nunito Sans', var(--font); animation: cw-rise2 0.5s ease-out both; transition: transform 0.15s; }
+.choice-card:hover, .choice-card:focus-visible { transform: translateY(-4px) rotate(-0.6deg); outline: none; box-shadow: 0 10px 0 var(--line), inset 0 -6px 0 var(--city-c), 0 0 0 4px var(--city-c); }
+.choice-card:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--line), inset 0 -6px 0 var(--city-c); }
+.choice-card.chosen { animation: choice-go 0.65s ease-in forwards; }
+.choice-card.gone { animation: choice-gone 0.4s ease-in forwards; }
+@keyframes choice-go { 30% { transform: scale(1.06) rotate(-1deg); } 100% { transform: scale(1.25); opacity: 0; } }
+@keyframes choice-gone { to { transform: translateY(30px); opacity: 0; } }
+.pc-art { display: block; width: 100%; aspect-ratio: 3 / 2; image-rendering: pixelated; border: 3px solid var(--line); border-radius: 6px; background: #6cc4ea; }
+.pc-petal { animation: pc-petal 4.5s linear infinite; }
+@keyframes pc-petal { from { transform: translate(0, 0); opacity: 0; } 10% { opacity: 1; } to { transform: translate(8px, 44px); opacity: 0; } }
+.choice-name { margin-top: 6px; font-family: 'Pixelify Sans', var(--font-pixel); font-weight: 700; font-size: 1.7rem; line-height: 1.05; color: var(--city-c); text-shadow: 0 2px 0 rgba(27, 43, 51, 0.25); }
+.choice-slogan { font-weight: 800; font-size: 1.05rem; }
+.choice-meta { font-weight: 700; font-size: 0.95rem; opacity: 0.85; }
+.choice-go { align-self: center; margin-top: 6px; padding: 6px 18px; background: var(--city-c); color: #fff; border: 3px solid var(--line); border-radius: 8px; box-shadow: 0 3px 0 var(--line); font-weight: 800; font-size: 1.05rem; }
+@media (prefers-reduced-motion: reduce) {
+  .w-fall, .w-mist, .cw-rainbow, .cw-lightup, .cw-arrival, .choice-card, .pc-petal { animation: none !important; }
+}

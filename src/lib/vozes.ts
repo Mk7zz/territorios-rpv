@@ -14,8 +14,11 @@
  * erro seguem um padrão em todo o jogo (PADRAO, abaixo).
  * O roteiro sai de `npm run roteiro` (docs/ROTEIRO-VOZES.md). Mudou o texto, regrave.
  */
-import { CITY_INFO, MASTER_PLACES, QUESTIONS, type Question } from './cidade';
-import type { Master } from './world';
+import { CITY_INFO, MASTER_PLACES, QUESTIONS, RETIRED_MASTERS, type Question } from './cidade';
+import type { Master, Place } from './world';
+
+/** Mestres com voz: os do mapa e os que saíram dele (as gravações deles continuam como padrão). */
+const voiced = (who: string): Place => MASTER_PLACES[who] ?? RETIRED_MASTERS[who];
 
 export interface Clip {
   /** Nome do arquivo (sem .mp3), podendo ter subpasta. Sem nome, a fala é lida pela voz do navegador. */
@@ -51,7 +54,7 @@ const PADRAO = ['dona-rosa', 'sektor', 'seu-zico'];
 
 function padraoAlts(kind: 'acerto' | 'erro') {
   return PADRAO.flatMap((who) => {
-    const m = MASTER_PLACES[who].master!;
+    const m = voiced(who).master!;
     return (kind === 'acerto' ? m.right : m.wrong).map((_, k) => ({ who, id: `${kind}-${k + 1}` }));
   });
 }
@@ -87,7 +90,7 @@ export function pombaClips(): { title: string; clips: Clip[] }[] {
 
 /** Todas as falas de um mestre, em blocos, para o roteiro de gravação. */
 export function allClips(placeId: string): { title: string; clips: Clip[] }[] {
-  const m = MASTER_PLACES[placeId].master!;
+  const m = voiced(placeId).master!;
   return [
     { title: 'Quando a criança entra', clips: [enterClip(m)] },
     { title: 'Quando acerta', clips: m.right.map((_, k) => rightClip(m, k)) },

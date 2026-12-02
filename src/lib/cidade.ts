@@ -4,6 +4,9 @@
  * Para liberar um lugar novo: troque o item "Em breve" por um lugar com `kind`/`to` próprios
  * e cadastre as perguntas dele em QUESTIONS.
  */
+import type { CityId } from './cidades';
+import { ITAMARATI_LANDMARKS, ITAMARATI_MASTERS, ITAMARATI_QUESTIONS } from './conteudo/itamarati';
+import { LEOPOLDINA_LANDMARKS, LEOPOLDINA_MASTERS, LEOPOLDINA_QUESTIONS, LEOPOLDINA_SOON } from './conteudo/leopoldina';
 import { heroGender } from './personagem';
 import type { Clip } from './vozes';
 import { CITY_BRIDGE, CITY_PATH, cityRiverX, PLACES, PLAZA, type Place } from './world';
@@ -168,6 +171,9 @@ const LANDMARKS = [SANTA_RITA, PONTE, MUSEU, ESTACAO, CHACARA, CULTURAL, NANZITA
  * Cada um mora numa casinha da "Rua dos Mestres" (embaixo, no mapa) e recebe a criança
  * dentro de casa, com perguntas. Os visuais são provisórios: trocar quando a equipe definir
  * as características de cada mestre.
+ * Em Cataguases ficam o Sektor e os três Mestres reais indicados pela equipe (Alcione Martins,
+ * Adália Lobo e João de Assis). O Seu Zico e a Dona Rosa saíram do mapa, mas as gravações deles
+ * continuam valendo: são o acerto/erro padrão do jogo (veja PADRAO em lib/vozes.ts).
  *
  * Falas: escritas para quem ainda está aprendendo a ler. Frases curtas, palavras do dia a dia
  * e o jeitinho mineiro de cada um (o "uai", o "sô", o "trem bão"), sem exagerar no sotaque.
@@ -204,6 +210,7 @@ const SEU_ZICO: Place = {
     win: ['Ô trem bão!', 'Acertou, sô!', 'Nó, que beleza!'],
     oops: ['Quase, sô! 💪', 'Não foi dessa vez! 💪'],
     tell: 'Escuta o Seu Zico:',
+    how: 'Um vovô da roça, calmo e brincalhão. Pode engrossar um pouquinho a voz e falar devagar, sem pressa.',
     greetings: ['Ô de fora! Pode chegar! 👋', 'Vem prosear! ☕', 'Tem pão de queijo! 🧀', 'Quer ouvir um causo? 📜', 'Cadê a Pipoca? 🐶', 'Uai, sô! 😄'],
   },
 };
@@ -216,7 +223,7 @@ const SEKTOR: Place = {
   icon: 'play',
   kind: 'mestre',
   variant: 'hiphop',
-  x: 112,
+  x: 84,
   y: 212,
   master: {
     name: 'Sektor',
@@ -230,6 +237,7 @@ const SEKTOR: Place = {
     win: ['É nóis!', 'Mandou bem!', 'Acertou na batida!'],
     oops: ['Quase! Bora de novo 💪', 'Faz parte do rolê! 💪'],
     tell: 'Papo reto do Sektor:',
+    how: 'Um rapaz animado do Hip Hop. Fala com ritmo e alegria, como quem está numa roda de dança.',
     greetings: ['Oi! ✌️', 'Chega mais! 🎧', 'Bora dançar? 🕺', 'Tá no ritmo? 🎵', 'Solta o som! 🔊', 'É nóis! 🤙'],
   },
 };
@@ -258,27 +266,169 @@ const DONA_ROSA: Place = {
     win: ['Que capricho!', 'Muito bem!', 'Que orgulho!'],
     oops: ['Quase, meu anjo! 💪', 'Devagarinho se aprende! 💪'],
     tell: 'A Dona Rosa ensina:',
+    how: 'Uma vovó carinhosa. Fala devagar e com doçura, como quem conversa com um netinho.',
     greetings: ['Entra, minha flor! 🌸', 'Vem bordar comigo! 🧵', 'Aceita um biscoitinho? 🍪', 'Um ponto de cada vez 💛', 'Cadê o Novelo? 🐱', 'Que dia bonito, uai! ☀️'],
   },
 };
 
-const MASTERS = [SEU_ZICO, SEKTOR, DONA_ROSA];
+const ALCIONE: Place = {
+  id: 'alcione-martins',
+  label: 'Ateliê da Alcione',
+  hint: 'A mestra da tecelagem manual',
+  to: '/mestre/alcione-martins',
+  icon: 'heart',
+  kind: 'mestre',
+  variant: 'tear',
+  x: 30,
+  y: 206,
+  master: {
+    name: 'Alcione',
+    craft: 'Mestre do Saber · Tecelagem manual',
+    room: 'Ateliê da Alcione',
+    color: '#b8457a',
+    soft: '#fbe3ee',
+    enter: 'Esse é o ateliê da Alcione Martins, a mestra da tecelagem manual! Ela faz tapetes, mantas, almofadas, bolsas, macramê e biojoias.',
+    right: ['Isso mesmo! Que capricho! 🧶'],
+    wrong: ['Quase! Vem ver no tear.'],
+    win: ['Que capricho!', 'Acertou!', 'Lindo trabalho!'],
+    oops: ['Quase! 💪', 'Um fio de cada vez! 💪'],
+    tell: 'A Alcione conta:',
+    greetings: ['Entra! 👋', 'Olha o tear! 🧶', 'Um fio de cada vez! 🧵', 'Que cor você gosta? 🌈', 'Macramê é nó! 🪢', 'Bem-vindo! 😊'],
+    how: 'Uma artesã tranquila e caprichosa, que fala com carinho das paisagens da roça e das cores dos fios.',
+  },
+};
 
-/** Os demais lugares do mapa ficam com cadeado até ganharem desenho e perguntas. */
-export const CITY_PLACES: Place[] = [
+const ADALIA: Place = {
+  id: 'adalia-lobo',
+  label: 'Casa da Adália',
+  hint: 'Mulheres Rurais da Glória',
+  to: '/mestre/adalia-lobo',
+  icon: 'users',
+  kind: 'mestre',
+  variant: 'rural',
+  x: 142,
+  y: 210,
+  master: {
+    name: 'Adália',
+    craft: 'Mestre do Saber · Mulheres rurais',
+    room: 'Casa da Adália',
+    color: '#4f8a2b',
+    soft: '#e6f4d8',
+    enter: 'Essa é a casa da Adália! Ela é líder das mulheres rurais do distrito da Glória, em Cataguases, e faz artesanato junto com a comunidade.',
+    right: ['Muito bem! Juntas a gente vai longe! 🌻'],
+    wrong: ['Quase! Escuta só.'],
+    win: ['Muito bem!', 'Acertou!', 'Que orgulho!'],
+    oops: ['Quase! 💪', 'Juntos a gente aprende! 💪'],
+    tell: 'A Adália conta:',
+    greetings: ['Chega, pode entrar! 👋', 'Aceita um café? ☕', 'Juntas somos fortes! 🌻', 'Olha o artesanato! 🧺', 'Lá da Glória! 🏡', 'Que bom te ver! 😊'],
+    how: 'Uma líder da roça, firme e carinhosa, que fala com orgulho do trabalho das mulheres da comunidade.',
+  },
+};
+
+const JOAO: Place = {
+  id: 'joao-de-assis',
+  label: 'Casa do João de Assis',
+  hint: 'Charola de São Sebastião',
+  to: '/mestre/joao-de-assis',
+  icon: 'flag',
+  kind: 'mestre',
+  variant: 'charola',
+  x: 264,
+  y: 212,
+  master: {
+    name: 'João de Assis',
+    craft: 'Mestre do Saber · Charola',
+    room: 'Casa da Charola',
+    color: '#c0392b',
+    soft: '#fde4e1',
+    enter: 'Oi! Essa é a casa do João de Assis, fundador da Charola de São Sebastião do bairro Sol Nascente!',
+    right: ['Viva São Sebastião! Acertou! 🚩'],
+    wrong: ['Quase! Escuta que eu explico.'],
+    win: ['Viva!', 'Acertou!', 'Que beleza!'],
+    oops: ['Quase! 💪', 'Não foi dessa vez! 💪'],
+    tell: 'O João de Assis explica:',
+    greetings: ['Ô de casa! 🏡', 'Olha a bandeira! 🚩', 'Viva São Sebastião! 🙏', 'Escuta a caixa! 🥁', 'Lá do Sol Nascente! ☀️', 'Bença! 🙏'],
+    how: 'Um mestre de Charola, respeitoso e alegre, que fala como quem puxa a cantoria.',
+  },
+};
+
+const MASTERS = [ALCIONE, SEKTOR, ADALIA, JOAO];
+
+/** Lugares de Cataguases; os demais ficam com cadeado até ganharem desenho e perguntas. */
+const CATAGUASES_PLACES: Place[] = [
   ...LANDMARKS,
   ...MASTERS,
   ...PLACES.filter((p) => !['academia', 'casa', 'correio', 'salao', 'quadro', 'arena', 'feira', 'torre', 'palco'].includes(p.id)).map((p) => ({ ...p, ...(p.id === 'praca' ? { x: PLAZA.x, y: PLAZA.y + 4 } : {}), label: 'Em breve', hint: 'Este lugar ainda está em construção', soon: true })),
 ];
 
-export const CITY_INFO: Record<string, CityPlace> = Object.fromEntries(LANDMARKS.map((p) => [p.id, p]));
+/** Tudo o que aparece no mapa de cada cidade. */
+export const PLACES_BY_CITY: Record<CityId, Place[]> = {
+  cataguases: CATAGUASES_PLACES,
+  leopoldina: [...LEOPOLDINA_LANDMARKS, ...LEOPOLDINA_MASTERS, ...LEOPOLDINA_SOON],
+  itamarati: [...ITAMARATI_LANDMARKS, ...ITAMARATI_MASTERS],
+};
 
-/** Casas dos Mestres do Saber que já podem ser visitadas. */
-export const MASTER_PLACES: Record<string, Place> = Object.fromEntries(MASTERS.map((m) => [m.id, m]));
+/** Mapa de Cataguases (a tela de abertura usa ele). */
+export const CITY_PLACES = CATAGUASES_PLACES;
+
+export const CITY_INFO: Record<string, CityPlace> = Object.fromEntries([...LANDMARKS, ...LEOPOLDINA_LANDMARKS, ...ITAMARATI_LANDMARKS].map((p) => [p.id, p]));
+
+/** Casas dos Mestres do Saber que já podem ser visitadas (de todas as cidades). */
+export const MASTER_PLACES: Record<string, Place> = Object.fromEntries([...MASTERS, ...LEOPOLDINA_MASTERS, ...ITAMARATI_MASTERS].map((m) => [m.id, m]));
+
+/** Mestres que saíram do mapa, mas cujas gravações continuam como acerto/erro padrão. */
+export const RETIRED_MASTERS: Record<string, Place> = { 'seu-zico': SEU_ZICO, 'dona-rosa': DONA_ROSA };
+
+/** A cidade de um lugar ou mestre (para o "Voltar ao mapa" levar ao mapa certo). */
+export function cityOfPlace(id: string): CityId {
+  for (const [city, list] of Object.entries(PLACES_BY_CITY) as [CityId, Place[]][]) if (list.some((p) => p.id === id)) return city;
+  return 'cataguases';
+}
 
 // Textos provisórios: revisar com a equipe pedagógica antes de publicar.
 // Curtos de propósito: tudo que é falado é gravado por crianças (veja lib/vozes.ts).
 export const QUESTIONS: Record<string, Question[]> = {
+  ...LEOPOLDINA_QUESTIONS,
+  ...ITAMARATI_QUESTIONS,
+  'alcione-martins': [
+    {
+      id: 'inspiracao',
+      hook: 'Onde a Alcione busca inspiração para as suas criações?',
+      text: 'Onde a Alcione busca inspiração para as suas criações?',
+      options: [
+        { text: 'Nas paisagens rurais e na Zona da Mata mineira', emoji: '🌄' },
+        { text: 'Nas cidades mineiras', emoji: '🏙️' },
+        { text: 'Nos animais da zona rural', emoji: '🐄' },
+      ],
+      fact: 'Nas paisagens rurais e na Zona da Mata mineira!',
+    },
+  ],
+  'adalia-lobo': [
+    {
+      id: 'associacao',
+      hook: 'De qual associação a Adália é representante?',
+      text: 'De qual associação a Adália é representante?',
+      options: [
+        { text: 'Mulheres Rurais do Distrito da Glória', emoji: '👩‍🌾' },
+        { text: 'Mulheres Dançarinas de Sereno', emoji: '💃' },
+        { text: 'Homens Cuidadores de Gado Leiteiro', emoji: '🐄' },
+      ],
+      fact: 'Das Mulheres Rurais do Distrito da Glória!',
+    },
+  ],
+  'joao-de-assis': [
+    {
+      id: 'elementos',
+      hook: 'Quais são os elementos da Charola?',
+      text: 'Quais são os elementos da Charola?',
+      options: [
+        { text: 'Bandeira, cantores, músicos, mestre, contramestre e bastiões', emoji: '🚩' },
+        { text: 'Peruca, vestidos e cantores', emoji: '👗' },
+        { text: 'Atabaque, berimbau, corda e capoeiristas', emoji: '🪘' },
+      ],
+      fact: 'Bandeira, cantores, músicos, mestre e contramestre. Em alguns lugares tem palhaços ou bastiões!',
+    },
+  ],
   sektor: [
     {
       id: 'elementos',
@@ -761,6 +911,15 @@ const VOICES: Record<string, Voice> = {
   'seu-zico': { rate: 0.86, pitch: 0.85 },
   sektor: { rate: 1.02, pitch: 1 },
   'dona-rosa': { rate: 0.88, pitch: 1.05 },
+  'alcione-martins': { rate: 0.9, pitch: 1.05 },
+  'adalia-lobo': { rate: 0.92, pitch: 1 },
+  'joao-de-assis': { rate: 0.92, pitch: 0.95 },
+  'renata-assum-preto': { rate: 1, pitch: 1.08 },
+  'amaury-perola-negra': { rate: 1, pitch: 0.95 },
+  'folia-serra-barbosas': { rate: 0.92, pitch: 0.92 },
+  'mestre-carlinhos': { rate: 1, pitch: 0.95 },
+  'seu-nerval': { rate: 0.86, pitch: 0.85 },
+  'dona-wilma': { rate: 0.88, pitch: 1.02 },
 };
 const MALE = /antonio|daniel|donato|fabio|humberto|julio|nicolau|valerio|ricardo|male|masculin/i;
 const FEMALE = /francisca|thalita|maria|leila|leticia|manuela|yara|giovanna|brenda|elza|luciana|female|feminin/i;

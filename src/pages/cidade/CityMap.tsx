@@ -1,23 +1,24 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigate } from 'react-router';
+import { Navigate, useNavigate, useParams } from 'react-router';
 import { Avatar } from '../../components/Avatar';
 import { CityWorld } from '../../components/CityWorld';
 import { useDayTime } from '../../components/Scene';
-import { CITY_PLACES, getPoints, sfx } from '../../lib/cidade';
+import { getPoints, PLACES_BY_CITY, sfx } from '../../lib/cidade';
+import { CITIES, isCityId, setCity, type CityId } from '../../lib/cidades';
 import { getHero } from '../../lib/personagem';
 import type { Place } from '../../lib/world';
 import { FullscreenToggle, Logo, ScoreBadge, SoundToggle, useCityTitle } from './CityHud';
 
-const INTRO = [
-  'Oi! Eu sou a Pomba e vou passear com você por Cataguases!',
-  'Toque no chão para andar. Toque nos lugares, nas árvores, no rio e nas pessoas para explorar!',
-  'Lá embaixo fica a Rua dos Mestres: o Seu Zico, o Sektor e a Dona Rosa são Mestres do Saber e adoram ensinar!',
-  'Cada resposta certa vale estrelas. Vamos iniciar pela Praça Santa Rita?',
-];
-
-/** O mapa de Cataguases com os pontos turísticos, em tela cheia. */
+/** O mapa de uma cidade (Cataguases, Leopoldina ou Itamarati de Minas), em tela cheia. */
 export function CityMap() {
-  useCityTitle();
+  const { cidade } = useParams();
+  if (!isCityId(cidade)) return <Navigate to="/cidades" replace />;
+  return <CityMapView key={cidade} id={cidade} />;
+}
+
+function CityMapView({ id }: { id: CityId }) {
+  const city = CITIES[id];
+  useCityTitle(city.name);
   const navigate = useNavigate();
   const time = useDayTime();
   const [entering, setEntering] = useState<{ x: number; y: number } | null>(null);
@@ -25,6 +26,7 @@ export function CityMap() {
   const timer = useRef(0);
   const hero = useMemo(getHero, []);
 
+  useEffect(() => setCity(id), [id]);
   useEffect(() => () => clearTimeout(timer.current), []);
 
   const go = (to: string) => {
@@ -47,13 +49,16 @@ export function CityMap() {
   );
 
   return (
-    <div className="city-screen">
+    <div className={`city-screen city-${id}`}>
       <div className={`city-stage ${entering ? 'entering' : ''}`} style={entering ? { transformOrigin: `${entering.x}px ${entering.y}px` } : undefined}>
-        <CityWorld places={CITY_PLACES} time={time} onArrive={arrive} introLines={INTRO} hero={hero?.look} paused={leaving}>
+        <CityWorld places={PLACES_BY_CITY[id]} city={city} time={time} onArrive={arrive} introLines={city.intro} introKey={`cidade:intro:v4:${id}`} hero={hero?.look} paused={leaving}>
           <div className="city-top">
             <div className="city-top-right">
               <button className="city-sound" aria-label="Voltar para o início" title="Início" onClick={() => go('/')}>
                 🏠
+              </button>
+              <button className="city-sound city-switch" aria-label="Trocar de cidade" title="Trocar de cidade" onClick={() => go('/cidades')}>
+                🗺️
               </button>
               {hero && (
                 <button className="city-sound city-hero" aria-label="Trocar o personagem" title="Trocar o personagem" onClick={() => go('/personagem')}>

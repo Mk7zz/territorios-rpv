@@ -4,7 +4,7 @@ import { useTypewriter } from '../../components/Dialogue';
 import { MasterPixels, MasterPortrait, masterHeight, type MasterFrame } from '../../components/Mestres';
 import { PixelIcon } from '../../components/PixelIcon';
 import { useDayTime, type DayTime } from '../../components/Scene';
-import { addPoints, getPoints, markSeen, MASTER_PLACES, nextQuestion, say, sfx, shuffle, stopVoice, type Option } from '../../lib/cidade';
+import { addPoints, cityOfPlace, getPoints, markSeen, MASTER_PLACES, nextQuestion, say, sfx, shuffle, stopVoice, type Option } from '../../lib/cidade';
 import { enterClip, questionClips, rightClip, wrongClip, type Clip } from '../../lib/vozes';
 import type { Place } from '../../lib/world';
 import { ScoreBadge, SoundToggle, useCityTitle } from './CityHud';
@@ -34,6 +34,7 @@ export function MestreVisit() {
 function Visit({ place }: { place: Place }) {
   const master = place.master!;
   useCityTitle(master.room);
+  const back = `/mapa/${cityOfPlace(place.id)}`;
   const time = useDayTime();
   const [stage, setStage] = useState<Stage>('intro');
   const enter = enterClip(master);
@@ -86,7 +87,7 @@ function Visit({ place }: { place: Place }) {
   const frame: MasterFrame = talking && stage === 'intro' ? (tick % 4 < 2 ? 'wave' : 'stand') : tick % 22 === 0 ? 'blink' : 'stand';
   const mood = stage === 'right' ? 'happy' : stage === 'wrong' ? 'think' : talking ? 'talk' : '';
 
-  if (!question || !right) return <Navigate to="/mapa" replace />;
+  if (!question || !right) return <Navigate to={back} replace />;
 
   const start = () => {
     if (!done) return finish();
@@ -123,7 +124,7 @@ function Visit({ place }: { place: Place }) {
       </div>
 
       <header className="visit-top">
-        <Link to="/mapa" className="visit-back" onClick={() => sfx('pop')}>
+        <Link to={back} className="visit-back" onClick={() => sfx('pop')}>
           ‹ Mapa
         </Link>
         <h1 className="visit-title">
@@ -229,7 +230,7 @@ function Visit({ place }: { place: Place }) {
               <button className="kid-btn" onClick={another} autoFocus>
                 Outra pergunta ▶
               </button>
-              <Link className="kid-btn secondary" to="/mapa" onClick={() => sfx('pop')}>
+              <Link className="kid-btn secondary" to={back} onClick={() => sfx('pop')}>
                 🗺️ Voltar ao mapa
               </Link>
             </div>

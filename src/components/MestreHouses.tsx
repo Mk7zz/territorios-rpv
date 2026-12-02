@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { fromAscii, outline, shade, toRuns, type Run } from '../lib/pixel';
 import type { Place } from '../lib/world';
+import { newHouseParts } from './NewMestreHouses';
 import { Pixels } from './Scene';
 
 /*
@@ -55,7 +56,7 @@ const HIP = tagRuns('HIP', ['#ffe27a', '#f2b705', '#ec6a8c', '#d64545', '#6b4fa0
 /* ---- Pecinhas comuns ---- */
 
 /** Telhas de barro: fileiras com pixels claros e escuros alternados, e a cumeeira. */
-function roofTiles(x0: number, top: number, w: number, roof: string, rows: number) {
+export function roofTiles(x0: number, top: number, w: number, roof: string, rows: number) {
   const out: ReactNode[] = [];
   for (let i = 0; i < rows; i++) {
     const y = top - 1 - i;
@@ -69,7 +70,7 @@ function roofTiles(x0: number, top: number, w: number, roof: string, rows: numbe
 }
 
 /** Janela mineira: vidro com cortina de renda, cruzeta branca, folhas abertas e floreira. */
-function Window({ x, y, glass, wood, flowers }: { x: number; y: number; glass: string; wood: string; flowers: string[] }) {
+export function Window({ x, y, glass, wood, flowers }: { x: number; y: number; glass: string; wood: string; flowers: string[] }) {
   const trim = '#fbf7ee';
   return (
     <g>
@@ -92,7 +93,7 @@ function Window({ x, y, glass, wood, flowers }: { x: number; y: number; glass: s
   );
 }
 
-function Pot({ x, y, leaf, bloom }: { x: number; y: number; leaf: string; bloom?: string }) {
+export function Pot({ x, y, leaf, bloom }: { x: number; y: number; leaf: string; bloom?: string }) {
   return (
     <g>
       <rect x={x + 1} y={y - 3} width={5} height={3} fill="#c4553a" />
@@ -362,5 +363,6 @@ function bordado(p: Place, glass: string): HouseParts {
 export function mestreParts(p: Place, glass: string): HouseParts {
   if (p.variant === 'hiphop') return hiphop(p, glass);
   if (p.variant === 'bordado') return bordado(p, glass);
+  if (p.variant && p.variant !== 'roca') return newHouseParts(p, glass);
   return roca(p, glass);
 }

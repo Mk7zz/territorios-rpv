@@ -1,15 +1,16 @@
 import { memo, useCallback, useEffect, useMemo, useReducer, useRef, useState, type CSSProperties, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode, type RefObject } from 'react';
 import { sfx } from '../lib/cidade';
-import { seeded } from '../lib/pixel';
+import { CITIES, type CityConfig, type CityTheme } from '../lib/cidades';
+import { fromAscii, outline, seeded, shade, toRuns, type Run } from '../lib/pixel';
 import type { AvatarConfig } from '../lib/types';
-import { CITY_BOUNDS as BOUNDS, CITY_BRIDGE as BRIDGE, CITY_H as H, CITY_PATH as MAIN_PATH, CITY_SPAWN as SPAWN, CITY_W as W, cityRiverX as riverX, inCityRiver as inRiver, PLAZA, RIVER_HALF, type Place } from '../lib/world';
+import { CITY_BOUNDS as BOUNDS, CITY_H as H, CITY_W as W, geoFor, RIVER_HALF, type CityGeo, type Lake, type Place } from '../lib/world';
 import { AVATAR_PALETTES, DEFAULT_AVATAR } from './Avatar';
 import { Dialogue } from './Dialogue';
 import { MasterSprite, type MasterFrame } from './Mestres';
 import { PixelIcon } from './PixelIcon';
 import { birdDown, birdUp, Pixels, treeRuns, TREE_H, TREE_W, type DayTime } from './Scene';
 import { BridgeDeck } from './Landmarks';
-import { Building, Character, makeTrees, type TreeGeo } from './World';
+import { Building, Character, makeTrees } from './World';
 
 /*
  * Mapa da cidade em tela cheia. Diferente da base do aluno (World), aqui:
@@ -22,8 +23,54 @@ import { Building, Character, makeTrees, type TreeGeo } from './World';
 
 const SPEED = 72;
 
-/** Medidas do mapa grande, para as árvores fugirem dos caminhos, do rio e da praça. */
-const CITY_GEO: TreeGeo = { w: W, h: H, path: MAIN_PATH, riverX, spawn: SPAWN, plaza: PLAZA, npcSpots: [], trees: 30, rowStep: 22 };
+/** Represa da Usina Maurício (Itamarati): o rio desce dela. */
+const inLake = (lake: Lake | undefined, x: number, y: number, pad = 0) => !!lake && ((x - lake.cx) / (lake.rx + pad)) ** 2 + ((y - lake.cy) / (lake.ry + pad)) ** 2 < 1;
+
+/** Água que não dá para atravessar a pé (a faixa da ponte fica livre). */
+const inWater = (geo: CityGeo, x: number, y: number) =>
+  (y >= geo.riverTop && !(y >= geo.bridge.y0 && y <= geo.bridge.y1) && Math.abs(x - geo.riverX(y)) < RIVER_HALF + 2) || inLake(geo.lake, x, y, 1);
+
+/** Cores do chão da estrada de cada cidade. */
+const PAVING = {
+  terra: { edge: '#c9b27a', fill: '#e3cf9a', dots: ['#cdb983', '#f0e2b8'] },
+  pedra: { edge: '#6f6a5e', fill: '#a9a294', dots: ['#c6bfae', '#8a8476'] },
+  barro: { edge: '#9a5f3a', fill: '#c98a5a', dots: ['#b07040', '#e0a878'] },
+} as const;
+
+/** Altura da serra numa coluna (o mesmo cálculo de ridgePath). */
+const ridgeY = (base: number, peaks: [number, number][], x: number) => Math.round(Math.min(base, ...peaks.map(([px, py]) => py + Math.abs(x - px) * 0.8)));
+const FAR_PEAKS: [number, number][] = [[-60, 14], [30, 8], [118, 3], [205, 12], [290, 5], [370, 12], [450, 6]];
+const NEAR_PEAKS: [number, number][] = [[-30, 24], [80, 20], [170, 16], [262, 22], [350, 20], [430, 18]];
+/** Serra dos Barbosas (Leopoldina): o morro mais alto, com a casinha e a bandeira da Folia lá em cima. */
+const BARBOSAS: [number, number] = [318, 15];
+/** Morro de onde desce a Cachoeira Poeira d'Água (Itamarati). */
+const FALLS: [number, number] = [70, 12];
+const nearPeaks = (theme: CityTheme): [number, number][] => (theme.skyline === 'catedral' ? [...NEAR_PEAKS, BARBOSAS] : theme.skyline === 'cachoeira' ? [...NEAR_PEAKS, FALLS] : NEAR_PEAKS);
+
+/** Árvore do mapa (a mesma de Scene.tsx) recolorida como ipê florido. */
+const TREE = ['...g...', '..gfg..', '.gflfg.', '.gfffg.', 'gflfffg', 'gffflfg', '.ggfgg.', '...b...', '...b...'];
+const ipeCache = new Map<string, Run[]>();
+function ipeRuns(c: string) {
+  let r = ipeCache.get(c);
+  if (!r) ipeCache.set(c, (r = toRuns(outline(fromAscii(TREE, { g: shade(c, -0.32), f: c, l: shade(c, 0.4), b: '#6b4423' }), shade(c, -0.6)))));
+  return r;
+}
+
+/** Passarinhos que moram no mapa: assum-pretos (Leopoldina) e garças (Itamarati). */
+interface Percher {
+  id: number;
+  x: number;
+  y: number;
+  mode: 'perch' | 'fly';
+  t0: number;
+  sx: number;
+  sy: number;
+  tx: number;
+  ty: number;
+  face: number;
+  peck: number;
+  sing: number;
+}
 const TREE_SCALE = 1.6;
 const PARALLAX = 0.4;
 
@@ -33,15 +80,14 @@ const rnd = (a: number, b: number) => a + Math.random() * (b - a);
 const pick = <T,>(xs: readonly T[]): T => xs[Math.floor(Math.random() * xs.length)];
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 
-const side = (p: Vec) => p.x < riverX(p.y);
-
 /** Caminho até o destino, passando pela ponte quando ele fica do outro lado do rio. */
-function route(from: Vec, to: Vec): Vec[] {
+function route(geo: CityGeo, from: Vec, to: Vec): Vec[] {
+  const side = (p: Vec) => p.x < geo.riverX(p.y);
   if (side(from) === side(to)) return [to];
-  const by = MAIN_PATH.y + 4;
-  const bx = riverX(by);
+  const by = (geo.bridge.y0 + geo.bridge.y1) / 2;
+  const bx = geo.bridge.x;
   const dir = side(from) ? 1 : -1;
-  return [{ x: bx - dir * 16, y: by }, { x: bx + dir * 16, y: by }, to];
+  return [{ x: bx - dir * 18, y: by }, { x: bx + dir * 18, y: by }, to];
 }
 
 export function randomLook(): AvatarConfig {
@@ -59,10 +105,6 @@ export function randomLook(): AvatarConfig {
   };
 }
 
-const NPC_LINES_DAY = ['Oi! 👋', 'Que dia bonito! ☀️', 'Já foi na Praça Santa Rita? ⛪', 'Bora explorar Cataguases!', '🎵 lá lá lá', 'Olha a pombinha! 🕊️', 'Bom passeio! 😊', 'Já foi prosear com o Seu Zico? 🏡', 'O Sektor tá no estúdio! 🎧', 'A Dona Rosa tá bordando! 🧵'];
-const NPC_LINES_NIGHT = ['Boa noite! 🌙', 'Olha os vagalumes! ✨', 'Que céu estrelado! ⭐', 'Hora de passear 🚶'];
-const DOVE_LINES = ['Pruu! Toque nas árvores! 🌳', 'Pruu! Toque no rio! 💧', 'Pruu! Converse com as pessoas! 👋', 'Pruu! Vamos na Praça Santa Rita? ⛪', 'Pruu! Arraste o mapa para olhar a cidade! 🗺️', 'Pruu! Na Rua dos Mestres moram os Mestres do Saber! 🏡', 'Pruu! Vamos atravessar a Ponte Velha? 🌉', 'Pruu! Já visitou o Museu Energisa? ⚡', 'Pruu! O trem chegou na estação! 🚂', 'Pruu! Vamos na Chácara Dona Catarina? 🏡', 'Pruu! Tem filme no Centro Cultural! 🎬', 'Pruu! Já viu o painel do Memorial Nanzita? 🎨', 'Pruu! Tem pombas no painel do Educandário! 🕊️', 'Pruu! O prédio verde do Sicredi já foi hotel! 🏨'];
-
 /** Onde o Mestre do Saber fica parado, à esquerda da porta de casa. */
 const masterSpot = (p: Place) => (p.variant === 'hiphop' ? -15 : -13);
 
@@ -76,17 +118,22 @@ interface Sway {
   c: string;
 }
 
-function makeScenery(places: Place[]) {
+function makeScenery(places: Place[], theme: CityTheme, geo: CityGeo) {
   const rand = seeded(77);
-  const trees = makeTrees(places, 4321, CITY_GEO).map((t) => ({ ...t, dur: 3.2 + rand() * 3.5, delay: -rand() * 7 }));
+  const { road, riverX, plaza, lake } = geo;
+  const trees = makeTrees(places, 4321, { w: W, h: H, path: { y: road(0), h: geo.roadH }, road, riverX, spawn: geo.spawn, plaza, npcSpots: [], trees: theme.trees, rowStep: 22 })
+    // A copa (uns 18 de altura e 14 de largura) não pode cobrir a estrada, nem onde ela sobe ou desce.
+    .filter((t) => !inLake(lake, t.x, t.y, 8) && [-7, 0, 7].every((d) => t.y < road(t.x + d) - 1 || t.y - 18 > road(t.x + d) + geo.roadH + 1))
+    .map((t) => ({ ...t, dur: 3.2 + rand() * 3.5, delay: -rand() * 7, ipe: theme.ipe && rand() < 0.3 ? theme.ipe : undefined }));
   const free = (x: number, y: number) =>
     y > 50 &&
-    Math.abs(x - riverX(y)) > RIVER_HALF + 3 &&
-    Math.abs(y - (MAIN_PATH.y + 4)) > 7 &&
-    Math.hypot((x - PLAZA.x) / 28, (y - PLAZA.y) / 15) > 1 &&
+    !inLake(lake, x, y, 4) &&
+    (y < geo.riverTop - 2 || Math.abs(x - riverX(y)) > RIVER_HALF + 3) &&
+    Math.abs(y - (road(x) + 4)) > 7 &&
+    Math.hypot((x - plaza.x) / 28, (y - plaza.y) / 15) > 1 &&
     !trees.some((t) => Math.abs(t.x - x) < 6 && Math.abs(t.y - y) < 5) &&
     !places.some((p) => Math.abs(x - p.x) < (p.kind === 'church' ? 30 : p.kind === 'hotel' || p.kind === 'museum' || p.kind === 'station' ? 36 : 28) && y > p.y - (p.kind === 'hotel' ? 56 : 44) && y < p.y + (p.kind === 'church' || p.kind === 'hotel' ? 12 : p.kind === 'museum' ? 17 : 4)) &&
-    !places.some((p) => Math.abs(x - p.x) < 6 && y > Math.min(p.y, MAIN_PATH.y) && y < Math.max(p.y, MAIN_PATH.y));
+    !places.some((p) => Math.abs(x - p.x) < 6 && y > Math.min(p.y, road(p.x)) && y < Math.max(p.y, road(p.x)));
   const scatter = (n: number, make: (x: number, y: number) => Sway) => {
     const out: Sway[] = [];
     for (let i = 0; i < n * 6 && out.length < n; i++) {
@@ -98,16 +145,29 @@ function makeScenery(places: Place[]) {
   };
   const tufts = scatter(120, (x, y) => ({ x, y, dur: 1.8 + rand() * 2.6, delay: -rand() * 4, c: rand() > 0.5 ? '#4f8f2c' : '#6fae3c' }));
   const flowers = scatter(70, (x, y) => ({ x, y, dur: 2.2 + rand() * 2.4, delay: -rand() * 4, c: ['#f2b705', '#ffffff', '#ec6a8c', '#b48ae0', '#ff8a5c'][Math.floor(rand() * 5)] }));
-  const pebbles = Array.from({ length: 90 }, () => ({ x: 10 + Math.round(rand() * (W - 20)), y: MAIN_PATH.y + 1 + Math.round(rand() * (MAIN_PATH.h - 2)) })).filter((p) => !inRiver(p.x, p.y + 20));
+  const pebbles = Array.from({ length: 90 }, () => {
+    const x = 10 + Math.round(rand() * (W - 20));
+    return { x, y: road(x) + 1 + Math.round(rand() * (geo.roadH - 2)) };
+  }).filter((p) => Math.abs(p.x - geo.bridge.x) > 16);
   const lamps = [64, 126, 236, 280, 330, 380]
-    .filter((x) => !places.some((p) => (p.kind === 'mestre' || p.kind === 'painel') && Math.abs(x - p.x) < 24) && Math.abs(x - riverX(MAIN_PATH.y)) > 22)
-    .map((x) => ({ x, y: MAIN_PATH.y - 1, dur: 2 + rand() * 3 }));
+    .filter((x) => !places.some((p) => (p.kind === 'mestre' || p.kind === 'painel') && Math.abs(x - p.x) < 24) && Math.abs(x - geo.bridge.x) > 22 && !places.some((p) => Math.abs(x - p.x) < 7))
+    .map((x) => ({ x, y: road(x) - 1, dur: 2 + rand() * 3 }));
   const benches = [
-    { x: PLAZA.x - 28, y: PLAZA.y + 17 },
-    { x: PLAZA.x + 16, y: PLAZA.y + 17 },
+    { x: plaza.x - 28, y: plaza.y + 17 },
+    { x: plaza.x + 16, y: plaza.y + 17 },
   ];
+  /** Itamarati: cerquinhas de madeira na beira da estrada de terra vermelha. */
+  const fences =
+    geo.paving === 'barro'
+      ? [20, 52, 168, 214, 334, 366].map((x) => ({ x, y: road(x) + geo.roadH + 5 })).filter((f) => [0, 4, 8, 12].every((d) => free(f.x + d, f.y) || free(f.x + d, f.y + 1)))
+      : [];
   const stars = Array.from({ length: 46 }, () => ({ x: Math.round(rand() * W), y: Math.round(rand() * 34), dur: 1.4 + rand() * 3.5, delay: -rand() * 4 }));
-  return { trees, tufts, flowers, pebbles, lamps, benches, stars };
+  /** Onde os passarinhos da cidade pousam: no alto dos postes e nas copas; as garças, na beira da represa e do rio. */
+  const perches =
+    theme.bird === 'garca' && lake
+      ? [...[-0.9, -0.5, 0.1, 0.6, 0.95].map((a) => ({ x: Math.round(lake.cx + Math.cos(a + Math.PI / 2) * (lake.rx + 3)), y: Math.round(lake.cy + Math.sin(a + Math.PI / 2) * (lake.ry + 3)) })), { x: riverX(180) - 10, y: 180 }, { x: riverX(200) + 10, y: 200 }]
+      : [...lamps.map((l) => ({ x: l.x, y: l.y - 19 })), ...trees.filter((_, i) => i % 3 === 0).map((t) => ({ x: t.x, y: t.y - 16 }))];
+  return { trees, tufts, flowers, pebbles, lamps, benches, fences, stars, perches };
 }
 
 type Scenery = ReturnType<typeof makeScenery>;
@@ -119,11 +179,13 @@ export const ridgePath = (base: number, peaks: [number, number][], x0: number, x
 };
 
 /** Céu e serras: ficam numa camada que se move mais devagar que o chão (profundidade). */
-const Backdrop = memo(function Backdrop({ time, farRef, scenery }: { time: DayTime; farRef: RefObject<SVGGElement | null>; scenery: Scenery }) {
+const Backdrop = memo(function Backdrop({ time, farRef, scenery, theme }: { time: DayTime; farRef: RefObject<SVGGElement | null>; scenery: Scenery; theme: CityTheme }) {
   const night = time === 'night';
   const sky = night ? ['#0b1730', '#24405a'] : time === 'dusk' ? ['#d9739a', '#ffcf8a'] : ['#6cc4ea', '#dff5f1'];
-  const far = useMemo(() => ridgePath(42, [[-60, 14], [30, 8], [118, 3], [205, 12], [290, 5], [370, 12], [450, 6]], -140, W + 20, 60), []);
-  const near = useMemo(() => ridgePath(44, [[-30, 24], [80, 20], [170, 16], [262, 22], [350, 20], [430, 18]], -140, W + 20, 60), []);
+  const far = useMemo(() => ridgePath(42, FAR_PEAKS, -140, W + 20, 60), []);
+  const near = useMemo(() => ridgePath(44, nearPeaks(theme), -140, W + 20, 60), [theme]);
+  const farC = night ? '#26503f' : time === 'dusk' ? '#9c8fa8' : '#a9d67a';
+  const nearC = night ? '#1a4431' : time === 'dusk' ? '#5f7a5a' : '#3aa655';
   return (
     <g>
       <defs>
@@ -155,24 +217,134 @@ const Backdrop = memo(function Backdrop({ time, farRef, scenery }: { time: DayTi
             <rect x={39} y={9} width={10} height={6} fill={time === 'dusk' ? '#f6a85a' : '#ffe27a'} />
           </g>
         )}
-        <path d={far} fill={night ? '#26503f' : time === 'dusk' ? '#9c8fa8' : '#a9d67a'} />
-        <path d={near} fill={night ? '#1a4431' : time === 'dusk' ? '#5f7a5a' : '#3aa655'} />
+        <path d={far} fill={farC} />
+        {theme.skyline === 'catedral' && <CathedralSkyline time={time} />}
+        <path d={near} fill={nearC} />
+        {theme.skyline === 'catedral' && <BarbosasTop time={time} />}
+        {theme.skyline === 'cachoeira' && <FallsSkyline time={time} />}
       </g>
     </g>
   );
 });
 
+/** Leopoldina: a torre da Catedral aparecendo no alto da serra, vista de qualquer lugar do mapa. */
+function CathedralSkyline({ time }: { time: DayTime }) {
+  const night = time === 'night';
+  const x = 248;
+  const base = ridgeY(42, FAR_PEAKS, x) + 2;
+  const wall = night ? '#5a6a7a' : time === 'dusk' ? '#c9b8c4' : '#efe3c3';
+  const spire = night ? '#3d5060' : time === 'dusk' ? '#8a7f96' : '#7fa3b8';
+  return (
+    <g>
+      <rect x={x - 9} y={base - 5} width={18} height={6} fill={wall} />
+      <rect x={x - 10} y={base - 6} width={20} height={1} fill={night ? '#4a3a36' : '#9a4a34'} />
+      <rect x={x - 3} y={base - 17} width={6} height={12} fill={wall} />
+      <rect x={x - 2} y={base - 21} width={4} height={4} fill={spire} />
+      <rect x={x - 1} y={base - 24} width={2} height={3} fill={spire} />
+      <rect x={x - 0.5} y={base - 27} width={1} height={3} fill="#f2b705" />
+      <rect x={x - 1.5} y={base - 26} width={3} height={1} fill="#f2b705" />
+      <rect x={x - 1} y={base - 14} width={2} height={3} fill={night ? '#ffd76a' : '#2a3a44'} />
+      {night && <circle cx={x} cy={base - 12} r={5} fill="#ffd76a" opacity={0.18} />}
+    </g>
+  );
+}
+
+/** Leopoldina: a casinha e a bandeira da Folia no alto da Serra dos Barbosas. */
+function BarbosasTop({ time }: { time: DayTime }) {
+  const night = time === 'night';
+  const [x, y] = BARBOSAS;
+  return (
+    <g>
+      <rect x={x - 4} y={y - 1} width={6} height={4} fill={night ? '#6a7680' : '#f4efe2'} />
+      <rect x={x - 5} y={y - 2} width={8} height={1} fill={night ? '#4a3a36' : '#c0573e'} />
+      <rect x={x - 3} y={y} width={1} height={1} fill={night ? '#ffd76a' : '#7fa8be'} />
+      <rect x={x + 5} y={y - 9} width={1} height={12} fill="#6b4423" />
+      <rect className="cw-sway" x={x + 6} y={y - 9} width={4} height={3} fill="#1f6fb3" style={{ animationDuration: '1.8s', '--a': '8deg' } as CSSProperties} />
+      <rect x={x + 6} y={y - 6} width={1} height={2} fill="#d64545" />
+      <rect x={x + 8} y={y - 6} width={1} height={2} fill="#f2b705" />
+    </g>
+  );
+}
+
+/** Itamarati: a Cachoeira Poeira d'Água descendo a serra, com a névoa e o arco-íris que aparece e some. */
+function FallsSkyline({ time }: { time: DayTime }) {
+  const night = time === 'night';
+  const [x, top] = FALLS;
+  const bottom = 44;
+  const water = night ? '#5a8fa8' : '#d8f2fa';
+  const rock = night ? '#355a4a' : '#7a8a78';
+  // O paredão de pedra vai abrindo morro abaixo, sempre dentro da encosta.
+  const cliff = Array.from({ length: bottom - top - 4 }, (_, i) => {
+    const y = top + 4 + i;
+    const hw = Math.min(2 + i * 0.35, ((y - top) / 0.8) * 0.75);
+    return <rect key={i} x={x - hw} y={y} width={hw * 2} height={1} fill={rock} />;
+  });
+  return (
+    <g>
+      {cliff}
+      <rect x={x - 1.5} y={top + 5} width={3} height={bottom - top - 5} fill={water} />
+      <rect x={x - 2.5} y={top + 16} width={5} height={bottom - top - 16} fill={water} />
+      {Array.from({ length: 3 }, (_, i) => (
+        <rect key={i} className="w-fall" x={x - 1.5 + i * 1.4} y={top + 5} width={0.7} height={6} fill="#ffffff" style={{ animationDelay: `${-i * 0.4}s`, animationDuration: '1.4s' }} />
+      ))}
+      {[-5, -1, 3, 6].map((d, i) => (
+        <circle key={d} className="w-mist" cx={x + d} cy={bottom - 1} r={2.6} fill="#ffffff" opacity={0.5} style={{ animationDelay: `${-i * 0.6}s` }} />
+      ))}
+      {time === 'day' && (
+        <g className="cw-rainbow" fill="none" strokeWidth={1}>
+          {['#d64545', '#f2b705', '#3aa655', '#2f5fb3'].map((c, i) => (
+            <path key={c} d={`M${x - 14 + i} ${bottom} A${14 - i} ${12 - i} 0 0 1 ${x + 14 - i} ${bottom}`} stroke={c} opacity={0.55} />
+          ))}
+        </g>
+      )}
+    </g>
+  );
+}
+
 /** Chão: grama, caminhos com pedrinhas, praça, rio, ponte e sombras das construções. */
-const Ground = memo(function Ground({ places, scenery }: { places: Place[]; scenery: Scenery }) {
+const Ground = memo(function Ground({ places, scenery, theme, geo }: { places: Place[]; scenery: Scenery; theme: CityTheme; geo: CityGeo }) {
+  const { road, riverX, plaza, bridge } = geo;
+  const LAKE = geo.lake ?? { cx: -999, cy: -999, rx: 1, ry: 1 };
   const g = useMemo(() => {
     const rand = seeded(42);
     const patches = Array.from({ length: 180 }, () => ({ x: Math.round(rand() * W), y: 46 + Math.round(rand() * (H - 46)), w: 2 + Math.round(rand() * 3), c: rand() > 0.5 ? '#6fae3c' : '#8ccb52' }));
-    const river: number[] = [];
-    for (let y = 36; y < H; y++) river.push(riverX(y));
-    return { patches, river };
-  }, []);
-  const pathC = '#e3cf9a';
-  const bx = riverX(MAIN_PATH.y + 4);
+    const river: { y: number; x: number }[] = [];
+    for (let y = geo.riverTop; y < H; y++) river.push({ y, x: riverX(y) });
+    // Pedrinhas nas margens do córrego (Leopoldina)
+    const stones = Array.from({ length: 120 }, () => {
+      const y = Math.max(geo.riverTop, 44) + Math.round(rand() * (H - 46));
+      const side = rand() > 0.5 ? 1 : -1;
+      return { x: riverX(y) + side * (4 + Math.round(rand() * 2)) - (side < 0 ? 1 : 0), y, c: rand() > 0.5 ? '#c9c2ae' : '#7d7768' };
+    }).filter((s) => s.y < bridge.y0 - 1 || s.y > bridge.y1 + 5);
+    // A estrada, em faixas de colunas com a mesma altura (assim ela pode subir e descer).
+    const strips: { x: number; w: number; top: number }[] = [];
+    for (let x = 10; x < W - 10; x++) {
+      const top = road(x);
+      const last = strips[strips.length - 1];
+      if (last && last.top === top) last.w++;
+      else strips.push({ x, w: 1, top });
+    }
+    // Pé-de-moleque (Leopoldina): pedras irregulares em fileiras desencontradas.
+    const cobbles: { x: number; y: number; w: number; c: string }[] = [];
+    if (geo.paving === 'pedra')
+      for (let x = 10; x < W - 12; x += 3)
+        for (let r = 0; r < 4; r++) {
+          const xx = x + (r % 2) * 1.5;
+          cobbles.push({ x: xx, y: road(Math.round(xx)) + r * 2, w: 2 + (rand() > 0.6 ? 0.5 : 0), c: rand() > 0.55 ? '#c6bfae' : rand() > 0.5 ? '#b3ac9b' : '#8f897b' });
+        }
+    // Calçada portuguesa (Leopoldina): ondas pretas sobre o chão claro da praça.
+    const mosaic: { x: number; y: number }[] = [];
+    if (geo.paving === 'pedra')
+      for (let yy = -10; yy <= 10; yy += 3)
+        for (let xx = -23; xx <= 23; xx++) {
+          const wy = yy + Math.round(Math.sin(xx / 3) * 1.2);
+          if ((xx / 23) ** 2 + (wy / 11) ** 2 < 1) mosaic.push({ x: plaza.x + xx, y: plaza.y + wy });
+        }
+    return { patches, river, stones, strips, cobbles, mosaic };
+  }, [geo, road, riverX, plaza, bridge]);
+  const pave = PAVING[geo.paving];
+  const pathC = pave.fill;
+  const bx = bridge.x;
   return (
     <g>
       <rect y={42} width={W} height={H - 42} fill="#7dbb45" />
@@ -180,43 +352,187 @@ const Ground = memo(function Ground({ places, scenery }: { places: Place[]; scen
       {g.patches.map((p, i) => (
         <rect key={i} x={p.x} y={p.y} width={p.w} height={1} fill={p.c} />
       ))}
-      {/* Caminhos */}
-      <rect x={10} y={MAIN_PATH.y - 1} width={W - 20} height={MAIN_PATH.h + 2} fill="#c9b27a" />
-      <rect x={10} y={MAIN_PATH.y} width={W - 20} height={MAIN_PATH.h} fill={pathC} />
+      {/* Caminhos: a estrada principal e um caminho até a porta de cada lugar */}
       {places
         .filter((p) => p.kind !== 'fountain' && p.kind !== 'bridge')
         .map((p) => {
-          const y0 = Math.min(p.y, MAIN_PATH.y);
-          const y1 = Math.max(p.y, MAIN_PATH.y + MAIN_PATH.h);
+          const ry = road(p.x);
+          const y0 = Math.min(p.y, ry);
+          const y1 = Math.max(p.y, ry + geo.roadH);
           return (
             <g key={p.id}>
-              <rect x={p.x - 5} y={y0} width={10} height={y1 - y0} fill="#c9b27a" />
+              <rect x={p.x - 5} y={y0} width={10} height={y1 - y0} fill={pave.edge} />
               <rect x={p.x - 4} y={y0} width={8} height={y1 - y0} fill={pathC} />
+              {geo.paving === 'pedra' &&
+                Array.from({ length: Math.floor((y1 - y0) / 2) }, (_, i) => <rect key={i} x={p.x - 4 + (i % 2) * 1.5} y={y0 + i * 2} width={2} height={1} fill={i % 3 ? '#c6bfae' : '#8f897b'} />)}
+              {geo.paving === 'pedra' &&
+                Array.from({ length: Math.floor((y1 - y0) / 2) }, (_, i) => <rect key={`b${i}`} x={p.x + 0.5 + (i % 2) * 1.5} y={y0 + i * 2} width={2} height={1} fill={i % 3 === 1 ? '#8f897b' : '#c6bfae'} />)}
             </g>
           );
         })}
-      {scenery.pebbles.map((p, i) => (
-        <rect key={i} x={p.x} y={p.y} width={1} height={1} fill={i % 2 ? '#cdb983' : '#f0e2b8'} />
-      ))}
-      <ellipse cx={PLAZA.x} cy={PLAZA.y} rx={25} ry={13} fill="#bdb49a" />
-      <ellipse cx={PLAZA.x} cy={PLAZA.y} rx={24} ry={12} fill="#d9d2bf" />
-      <ellipse cx={PLAZA.x} cy={PLAZA.y} rx={17} ry={8} fill="none" stroke="#c9c0a6" strokeWidth={1} />
-      {/* Sombras das construções */}
-      {places.filter((p) => p.kind !== 'bridge').map((p) => (
-        <ellipse key={p.id} cx={p.x + (p.kind === 'church' ? 6 : 2)} cy={p.y + 1} rx={p.kind === 'church' ? 34 : p.kind === 'hotel' ? 38 : p.kind === 'board' ? 18 : 24} ry={3} fill="#000" opacity={0.13} />
-      ))}
-      {/* Rio e ponte */}
-      {g.river.map((x, i) => (
-        <g key={i}>
-          <rect x={x - RIVER_HALF - 1} y={36 + i} width={RIVER_HALF * 2 + 2} height={1} fill="#2c7f42" />
-          <rect x={x - RIVER_HALF} y={36 + i} width={RIVER_HALF * 2} height={1} fill="#12a3a0" />
-          <rect x={x - RIVER_HALF + 2} y={36 + i} width={2} height={1} fill="#0e8f8c" />
+      {g.strips.map((s) => (
+        <g key={s.x}>
+          <rect x={s.x} y={s.top - 1} width={s.w} height={geo.roadH + 2} fill={pave.edge} />
+          <rect x={s.x} y={s.top} width={s.w} height={geo.roadH} fill={pathC} />
+          {/* Itamarati: marcas das rodas de carro de boi na terra vermelha */}
+          {geo.paving === 'barro' && <rect x={s.x} y={s.top + 2} width={s.w} height={1} fill="#b57548" />}
+          {geo.paving === 'barro' && <rect x={s.x} y={s.top + 5} width={s.w} height={1} fill="#b57548" />}
         </g>
       ))}
-      <BridgeDeck bx={bx} />
+      {g.cobbles.map((c, i) => (
+        <rect key={`c${i}`} x={c.x} y={c.y} width={c.w} height={1} fill={c.c} />
+      ))}
+      {geo.paving !== 'pedra' &&
+        scenery.pebbles.map((p, i) => <rect key={i} x={p.x} y={p.y} width={1} height={1} fill={pave.dots[i % 2]} />)}
+      {/* Praça */}
+      {geo.paving === 'pedra' ? (
+        <>
+          <ellipse cx={plaza.x} cy={plaza.y} rx={26} ry={14} fill="#6f6a5e" />
+          <ellipse cx={plaza.x} cy={plaza.y} rx={25} ry={13} fill="#efeadc" />
+          {g.mosaic.map((m, i) => (
+            <rect key={`m${i}`} x={m.x} y={m.y} width={1} height={1} fill="#2b2f33" />
+          ))}
+        </>
+      ) : geo.paving === 'barro' ? (
+        <>
+          <ellipse cx={plaza.x} cy={plaza.y} rx={27} ry={14} fill="#4f8f2c" />
+          <ellipse cx={plaza.x} cy={plaza.y} rx={25} ry={13} fill="#9a5f3a" />
+          <ellipse cx={plaza.x} cy={plaza.y} rx={24} ry={12} fill="#dcae80" />
+          <ellipse cx={plaza.x} cy={plaza.y} rx={16} ry={7} fill="none" stroke="#c98a5a" strokeWidth={1} />
+          {Array.from({ length: 16 }, (_, i) => {
+            const a = (i / 16) * Math.PI * 2;
+            return <rect key={i} x={plaza.x + Math.cos(a) * 26} y={plaza.y + Math.sin(a) * 13.5} width={1} height={1} fill={['#f2b705', '#ec6a8c', '#ffffff', '#d64545'][i % 4]} />;
+          })}
+        </>
+      ) : (
+        <>
+          <ellipse cx={plaza.x} cy={plaza.y} rx={25} ry={13} fill="#bdb49a" />
+          <ellipse cx={plaza.x} cy={plaza.y} rx={24} ry={12} fill="#d9d2bf" />
+          <ellipse cx={plaza.x} cy={plaza.y} rx={17} ry={8} fill="none" stroke="#c9c0a6" strokeWidth={1} />
+        </>
+      )}
+      {/* Sombras das construções */}
+      {places.filter((p) => p.kind !== 'bridge' && p.kind !== 'pier').map((p) => (
+        <ellipse key={p.id} cx={p.x + (p.kind === 'church' ? 6 : 2)} cy={p.y + 1} rx={p.kind === 'church' ? 34 : p.kind === 'hotel' ? 38 : p.kind === 'board' || p.kind === 'monumento' ? 14 : 24} ry={3} fill="#000" opacity={0.13} />
+      ))}
+      {/* Água e travessia: cada cidade tem a sua */}
+      {theme.water === 'corrego' ? (
+        <>
+          {g.river.map(({ x, y }, i) => (
+            <g key={i}>
+              <rect x={x - RIVER_HALF - 1} y={y} width={RIVER_HALF * 2 + 2} height={1} fill="#6f7a62" />
+              <rect x={x - RIVER_HALF} y={y} width={RIVER_HALF * 2} height={1} fill={i % 5 === 0 ? '#a8a291' : '#9d978b'} />
+              <rect x={x - 3} y={y} width={6} height={1} fill="#4fb3cf" />
+              <rect x={x - 2 + ((i >> 2) % 3)} y={y} width={1} height={1} fill="#8fd6e8" />
+            </g>
+          ))}
+          {g.stones.map((s, i) => (
+            <rect key={`s${i}`} x={s.x} y={s.y} width={2} height={1} fill={s.c} />
+          ))}
+          {/* Pedras grandes no leito, onde a água faz espuma */}
+          {[70, 112, 186, 214].map((y, i) => (
+            <g key={`r${y}`}>
+              <rect x={riverX(y) - 1 + (i % 2 ? 1 : -1)} y={y} width={3} height={2} fill="#7d7768" />
+              <rect x={riverX(y) - 1 + (i % 2 ? 1 : -1)} y={y} width={3} height={1} fill="#b4ac96" />
+              <rect x={riverX(y) - 2 + (i % 2 ? 1 : -1)} y={y + 2} width={5} height={1} fill="#e9fbff" opacity={0.8} />
+            </g>
+          ))}
+          <StoneBridge bx={bx} y0={bridge.y0} y1={bridge.y1} />
+        </>
+      ) : (
+        <>
+          {g.river.map(({ x, y }, i) => (
+            <g key={i}>
+              <rect x={x - RIVER_HALF - 1} y={y} width={RIVER_HALF * 2 + 2} height={1} fill="#2c7f42" />
+              <rect x={x - RIVER_HALF} y={y} width={RIVER_HALF * 2} height={1} fill="#12a3a0" />
+              <rect x={x - RIVER_HALF + 2} y={y} width={2} height={1} fill="#0e8f8c" />
+            </g>
+          ))}
+          {theme.water === 'represa' ? (
+            <>
+              <ellipse cx={LAKE.cx} cy={LAKE.cy} rx={LAKE.rx + 3} ry={LAKE.ry + 3} fill="#c9b27a" />
+              <ellipse cx={LAKE.cx} cy={LAKE.cy} rx={LAKE.rx + 1} ry={LAKE.ry + 1} fill="#2c7f42" />
+              <ellipse cx={LAKE.cx} cy={LAKE.cy} rx={LAKE.rx} ry={LAKE.ry} fill="#12a3a0" />
+              <ellipse cx={LAKE.cx} cy={LAKE.cy + 3} rx={LAKE.rx - 8} ry={LAKE.ry - 7} fill="#0e8f8c" />
+              <ellipse cx={LAKE.cx - 10} cy={LAKE.cy - 8} rx={14} ry={3} fill="#7fd8d4" opacity={0.35} />
+              {/* Vitórias-régias */}
+              {[[-24, 2], [-18, 6], [20, -4], [28, 3], [6, 8]].map(([dx, dy], i) => (
+                <g key={`v${i}`}>
+                  <rect x={LAKE.cx + dx - 2} y={LAKE.cy + dy} width={5} height={2} fill="#2f8a3a" />
+                  <rect x={LAKE.cx + dx - 1} y={LAKE.cy + dy} width={3} height={1} fill="#4caf50" />
+                  {i % 2 === 0 && <rect x={LAKE.cx + dx} y={LAKE.cy + dy - 1} width={1} height={1} fill="#f7a1b5" />}
+                </g>
+              ))}
+              {/* Taboas na beira */}
+              {[-40, -34, 30, 38].map((d, i) => (
+                <g key={d}>
+                  <rect x={LAKE.cx + d} y={LAKE.cy + (i % 2 ? -6 : 6)} width={1} height={5} fill="#3a8a35" />
+                  <rect x={LAKE.cx + d} y={LAKE.cy + (i % 2 ? -7 : 5)} width={1} height={2} fill="#6b4423" />
+                </g>
+              ))}
+              {/* Muro da barragem, de onde o rio sai, com a água espumando */}
+              <rect x={riverX(LAKE.cy + LAKE.ry) - 9} y={LAKE.cy + LAKE.ry - 2} width={18} height={4} fill="#1b2b33" />
+              <rect x={riverX(LAKE.cy + LAKE.ry) - 8} y={LAKE.cy + LAKE.ry - 1} width={16} height={2} fill="#b9b2a0" />
+              <rect x={riverX(LAKE.cy + LAKE.ry) - 8} y={LAKE.cy + LAKE.ry - 1} width={16} height={1} fill="#d8d2c2" />
+              {[-3, 0, 3].map((d) => (
+                <rect key={d} className="w-fall" x={riverX(LAKE.cy + LAKE.ry) + d} y={LAKE.cy + LAKE.ry + 2} width={1} height={3} fill="#ffffff" style={{ animationDuration: '1.2s', animationDelay: `${d * 0.13}s` }} />
+              ))}
+              <WoodBridge bx={bx} y0={bridge.y0} y1={bridge.y1} />
+            </>
+          ) : (
+            <BridgeDeck bx={bx} />
+          )}
+        </>
+      )}
     </g>
   );
 });
+
+/** Leopoldina: pontezinha de pedra em arco sobre o Ribeirão Feijão Cru. */
+function StoneBridge({ bx, y0, y1 }: { bx: number; y0: number; y1: number }) {
+  const half = 13;
+  return (
+    <g>
+      <rect x={bx - half - 1} y={y1 + 2} width={half * 2 + 3} height={3} fill="#000" opacity={0.18} />
+      <rect x={bx - half} y={y0 + 1} width={half * 2 + 1} height={y1 - y0} fill="#c9c2ae" />
+      {Array.from({ length: 6 }, (_, r) =>
+        Array.from({ length: 7 }, (_, c) => <rect key={`${r}${c}`} x={bx - half + c * 4 + (r % 2) * 2} y={y0 + 2 + r * 2} width={3} height={1} fill={(r + c) % 3 ? '#b4ac96' : '#ddd6c2'} />),
+      )}
+      {/* Muretas de pedra e o arco aparecendo na frente */}
+      <rect x={bx - half - 1} y={y0} width={half * 2 + 3} height={2} fill="#8f887a" />
+      <rect x={bx - half - 1} y={y1} width={half * 2 + 3} height={3} fill="#a39b88" />
+      <rect x={bx - half - 1} y={y1} width={half * 2 + 3} height={1} fill="#c9c2ae" />
+      <rect x={bx - 5} y={y1 + 2} width={10} height={3} fill="#2a5a6a" />
+      <rect x={bx - 4} y={y1 + 1} width={8} height={1} fill="#2a5a6a" />
+      <rect x={bx - 3} y={y1 + 4} width={6} height={1} fill="#4fb3cf" />
+    </g>
+  );
+}
+
+/** Itamarati: passarela de madeira sobre o rio que desce da represa. */
+function WoodBridge({ bx, y0, y1 }: { bx: number; y0: number; y1: number }) {
+  const half = 13;
+  return (
+    <g>
+      <rect x={bx - half - 1} y={y1 + 2} width={half * 2 + 3} height={3} fill="#000" opacity={0.18} />
+      <rect x={bx - half} y={y0 + 1} width={half * 2 + 1} height={y1 - y0} fill="#a0703e" />
+      {Array.from({ length: 14 }, (_, i) => (
+        <rect key={i} x={bx - half + i * 2} y={y0 + 1} width={0.6} height={y1 - y0} fill="#7a4a25" />
+      ))}
+      {[y0, y1 - 1].map((yy) => (
+        <g key={yy}>
+          <rect x={bx - half - 1} y={yy} width={half * 2 + 3} height={1} fill="#5c3a1c" />
+          {Array.from({ length: 8 }, (_, i) => (
+            <rect key={i} x={bx - half + i * 4} y={yy - 2} width={1} height={3} fill="#5c3a1c" />
+          ))}
+        </g>
+      ))}
+      {[bx - 8, bx + 8].map((px) => (
+        <rect key={px} x={px - 1} y={y1 + 1} width={2} height={4} fill="#5c3a1c" />
+      ))}
+    </g>
+  );
+}
 
 /** Tufos de grama e flores que balançam ao vento, cada um no seu ritmo. */
 const Meadow = memo(function Meadow({ scenery }: { scenery: Scenery }) {
@@ -237,6 +553,19 @@ const Meadow = memo(function Meadow({ scenery }: { scenery: Scenery }) {
           <rect x={f.x} y={f.y - 3} width={1} height={1} fill="#f2b705" />
         </g>
       ))}
+      {scenery.fences.map((f) => (
+        <g key={`fc${f.x}`}>
+          <rect x={f.x} y={f.y + 1} width={14} height={1} fill="#000" opacity={0.12} />
+          {[0, 4.5, 9, 13].map((d) => (
+            <g key={d}>
+              <rect x={f.x + d} y={f.y - 5} width={1} height={6} fill="#6b4423" />
+              <rect x={f.x + d} y={f.y - 6} width={1} height={1} fill="#8a5a2b" />
+            </g>
+          ))}
+          <rect x={f.x} y={f.y - 4} width={14} height={1} fill="#a0703e" />
+          <rect x={f.x} y={f.y - 2} width={14} height={1} fill="#8a5a2b" />
+        </g>
+      ))}
       {scenery.benches.map((b) => (
         <g key={b.x}>
           <rect x={b.x} y={b.y + 3} width={12} height={1} fill="#000" opacity={0.15} />
@@ -250,26 +579,55 @@ const Meadow = memo(function Meadow({ scenery }: { scenery: Scenery }) {
   );
 });
 
-const CityTree = memo(function CityTree({ x, y, dur, delay, shaking, onTap }: { x: number; y: number; dur: number; delay: number; shaking: boolean; onTap: (x: number, y: number) => void }) {
+const CityTree = memo(function CityTree({ x, y, dur, delay, shaking, ipe, onTap }: { x: number; y: number; dur: number; delay: number; shaking: boolean; ipe?: string; onTap: (x: number, y: number, ipe?: string) => void }) {
   return (
     <g
       onClick={(e) => {
         e.stopPropagation();
-        onTap(x, y);
+        onTap(x, y, ipe);
       }}
       className="cw-tap"
     >
       <ellipse cx={x + 1} cy={y} rx={8} ry={2} fill="#000" opacity={0.14} />
       <g className={`cw-tree ${shaking ? 'shake' : ''}`} style={{ animationDuration: shaking ? undefined : `${dur}s`, animationDelay: shaking ? undefined : `${delay}s` }}>
         <g transform={`translate(${x - (TREE_W * TREE_SCALE) / 2} ${y - TREE_H * TREE_SCALE}) scale(${TREE_SCALE})`}>
-          <Pixels runs={treeRuns} />
+          <Pixels runs={ipe ? ipeRuns(ipe) : treeRuns} />
         </g>
       </g>
     </g>
   );
 });
 
-const Lamp = memo(function Lamp({ x, y, night }: { x: number; y: number; night: boolean }) {
+const Lamp = memo(function Lamp({ x, y, night, style = 'terra' }: { x: number; y: number; night: boolean; style?: CityGeo['paving'] }) {
+  // Leopoldina: lampião colonial preso num braço de ferro.
+  if (style === 'pedra')
+    return (
+      <g>
+        <rect x={x - 1} y={y} width={4} height={1} fill="#000" opacity={0.18} />
+        <rect x={x} y={y - 15} width={1} height={15} fill="#1f2326" />
+        <rect x={x - 1} y={y - 3} width={3} height={3} fill="#1f2326" />
+        <rect x={x} y={y - 15} width={4} height={1} fill="#1f2326" />
+        <rect x={x + 3} y={y - 15} width={1} height={2} fill="#1f2326" />
+        <rect x={x + 1.5} y={y - 13} width={4} height={1} fill="#1f2326" />
+        <rect x={x + 2} y={y - 12} width={3} height={4} fill="#1f2326" />
+        <rect x={x + 2.5} y={y - 11.5} width={2} height={3} fill={night ? '#ffd76a' : '#e8e2c8'} />
+        <rect x={x + 3} y={y - 8} width={1} height={1} fill="#1f2326" />
+      </g>
+    );
+  // Itamarati: poste de madeira com a lâmpada pendurada (a luz que vem da usina).
+  if (style === 'barro')
+    return (
+      <g>
+        <rect x={x - 1} y={y} width={4} height={1} fill="#000" opacity={0.18} />
+        <rect x={x} y={y - 18} width={1.5} height={18} fill="#6b4423" />
+        <rect x={x + 0.5} y={y - 18} width={0.5} height={18} fill="#8a5a2b" />
+        <rect x={x - 3} y={y - 17} width={8} height={1} fill="#5c3a1c" />
+        <rect x={x - 3} y={y - 18} width={1} height={1} fill="#e9e4da" />
+        <rect x={x + 4} y={y - 18} width={1} height={1} fill="#e9e4da" />
+        <rect x={x + 4.3} y={y - 16} width={0.4} height={2} fill="#2b2f33" />
+        <rect x={x + 3.5} y={y - 14} width={2} height={2} fill={night ? '#fff2b0' : '#dfe8e6'} />
+      </g>
+    );
   return (
     <g>
       <rect x={x - 1} y={y} width={4} height={1} fill="#000" opacity={0.18} />
@@ -294,7 +652,7 @@ interface Npc extends Vec {
   sayUntil: number;
 }
 
-type PKind = 'leaf' | 'dust' | 'spark' | 'ripple' | 'note' | 'drop' | 'marker' | 'petal';
+type PKind = 'leaf' | 'dust' | 'spark' | 'ripple' | 'note' | 'drop' | 'marker' | 'petal' | 'ipe' | 'fish';
 interface Particle extends Vec {
   id: number;
   kind: PKind;
@@ -355,9 +713,11 @@ interface Dove extends Vec {
 
 let uid = 1;
 
-function initLife(places: Place[], targets: Vec[]) {
+function initLife(places: Place[], targets: Vec[], perches: Vec[], theme: CityTheme) {
   const fountain = places.find((p) => p.kind === 'fountain');
+  const homes = [...perches].sort(() => Math.random() - 0.5).slice(0, theme.bird === 'garca' ? 3 : theme.bird === 'assum' ? 5 : 0);
   return {
+    perchers: homes.map((h): Percher => ({ id: uid++, x: h.x, y: h.y, mode: 'perch', t0: 0, sx: h.x, sy: h.y, tx: h.x, ty: h.y, face: pick([-1, 1]), peck: 0, sing: 0 })),
     npcs: Array.from({ length: 4 }, (): Npc => {
       const at = pick(targets);
       return { id: uid++, x: at.x, y: at.y, path: [], wait: rnd(0, 3), walk: 0, speed: rnd(16, 26), config: randomLook(), say: null, sayUntil: 0 };
@@ -371,7 +731,7 @@ function initLife(places: Place[], targets: Vec[]) {
     glows: Array.from({ length: 18 }, (): Glow => ({ x: rnd(10, W - 10), y: rnd(56, H - 4), ph: rnd(0, 6), f: rnd(1.2, 3.2), vx: rnd(-3, 3), vy: rnd(-2, 2) })),
     clouds: Array.from({ length: 5 }, (): Cloud => ({ x: rnd(-40, W), y: rnd(2, 24), w: rnd(14, 32), speed: rnd(1.2, 3.6) })),
     flocks: [] as Flock[],
-    timers: { spark: 0, leaf: rnd(1, 3), flock: rnd(4, 12), drop: 0, dust: 0, glint: 0 },
+    timers: { spark: 0, leaf: rnd(1, 3), flock: rnd(4, 12), drop: 0, dust: 0, glint: 0, bell: rnd(8, 14), fish: rnd(3, 6), ipe: rnd(1, 3), amb: rnd(1, 3) },
     fountain: fountain ? { x: fountain.x, y: fountain.y - 8 } : null,
   };
 }
@@ -391,21 +751,31 @@ export interface CityWorldProps {
   hero?: AvatarConfig | null;
   /** Congela a tela (usado ao trocar de página: a navegação do roteador é de baixa prioridade e não pode competir com 60 quadros por segundo). */
   paused?: boolean;
+  /** A cidade: muda a água, o horizonte, os passarinhos e as falas (Cataguases se não vier). */
+  city?: CityConfig;
   children?: ReactNode;
 }
 
-export function CityWorld({ places, time, onArrive, demo, introLines, introKey = 'cidade:intro:v3', hero = null, paused, children }: CityWorldProps) {
+export function CityWorld({ places, time, onArrive, demo, introLines, introKey = 'cidade:intro:v3', hero = null, paused, city = CITIES.cataguases, children }: CityWorldProps) {
   const night = time === 'night';
-  const scenery = useMemo(() => makeScenery(places), [places]);
+  const theme = city.theme;
+  const NPC_LINES_DAY = city.npcDay;
+  const NPC_LINES_NIGHT = city.npcNight;
+  const DOVE_LINES = city.dove;
+  const geo = geoFor(city.id);
+  const LAKE = geo.lake;
+  const lake = theme.water === 'represa' && !!LAKE;
+  const blocked = (x: number, y: number) => inWater(geo, x, y);
+  const scenery = useMemo(() => makeScenery(places, theme, geo), [places, theme, geo]);
   const targets = useMemo<Vec[]>(
     () => [
       ...places.map((p) => ({ x: p.x, y: p.y + 6 })),
-      ...[30, 70, 130, 170, 230, 270, 330, 370].map((x) => ({ x, y: MAIN_PATH.y + 4 })),
-      { x: PLAZA.x - 14, y: PLAZA.y + 10 },
-      { x: PLAZA.x + 14, y: PLAZA.y + 10 },
-      { x: PLAZA.x - 22, y: PLAZA.y - 8 },
+      ...[30, 70, 130, 170, 230, 270, 330, 370].filter((x) => Math.abs(x - geo.bridge.x) > 12).map((x) => ({ x, y: geo.road(x) + 4 })),
+      { x: geo.plaza.x - 14, y: geo.plaza.y + 10 },
+      { x: geo.plaza.x + 14, y: geo.plaza.y + 10 },
+      { x: geo.plaza.x - 22, y: geo.plaza.y - 8 },
     ],
-    [places],
+    [places, geo],
   );
 
   const viewport = useRef<HTMLDivElement>(null);
@@ -418,7 +788,8 @@ export function CityWorld({ places, time, onArrive, demo, introLines, introKey =
   const drag = useRef<{ x: number; y: number; cx: number; cy: number; moved: boolean } | null>(null);
   const suppress = useRef(false);
 
-  const pos = useRef({ ...SPAWN });
+  const pos = useRef({ ...geo.spawn });
+  const SPAWN = geo.spawn;
   const face = useRef(1);
   const idle = useRef(0);
   const frame = useRef<0 | 1 | 2>(0);
@@ -426,7 +797,13 @@ export function CityWorld({ places, time, onArrive, demo, introLines, introKey =
   const target = useRef<{ x: number; y: number; enter?: Place } | null>(null);
   const waypoints = useRef<Vec[]>([]);
   const dove = useRef<Dove>({ x: SPAWN.x + 14, y: SPAWN.y - 22, mode: 'follow', t0: 0, face: 1, peck: 0, hopX: 9, nextHop: 0, say: null, sayUntil: 0, landed: false });
-  const life = useRef(initLife(places, targets));
+  const life = useRef(initLife(places, targets, scenery.perches, theme));
+  const [arrival, setArrival] = useState(!demo);
+  useEffect(() => {
+    if (!arrival) return;
+    const id = setTimeout(() => setArrival(false), 3600);
+    return () => clearTimeout(id);
+  }, [arrival]);
   const clock = useRef(0);
   const pausedRef = useRef(false);
   pausedRef.current = !!paused;
@@ -466,10 +843,10 @@ export function CityWorld({ places, time, onArrive, demo, introLines, introKey =
   };
 
   const goTo = useCallback((x: number, y: number, enter?: Place) => {
-    waypoints.current = route(pos.current, { x, y }).slice(0, -1);
+    waypoints.current = route(geo, pos.current, { x, y }).slice(0, -1);
     target.current = { x, y, enter };
     cam.current.free = false;
-  }, []);
+  }, [geo]);
 
   const ringBell = useCallback((p: Place) => {
     sfx('bell');
@@ -479,21 +856,40 @@ export function CityWorld({ places, time, onArrive, demo, introLines, introKey =
   const enterPlace = useCallback(
     (p: Place) => {
       if (suppress.current || demo) return;
-      if (p.kind === 'church') ringBell(p);
+      if (p.kind === 'church' || p.kind === 'catedral') ringBell(p);
       goTo(p.x, p.y + 3, p);
     },
     [demo, goTo, ringBell],
   );
 
-  const tapTree = useCallback((x: number, y: number) => {
+  /** O passarinho voa para outro pouso (longe de quem chegou perto). */
+  const flyPercher = (b: Percher, t: number) => {
+    const spots = scenery.perches.filter((s) => Math.hypot(s.x - b.x, s.y - b.y) > 30 && !life.current.perchers.some((o) => o !== b && o.tx === s.x && o.ty === s.y));
+    const to = spots.length ? pick(spots) : { x: b.x, y: b.y };
+    Object.assign(b, { mode: 'fly', t0: t, sx: b.x, sy: b.y, tx: to.x, ty: to.y, face: to.x >= b.x ? 1 : -1 });
+  };
+
+  const tapPercher = (b: Percher) => {
+    if (suppress.current || demo) return;
+    sfx('chirp');
+    setTimeout(() => sfx('chirp'), 200);
+    b.sing = 1.6;
+    for (let i = 0; i < 3; i++) spawn('note', b.x + rnd(-2, 2), b.y - 6, { vx: rnd(-5, 5), vy: rnd(-12, -7), life: rnd(1.2, 1.8), c: theme.bird === 'garca' ? '#2f5fb3' : '#7b4fa0', seed: rnd(0, 6) + i });
+    if (theme.bird === 'garca') flyPercher(b, clock.current);
+  };
+
+  const tapTree = useCallback((x: number, y: number, ipe?: string) => {
     if (suppress.current || demo) return;
     const id = `${x}:${y}`;
     setShaking(id);
     setTimeout(() => setShaking((cur) => (cur === id ? null : cur)), 650);
     sfx('rustle');
-    const n = 4 + Math.floor(Math.random() * 4);
+    // Ipê sacudido vira uma chuva de flores.
+    const n = ipe ? 12 + Math.floor(Math.random() * 6) : 4 + Math.floor(Math.random() * 4);
     for (let i = 0; i < n; i++)
-      spawn(Math.random() > 0.8 ? 'petal' : 'leaf', x + rnd(-6, 6), y - rnd(8, 16), { vx: rnd(-4, 4), vy: rnd(5, 10), life: rnd(1.6, 2.8), c: pick(['#3aa655', '#8cc63f', '#1f7a4d', '#c9d84a']), floor: y + rnd(-2, 4) });
+      ipe
+        ? spawn('ipe', x + rnd(-8, 8), y - rnd(8, 18), { vx: rnd(-6, 6), vy: rnd(4, 9), life: rnd(2, 3.4), c: pick([ipe, shade(ipe, 0.35), shade(ipe, -0.15)]), floor: y + rnd(-2, 8) })
+        : spawn(Math.random() > 0.8 ? 'petal' : 'leaf', x + rnd(-6, 6), y - rnd(8, 16), { vx: rnd(-4, 4), vy: rnd(5, 10), life: rnd(1.6, 2.8), c: pick(['#3aa655', '#8cc63f', '#1f7a4d', '#c9d84a']), floor: y + rnd(-2, 4) });
     if (Math.random() < 0.35) {
       sfx('chirp');
       life.current.flocks.push({ id: uid++, x, y: y - 14, vx: pick([-1, 1]) * rnd(28, 40), vy: -rnd(14, 22), birds: [{ dx: 0, dy: 0, ph: rnd(0, 6) }] });
@@ -576,8 +972,8 @@ export function CityWorld({ places, time, onArrive, demo, introLines, introKey =
           const nx = clamp(p.x + (dx / n) * SPEED * dt, BOUNDS.x0, BOUNDS.x1);
           const ny = clamp(p.y + (dy / n) * SPEED * dt, BOUNDS.y0, BOUNDS.y1);
           const before = p.x + p.y;
-          if (!inRiver(nx, p.y)) p.x = nx;
-          if (!inRiver(p.x, ny)) p.y = ny;
+          if (!blocked(nx, p.y)) p.x = nx;
+          if (!blocked(p.x, ny)) p.y = ny;
           stuck = Math.abs(p.x + p.y - before) < 0.01 ? stuck + 1 : 0;
           if (stuck > 20) {
             target.current = null;
@@ -673,7 +1069,7 @@ export function CityWorld({ places, time, onArrive, demo, introLines, introKey =
         }
         const wp = n.path[0];
         if (!wp) {
-          n.path = route(n, (() => {
+          n.path = route(geo, n, (() => {
             const g = pick(targets);
             return { x: g.x + rnd(-4, 4), y: g.y + rnd(-2, 2) };
           })());
@@ -800,8 +1196,8 @@ export function CityWorld({ places, time, onArrive, demo, introLines, introKey =
       L.timers.spark -= dt;
       if (L.timers.spark <= 0) {
         L.timers.spark = rnd(0.06, 0.2);
-        const y = rnd(46, H);
-        if (y < BRIDGE.y0 - 1 || y > BRIDGE.y1 + 2) spawn('spark', riverX(y) + rnd(-RIVER_HALF + 1, RIVER_HALF - 2), y, { life: rnd(0.4, 1.1), vy: rnd(0.5, 2), c: night ? '#8fd6e0' : '#e9fbff' });
+        const y = rnd(Math.max(46, geo.riverTop + (LAKE ? LAKE.ry : 0)), H);
+        if (y < geo.bridge.y0 - 1 || y > geo.bridge.y1 + 2) spawn('spark', geo.riverX(y) + rnd(-RIVER_HALF + 1, RIVER_HALF - 2), y, { life: rnd(0.4, 1.1), vy: rnd(0.5, 2), c: night ? '#8fd6e0' : '#e9fbff' });
       }
       if (L.fountain) {
         L.timers.drop -= dt;
@@ -816,14 +1212,92 @@ export function CityWorld({ places, time, onArrive, demo, introLines, introKey =
         const tr = pick(scenery.trees);
         spawn('leaf', tr.x + rnd(-5, 5), tr.y - rnd(8, 15), { vx: rnd(-2, 2), vy: rnd(4, 7), life: rnd(2.4, 4), c: pick(['#3aa655', '#8cc63f', '#c9d84a', '#d9a441']), floor: tr.y + rnd(-1, 5) });
       }
+
+      // Florzinhas dos ipês caindo (Leopoldina: roxas; Itamarati: amarelas)
+      if (theme.ipe) {
+        L.timers.ipe -= dt;
+        if (L.timers.ipe <= 0) {
+          L.timers.ipe = rnd(0.4, 1.2);
+          const ipes = scenery.trees.filter((tr) => tr.ipe);
+          if (ipes.length) {
+            const tr = pick(ipes);
+            spawn('ipe', tr.x + rnd(-6, 6), tr.y - rnd(9, 16), { vx: rnd(-3, 3), vy: rnd(3, 6), life: rnd(2.6, 4.2), c: pick([theme.ipe, shade(theme.ipe, 0.35)]), floor: tr.y + rnd(-1, 6) });
+          }
+        }
+      }
+
+      // Leopoldina: de vez em quando o sino da Catedral toca e os passarinhos saem da torre.
+      const cat = theme.skyline === 'catedral' ? places.find((pl) => pl.kind === 'catedral') : undefined;
+      if (cat) {
+        L.timers.bell -= dt;
+        if (L.timers.bell <= 0) {
+          L.timers.bell = rnd(22, 36);
+          if (!demo && Math.hypot(p.x - cat.x, p.y - cat.y) < 110) sfx('bell');
+          for (let i = 0; i < 5; i++) spawn('note', cat.x + rnd(-4, 4), cat.y - 46, { vx: rnd(-6, 6), vy: rnd(-12, -7), life: rnd(1.6, 2.4), c: pick(['#1d3f86', '#7b4fa0', '#d64545']), seed: rnd(0, 6) + i });
+          L.flocks.push({ id: uid++, x: cat.x, y: cat.y - 56, vx: pick([-1, 1]) * rnd(26, 36), vy: -rnd(10, 16), birds: Array.from({ length: 4 }, (_, i) => ({ dx: i * rnd(4, 6), dy: (i % 2 ? 1 : -1) * i * 1.5, ph: rnd(0, 6) })) });
+        }
+      }
+
+      // Itamarati: peixinhos pulando na represa.
+      if (lake && LAKE) {
+        L.timers.fish -= dt;
+        if (L.timers.fish <= 0) {
+          L.timers.fish = rnd(2.5, 6);
+          const a = rnd(0, Math.PI * 2);
+          const fx = LAKE.cx + Math.cos(a) * LAKE.rx * rnd(0.2, 0.7);
+          const fy = LAKE.cy + Math.sin(a) * LAKE.ry * rnd(0.2, 0.7);
+          spawn('fish', fx, fy, { vx: pick([-1, 1]) * rnd(6, 10), vy: rnd(-26, -18), life: 3, c: pick(['#f2a65a', '#cfd8dc', '#e8772e']), floor: fy });
+          spawn('ripple', fx, fy, { life: 1, c: '#d6f6fa' });
+        }
+      }
+
+      // O que faz cada praça ter vida (como o chafariz de Cataguases):
+      // Leopoldina: a retreta tocando no coreto. Itamarati: o borrifo da cachoeira e a fumacinha da usina.
+      L.timers.amb -= dt;
+      if (L.timers.amb <= 0) {
+        const concha = places.find((pl) => pl.kind === 'concha');
+        const falls = places.find((pl) => pl.kind === 'cachoeira');
+        const usina = places.find((pl) => pl.kind === 'usina');
+        if (concha) {
+          L.timers.amb = rnd(0.5, 1.1);
+          spawn('note', concha.x + rnd(-8, 8), concha.y - 18, { vx: rnd(-5, 5), vy: rnd(-10, -6), life: rnd(1.6, 2.4), c: pick(['#7b4fa0', '#f2b705', '#d64545', '#ffffff']), seed: rnd(0, 6) });
+        } else if (falls) {
+          L.timers.amb = rnd(0.04, 0.09);
+          spawn('drop', falls.x + rnd(-6, 6), falls.y - 6, { vx: rnd(-9, 9), vy: rnd(-16, -8), life: 1.6, c: pick(['#ffffff', '#bfeaf2', '#d6f6fa']), floor: falls.y + rnd(-1, 2) });
+          if (usina && Math.random() < 0.08) spawn('dust', usina.x - 14 + rnd(-1, 1), usina.y - 26, { vx: rnd(1, 3), vy: rnd(-5, -3), life: rnd(1.4, 2), c: '#e9eef2' });
+        } else L.timers.amb = 5;
+      }
+
+      // Passarinhos da cidade: pousam, ciscam, cantam e voam quando alguém chega perto.
+      for (const b of L.perchers) {
+        if (b.mode === 'fly') {
+          const k = clamp((t - b.t0) / 1.3, 0, 1);
+          b.x = b.sx + (b.tx - b.sx) * k;
+          b.y = b.sy + (b.ty - b.sy) * k - Math.sin(Math.PI * k) * 16;
+          if (k >= 1) b.mode = 'perch';
+          continue;
+        }
+        b.peck = Math.max(0, b.peck - dt);
+        b.sing = Math.max(0, b.sing - dt);
+        if (b.peck <= 0 && Math.random() < dt * 0.6) b.peck = 0.25;
+        if (Math.random() < dt * 0.15) b.face *= -1;
+        if (!demo && Math.hypot(p.x - b.x, p.y - b.y) < (theme.bird === 'garca' ? 18 : 14)) flyPercher(b, t);
+      }
+
       for (const q of L.particles) {
         q.age += dt;
-        if (q.kind === 'drop') {
+        if (q.kind === 'drop' || q.kind === 'fish') {
           q.vy += 70 * dt;
           q.x += q.vx * dt;
           q.y += q.vy * dt;
-          if (q.vy > 0 && q.y > (q.floor ?? H)) q.age = q.life;
-        } else if (q.kind === 'leaf' || q.kind === 'petal') {
+          if (q.vy > 0 && q.y > (q.floor ?? H)) {
+            q.age = q.life;
+            if (q.kind === 'fish') {
+              spawn('ripple', q.x, q.floor!, { life: 1, c: '#d6f6fa' });
+              for (let i = 0; i < 3; i++) spawn('drop', q.x, q.floor!, { vx: rnd(-8, 8), vy: rnd(-18, -8), life: 1.2, c: '#bfeaf2', floor: q.floor! });
+            }
+          }
+        } else if (q.kind === 'leaf' || q.kind === 'petal' || q.kind === 'ipe') {
           if (q.y < (q.floor ?? H)) {
             q.x += (q.vx + Math.sin(q.age * 3 + q.seed) * 7) * dt;
             q.y += q.vy * dt;
@@ -912,11 +1386,19 @@ export function CityWorld({ places, time, onArrive, demo, introLines, introKey =
     if (suppress.current || demo || intro !== null) return;
     setHint(false);
     const { x, y } = toWorld(e);
-    if (Math.abs(x - riverX(y)) < RIVER_HALF + 1 && (y < BRIDGE.y0 || y > BRIDGE.y1)) {
+    const inLakeNow = lake && inLake(LAKE, x, y);
+    if ((y >= geo.riverTop && Math.abs(x - geo.riverX(y)) < RIVER_HALF + 1 && (y < geo.bridge.y0 || y > geo.bridge.y1)) || inLakeNow) {
       sfx('splash');
       spawn('ripple', x, y, { life: 1.1, c: '#d6f6fa' });
       setTimeout(() => spawn('ripple', x, y, { life: 0.9, c: '#d6f6fa' }), 180);
       for (let i = 0; i < 6; i++) spawn('drop', x, y, { vx: rnd(-10, 10), vy: rnd(-26, -14), life: 1.5, c: '#bfeaf2', floor: y });
+      // Na represa um peixe salta; no córrego de pedra, pula um sapinho.
+      if (inLakeNow) {
+        spawn('fish', x, y, { vx: pick([-1, 1]) * rnd(6, 10), vy: rnd(-30, -22), life: 3, c: pick(['#f2a65a', '#cfd8dc', '#e8772e']), floor: y });
+      } else if (theme.water === 'corrego' && Math.random() < 0.6) {
+        setTimeout(() => sfx('ribbit'), 150);
+        spawn('fish', x, y, { vx: pick([-1, 1]) * rnd(10, 14), vy: rnd(-24, -18), life: 3, c: '#4caf50', floor: y });
+      }
       return;
     }
     if (y < 48) return;
@@ -978,9 +1460,9 @@ export function CityWorld({ places, time, onArrive, demo, introLines, introKey =
     ...scenery.trees.map((tr) => ({
       key: `t${tr.x}:${tr.y}`,
       y: tr.y,
-      node: <CityTree x={tr.x} y={tr.y} dur={tr.dur} delay={tr.delay} shaking={shaking === `${tr.x}:${tr.y}`} onTap={tapTree} />,
+      node: <CityTree x={tr.x} y={tr.y} dur={tr.dur} delay={tr.delay} shaking={shaking === `${tr.x}:${tr.y}`} ipe={tr.ipe} onTap={tapTree} />,
     })),
-    ...scenery.lamps.map((l) => ({ key: `l${l.x}`, y: l.y, node: <Lamp x={l.x} y={l.y} night={night} /> })),
+    ...scenery.lamps.map((l) => ({ key: `l${l.x}`, y: l.y, node: <Lamp x={l.x} y={l.y} night={night} style={geo.paving} /> })),
     ...places
       .filter((pl) => pl.master && !pl.soon)
       .map((pl) => {
@@ -1039,11 +1521,11 @@ export function CityWorld({ places, time, onArrive, demo, introLines, introKey =
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
-      aria-label="Mapa de Cataguases: toque no chão para andar e nos lugares para visitar"
+      aria-label={`Mapa de ${city.name}: toque no chão para andar e nos lugares para visitar`}
     >
       <div className="cw-world" ref={worldEl} style={{ width: W * scale, height: H * scale }}>
         <svg className="cw-canvas" viewBox={`0 0 ${W} ${H}`} shapeRendering="crispEdges" onClick={onGroundClick}>
-          <Backdrop time={time} farRef={farRef} scenery={scenery} />
+          <Backdrop time={time} farRef={farRef} scenery={scenery} theme={theme} />
           <g ref={cloudRef}>
             {L.clouds.map((cl, i) => (
               <g key={i} fill={night ? '#3a5068' : time === 'dusk' ? '#ffe3d6' : '#ffffff'} opacity={night ? 0.55 : 0.92}>
@@ -1068,7 +1550,7 @@ export function CityWorld({ places, time, onArrive, demo, introLines, introKey =
               );
             }),
           )}
-          <Ground places={places} scenery={scenery} />
+          <Ground places={places} scenery={scenery} theme={theme} geo={geo} />
           {/* Sombras das nuvens passando pelo chão */}
           {!night &&
             L.clouds.map((cl, i) => <rect key={i} className="cw-cloud-shadow" x={cl.x * 1.1 + 10} y={70 + cl.y * 4} width={cl.w * 1.4} height={9} fill="#0b3a20" opacity={0.07} />)}
@@ -1098,15 +1580,71 @@ export function CityWorld({ places, time, onArrive, demo, introLines, introKey =
                   </g>
                 );
               case 'leaf':
-              case 'petal': {
+              case 'petal':
+              case 'ipe': {
                 const flat = Math.sin(q.age * 6 + q.seed) > 0;
                 return <rect key={q.id} x={q.x} y={q.y} width={flat ? 2 : 1} height={flat ? 1 : 2} fill={q.kind === 'petal' ? '#ec9ab0' : q.c} opacity={Math.min(1, fade * 2)} />;
+              }
+              case 'fish': {
+                const dir = q.vx >= 0 ? 1 : -1;
+                return (
+                  <g key={q.id}>
+                    <rect x={q.x - 1.5} y={q.y - 0.5} width={3} height={1.5} fill={q.c} />
+                    <rect x={dir > 0 ? q.x - 3 : q.x + 1.5} y={q.y - (q.vy < 0 ? 0 : 1)} width={1.5} height={1.5} fill={q.c} />
+                    <rect x={q.x + dir} y={q.y - 0.5} width={0.6} height={0.6} fill="#1b2b33" />
+                  </g>
+                );
               }
               case 'dust':
                 return <rect key={q.id} x={q.x} y={q.y} width={2} height={1} fill={q.c} opacity={fade * 0.9} />;
               default:
                 return <rect key={q.id} x={q.x} y={q.y} width={1} height={1} fill={q.c} opacity={q.kind === 'spark' ? Math.sin((q.age / q.life) * Math.PI) : 1} />;
             }
+          })}
+
+          {/* Assum-pretos (Leopoldina) e garças (Itamarati) */}
+          {L.perchers.map((b) => {
+            const flying = b.mode === 'fly';
+            const up = Math.sin(t * 18 + b.id) > 0;
+            const dy = b.peck > 0.12 ? 1 : 0;
+            return (
+              <g
+                key={b.id}
+                className="cw-tap"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  tapPercher(b);
+                }}
+                role="button"
+                aria-label={theme.bird === 'garca' ? 'Garça' : 'Assum-preto'}
+              >
+                <rect x={b.x - 5} y={b.y - 10} width={10} height={11} fill="transparent" />
+                {theme.bird === 'garca' ? (
+                  <g transform={`translate(${b.x.toFixed(2)} ${b.y.toFixed(2)}) scale(${b.face} 1)`}>
+                    {!flying && <ellipse cx={0} cy={0.5} rx={3} ry={0.8} fill="#000" opacity={0.15} />}
+                    {!flying && <rect x={-0.5} y={-4} width={0.6} height={4} fill="#e8a33a" />}
+                    {!flying && <rect x={0.6} y={-4} width={0.6} height={4} fill="#e8a33a" />}
+                    <rect x={-3} y={-7} width={5} height={3} fill="#ffffff" />
+                    <rect x={-3.5} y={-6} width={1} height={1.5} fill="#e9eef2" />
+                    <rect x={1.5} y={-10 + dy} width={1} height={4} fill="#ffffff" />
+                    <rect x={1.5} y={-11 + dy} width={2} height={1.5} fill="#ffffff" />
+                    <rect x={3.5} y={-10.5 + dy} width={2} height={0.6} fill="#f2b705" />
+                    <rect x={2.5} y={-10.8 + dy} width={0.5} height={0.5} fill="#1b2b33" />
+                    {flying && <rect x={-4} y={up ? -10 : -5} width={6} height={1.2} fill="#f4f4f4" />}
+                  </g>
+                ) : (
+                  <g transform={`translate(${b.x.toFixed(2)} ${b.y.toFixed(2)}) scale(${b.face} 1)`}>
+                    <rect x={-2} y={-3 + dy} width={3} height={2} fill="#14110f" />
+                    <rect x={0.5} y={-4 + dy} width={2} height={1.5} fill="#14110f" />
+                    <rect x={2.5} y={-3.5 + dy} width={1} height={0.6} fill="#3c4a52" />
+                    <rect x={1.6} y={-3.7 + dy} width={0.5} height={0.5} fill="#f2b705" />
+                    <rect x={-3} y={-2.5 + dy} width={1.2} height={0.8} fill="#14110f" />
+                    {flying ? <rect x={-2} y={up ? -5 : -1.5} width={3} height={0.8} fill="#2a2420" /> : <rect x={-0.5} y={-1 + dy} width={0.5} height={1} fill="#3c4a52" />}
+                    {b.sing > 0 && <rect x={2.6} y={-4.4} width={0.8} height={0.6} fill="#d64545" />}
+                  </g>
+                )}
+              </g>
+            );
           })}
 
           {/* Borboletas */}
@@ -1164,8 +1702,11 @@ export function CityWorld({ places, time, onArrive, demo, introLines, introKey =
           {/* Luzes por cima da noite: postes e vagalumes */}
           {night && (
             <g pointerEvents="none">
-              {scenery.lamps.map((l) => (
-                <circle key={l.x} className="cw-glow" cx={l.x + 0.5} cy={l.y - 17} r={13} fill="url(#cw-glow)" style={{ animationDuration: `${l.dur}s` }} />
+              {scenery.lamps.map((l, i) => (
+                // Em Itamarati as luzes acendem uma a uma quando o mapa abre (a água da usina virando luz).
+                <g key={l.x} className={lake ? 'cw-lightup' : undefined} style={lake ? { animationDelay: `${0.8 + i * 0.55}s` } : undefined}>
+                  <circle className="cw-glow" cx={l.x + (geo.paving === 'pedra' ? 3.5 : geo.paving === 'barro' ? 4.5 : 0.5)} cy={l.y - (geo.paving === 'pedra' ? 10 : geo.paving === 'barro' ? 13 : 17)} r={13} fill="url(#cw-glow)" style={{ animationDuration: `${l.dur}s` }} />
+                </g>
               ))}
               {scenery.lamps.map((l) => (
                 <ellipse key={`g${l.x}`} cx={l.x + 0.5} cy={l.y + 1} rx={10} ry={3} fill="#ffe9a8" opacity={0.16} />
@@ -1250,6 +1791,14 @@ export function CityWorld({ places, time, onArrive, demo, introLines, introKey =
           })}
 
       {children}
+
+      {arrival && (
+        <div className="cw-arrival" style={{ '--city-c': city.color } as CSSProperties} aria-hidden>
+          <span className="cw-arrival-small">Bem-vindo a</span>
+          <strong>{city.name}</strong>
+          <span className="cw-arrival-small">{city.slogan}</span>
+        </div>
+      )}
 
       {!demo && near && !near.soon && intro === null && (
         <button className="cw-prompt" onClick={() => arriveRef.current(near)}>

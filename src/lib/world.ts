@@ -3,7 +3,15 @@
  * x/y é a porta de cada lugar: onde o personagem para para entrar. Para outra instância
  * (white label), basta renomear, mover ou trocar as rotas aqui.
  */
-export type PlaceKind = 'house' | 'tower' | 'board' | 'fountain' | 'post' | 'hall' | 'arena' | 'stage' | 'church' | 'mestre' | 'bridge' | 'museum' | 'station' | 'chacara' | 'cultural' | 'memorial' | 'painel' | 'hotel';
+export type PlaceKind =
+  | 'house' | 'tower' | 'board' | 'fountain' | 'post' | 'hall' | 'arena' | 'stage' | 'church' | 'mestre' | 'bridge' | 'museum' | 'station' | 'chacara' | 'cultural' | 'memorial' | 'painel' | 'hotel'
+  // Leopoldina
+  | 'catedral' | 'casarao' | 'monumento' | 'forum' | 'concha' | 'anjos' | 'rua-pedras' | 'torre-cruz'
+  // Itamarati de Minas
+  | 'usina' | 'cachoeira' | 'pier' | 'portico' | 'rua-coberta';
+
+/** Estilo da casa (e do cômodo) de cada Mestre do Saber. */
+export type MasterVariant = 'roca' | 'hiphop' | 'bordado' | 'tear' | 'rural' | 'charola' | 'danca' | 'perola' | 'folia' | 'samba' | 'viola' | 'museu';
 
 /** Mestre do Saber: personagem da cultura popular que mora numa casinha do mapa e conversa com a criança. */
 export interface Master {
@@ -27,6 +35,8 @@ export interface Master {
   tell: string;
   /** Frases curtas que aparecem no balão quando ele está parado na porta. */
   greetings: string[];
+  /** Como ele fala (orientação para quem grava a voz, no roteiro). */
+  how?: string;
 }
 
 export interface Place {
@@ -47,7 +57,7 @@ export interface Place {
   /** Casa de um Mestre do Saber (com o personagem na porta). */
   master?: Master;
   /** Estilo da construção quando há mais de um desenho para o mesmo tipo (casas dos mestres). */
-  variant?: 'roca' | 'hiphop' | 'bordado';
+  variant?: MasterVariant;
 }
 
 export const WORLD_W = 320;
@@ -93,6 +103,71 @@ export function inCityRiver(x: number, y: number) {
   if (y >= CITY_BRIDGE.y0 && y <= CITY_BRIDGE.y1) return false;
   return Math.abs(x - cityRiverX(y)) < RIVER_HALF + 2;
 }
+
+/*
+ * Geografia de cada cidade no mapa grande: por onde passa a estrada, por onde corre a água, onde fica a
+ * ponte e a praça. Cataguases é o modelo (estrada reta de terra, Rio Pomba à direita); as outras seguem o
+ * mesmo jeito de jogar, mas com um desenho de cidade diferente.
+ */
+export interface Lake {
+  cx: number;
+  cy: number;
+  rx: number;
+  ry: number;
+}
+export interface CityGeo {
+  /** Borda de cima da estrada principal em cada coluna. */
+  road: (x: number) => number;
+  roadH: number;
+  riverX: (y: number) => number;
+  /** Onde a água começa (abaixo da represa, em Itamarati). */
+  riverTop: number;
+  plaza: { x: number; y: number };
+  spawn: { x: number; y: number };
+  bridge: { x: number; y0: number; y1: number };
+  lake?: Lake;
+  /** Chão da estrada: terra batida, pedra (pé-de-moleque) ou terra vermelha. */
+  paving: 'terra' | 'pedra' | 'barro';
+}
+
+function makeGeo(g: Omit<CityGeo, 'bridge' | 'roadH'>): CityGeo {
+  const roadH = CITY_PATH.h;
+  // A ponte fica onde a estrada cruza a água.
+  let y = 146;
+  let x = g.riverX(y);
+  for (let i = 0; i < 5; i++) {
+    x = g.riverX(y);
+    y = g.road(x) + 4;
+  }
+  const top = g.road(x);
+  return { ...g, roadH, bridge: { x, y0: top - 3, y1: top + roadH + 2 } };
+}
+
+const LEO_LAKE: Lake = { cx: 118, cy: 84, rx: 50, ry: 18 };
+
+export const CITY_GEOS: Record<string, CityGeo> = {
+  cataguases: makeGeo({ road: () => CITY_PATH.y, riverX: cityRiverX, riverTop: 36, plaza: PLAZA, spawn: CITY_SPAWN, paving: 'terra' }),
+  // Leopoldina: ruas de pedra que sobem e descem, e o Ribeirão Feijão Cru cortando a cidade pelo meio.
+  leopoldina: makeGeo({
+    road: (x) => 140 + Math.round(Math.sin(x / 48) * 7),
+    riverX: (y) => 150 + Math.round(Math.sin(y / 13) * 5),
+    riverTop: 36,
+    plaza: { x: 248, y: 168 },
+    spawn: { x: 248, y: 190 },
+    paving: 'pedra',
+  }),
+  // Itamarati: a represa da usina no alto, logo abaixo da cachoeira, e a estrada de terra vermelha em curva.
+  itamarati: makeGeo({
+    road: (x) => 136 + Math.round(((x - 200) / 200) ** 2 * 16),
+    riverX: (y) => 104 + Math.round(Math.sin(y / 18) * 4),
+    riverTop: LEO_LAKE.cy,
+    plaza: { x: 290, y: 170 },
+    spawn: { x: 290, y: 192 },
+    lake: LEO_LAKE,
+    paving: 'barro',
+  }),
+};
+export const geoFor = (id: string) => CITY_GEOS[id] ?? CITY_GEOS.cataguases;
 
 export function inRiver(x: number, y: number) {
   if (y >= BRIDGE.y0 && y <= BRIDGE.y1) return false;

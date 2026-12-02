@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Avatar, AVATAR_OPTIONS, AVATAR_PALETTES, AvatarSprite, SPRITE_H, SPRITE_W } from '../../components/Avatar';
-import { CityWorld } from '../../components/CityWorld';
-import { useDayTime } from '../../components/Scene';
-import { CITY_PLACES, sfx } from '../../lib/cidade';
+import { MenuBackdrop } from '../../components/MenuBackdrop';
+import { sfx } from '../../lib/cidade';
 import { getHero, saveHero, STARTER, type Gender } from '../../lib/personagem';
 import type { AvatarConfig } from '../../lib/types';
 import { useCityTitle } from './CityHud';
@@ -70,7 +69,6 @@ function Cycler<K extends 'hair' | 'outfit' | 'accessory'>({ c, look, onChange }
 export function HeroCreator() {
   useCityTitle('Seu personagem');
   const navigate = useNavigate();
-  const time = useDayTime();
   const saved = getHero();
   const [gender, setGender] = useState<Gender | null>(saved?.gender ?? null);
   const [look, setLook] = useState<Look>(saved?.look ?? STARTER.menina);
@@ -92,7 +90,7 @@ export function HeroCreator() {
   const toMap = () => {
     timers.current.forEach(clearTimeout);
     setLeaving(true);
-    navigate('/mapa');
+    navigate('/cidades');
   };
 
   const done = () => {
@@ -109,8 +107,7 @@ export function HeroCreator() {
 
   return (
     <div className="start-screen hc-screen">
-      <CityWorld places={CITY_PLACES} time={time} demo paused={leaving} />
-      <div className="start-shade" aria-hidden />
+      <MenuBackdrop paused={leaving} />
       <main className={`hc ${gender ? '' : 'hc-first'} ${party ? 'hc-out' : ''}`}>
         <h1 className="hc-title">{gender ? 'Monte seu personagem!' : 'Quem vai passear pela cidade?'}</h1>
 

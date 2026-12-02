@@ -2,7 +2,7 @@
 
 > Gerado a partir do jogo (`npm run roteiro`). Não edite à mão: mude a fala no código e gere de novo.
 
-São 76 falas curtas, gravadas por crianças, e **cada uma é gravada duas vezes: por uma menina e por um menino**. No começo do jogo a criança monta o personagem dela; com personagem menina, o jogo inteiro (Pomba e Mestres) fala com as vozes de menina, e com personagem menino, com as de menino. Não precisa gravar tudo de uma vez: o que ainda não tiver gravação fica só no texto da tela, em silêncio.
+São 131 falas curtas, gravadas por crianças, e **cada uma é gravada duas vezes: por uma menina e por um menino**. No começo do jogo a criança monta o personagem dela; com personagem menina, o jogo inteiro (Pomba e Mestres) fala com as vozes de menina, e com personagem menino, com as de menino. Não precisa gravar tudo de uma vez: o que ainda não tiver gravação fica só no texto da tela, em silêncio.
 
 ## Como gravar
 
@@ -115,40 +115,120 @@ São 76 falas curtas, gravadas por crianças, e **cada uma é gravada duas vezes
 | `sicredi/pergunta-3.mp3` | Onde fica o prédio do Sicredi? |  |  |
 | `sicredi/resposta-3.mp3` | No centro da cidade! Todo mundo repara nele. |  |  |
 
-## Seu Zico (pasta `seu-zico`)
+### Catedral de São Sebastião (pasta `pomba/catedral`)
 
-**Como fala:** Um vovô da roça, calmo e brincalhão. Pode engrossar um pouquinho a voz e falar devagar, sem pressa.
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `catedral/pergunta-1.mp3` | Qual é o nome do santo homenageado na Catedral? |  |  |
+| `catedral/resposta-1.mp3` | São Sebastião! E a torre da Catedral é bem alta. |  |  |
+
+### Casa da Memória (pasta `pomba/casa-memoria`)
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `casa-memoria/pergunta-1.mp3` | Para que serve a Casa da Memória? |  |  |
+| `casa-memoria/resposta-1.mp3` | Para guardar e contar histórias da cidade! É como um livro gigante de Leopoldina. |  |  |
+
+### Centro Cultural Mauro de Almeida (pasta `pomba/centro-cultural-mauro`)
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `centro-cultural-mauro/pergunta-1.mp3` | O que podemos encontrar no Centro Cultural? |  |  |
+| `centro-cultural-mauro/resposta-1.mp3` | Exposições e atividades culturais! E o prédio já foi o Fórum da cidade. |  |  |
+
+### Monumento à Princesa Leopoldina (pasta `pomba/princesa-leopoldina`)
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `princesa-leopoldina/pergunta-1.mp3` | Em homenagem a quem nossa cidade recebeu o nome de Leopoldina? |  |  |
+| `princesa-leopoldina/resposta-1.mp3` | À Princesa Leopoldina! Ela era filha do Imperador Dom Pedro II. |  |  |
+
+### Praça Félix Martins (pasta `pomba/praca-felix-martins`)
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `praca-felix-martins/pergunta-1.mp3` | Como se chama o espaço da praça usado para apresentações? |  |  |
+| `praca-felix-martins/resposta-1.mp3` | Concha acústica! É lá que acontecem as apresentações. |  |  |
+
+### Rua das Pedras (pasta `pomba/rua-das-pedras`)
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `rua-das-pedras/pergunta-1.mp3` | De que material é feito o antigo calçamento da Rua das Pedras? |  |  |
+| `rua-das-pedras/resposta-1.mp3` | De pedras! Colocadas uma a uma, há mais de 100 anos. |  |  |
+
+### Torre da Cruz Queimada (pasta `pomba/cruz-queimada`)
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `cruz-queimada/pergunta-1.mp3` | O que está guardado dentro da Torre da Cruz Queimada? |  |  |
+| `cruz-queimada/resposta-1.mp3` | Uma cruz histórica! Conta a tradição que ela resistiu ao fogo. |  |  |
+
+### Museu Parque Usina Maurício (pasta `pomba/usina-mauricio`)
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `usina-mauricio/pergunta-1.mp3` | Para que servia a água na antiga usina? |  |  |
+| `usina-mauricio/resposta-1.mp3` | Para produzir energia elétrica! A força da água girava as máquinas. |  |  |
+
+### Cachoeira Poeira d'Água (pasta `pomba/cachoeira-poeira`)
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `cachoeira-poeira/pergunta-1.mp3` | O que encontramos caindo entre as pedras? |  |  |
+| `cachoeira-poeira/resposta-1.mp3` | A água! Ela cai pelas pedras e faz uma poeirinha de água no ar. |  |  |
+
+### Píer da Represa (pasta `pomba/pier-represa`)
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `pier-represa/pergunta-1.mp3` | O que podemos observar no píer? |  |  |
+| `pier-represa/resposta-1.mp3` | A natureza! A represa, as árvores e os bichos, bem de pertinho. |  |  |
+
+### Pórtico Zé Félix (pasta `pomba/portico-ze-felix`)
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `portico-ze-felix/pergunta-1.mp3` | O que o pórtico representa para quem chega à cidade? |  |  |
+| `portico-ze-felix/resposta-1.mp3` | Boas-vindas! O pórtico recebe com carinho quem chega a Itamarati de Minas. |  |  |
+
+### Rua Coberta (pasta `pomba/rua-coberta`)
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `rua-coberta/pergunta-1.mp3` | O que podemos fazer na Rua Coberta? |  |  |
+| `rua-coberta/resposta-1.mp3` | Passear, brincar e encontrar os amigos! É um lugar de encontro. |  |  |
+
+## Alcione · Cataguases (pasta `alcione-martins`)
+
+**Como fala:** Uma artesã tranquila e caprichosa, que fala com carinho das paisagens da roça e das cores dos fios.
 
 ### Quando a criança entra
 
 | Arquivo | Fala | Menina | Menino |
 | --- | --- | --- | --- |
-| `entrada.mp3` | Ô de fora! Essa é a casa do Seu Zico. Bora jogar? |  |  |
+| `entrada.mp3` | Esse é o ateliê da Alcione Martins, a mestra da tecelagem manual! Ela faz tapetes, mantas, almofadas, bolsas, macramê e biojoias. |  |  |
 
 ### Quando acerta
 
 | Arquivo | Fala | Menina | Menino |
 | --- | --- | --- | --- |
-| `acerto-1.mp3` | Ô trem bão! Acertou! |  |  |
+| `acerto-1.mp3` | Isso mesmo! Que capricho! |  |  |
 
 ### Quando erra
 
 | Arquivo | Fala | Menina | Menino |
 | --- | --- | --- | --- |
-| `erro-1.mp3` | Uai, quase! Escuta só. |  |  |
+| `erro-1.mp3` | Quase! Vem ver no tear. |  |  |
 
 ### Perguntas e curiosidades
 
 | Arquivo | Fala | Menina | Menino |
 | --- | --- | --- | --- |
-| `causo-pergunta.mp3` | Cê sabe o que é um causo? |  |  |
-| `causo-curiosidade.mp3` | É uma história contada de boca em boca! |  |  |
-| `rio-pomba-pergunta.mp3` | Que rio passa aqui em Cataguases? |  |  |
-| `rio-pomba-curiosidade.mp3` | O Rio Pomba! Eu pescava lambari nele. |  |  |
-| `pao-de-queijo-pergunta.mp3` | Que cheirinho bom! Adivinha o que é? |  |  |
-| `pao-de-queijo-curiosidade.mp3` | Pão de queijo, uai! O orgulho de Minas. |  |  |
+| `inspiracao-pergunta.mp3` | Onde a Alcione busca inspiração para as suas criações? |  |  |
+| `inspiracao-curiosidade.mp3` | Nas paisagens rurais e na Zona da Mata mineira! |  |  |
 
-## Sektor (pasta `sektor`)
+## Sektor · Cataguases (pasta `sektor`)
 
 **Como fala:** Um rapaz animado do Hip Hop. Fala com ritmo e alegria, como quem está numa roda de dança.
 
@@ -185,15 +265,257 @@ São 76 falas curtas, gravadas por crianças, e **cada uma é gravada duas vezes
 | `freeze-pergunta.mp3` | No breaking tem um passo em que a gente fica paradinho, igual estátua. Qual é? |  | gravada |
 | `freeze-curiosidade.mp3` | É o freeze: congelar numa pose! O breaking já foi até esporte nas Olimpíadas. |  | gravada |
 
-## Dona Rosa (pasta `dona-rosa`)
+## Adália · Cataguases (pasta `adalia-lobo`)
 
-**Como fala:** Uma vovó carinhosa. Fala devagar e com doçura, como quem conversa com um netinho.
+**Como fala:** Uma líder da roça, firme e carinhosa, que fala com orgulho do trabalho das mulheres da comunidade.
 
 ### Quando a criança entra
 
 | Arquivo | Fala | Menina | Menino |
 | --- | --- | --- | --- |
-| `entrada.mp3` | Oi, minha flor! Essa é a casa da Dona Rosa. Vamos brincar? | gravada |  |
+| `entrada.mp3` | Essa é a casa da Adália! Ela é líder das mulheres rurais do distrito da Glória, em Cataguases, e faz artesanato junto com a comunidade. |  |  |
+
+### Quando acerta
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `acerto-1.mp3` | Muito bem! Juntas a gente vai longe! |  |  |
+
+### Quando erra
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `erro-1.mp3` | Quase! Escuta só. |  |  |
+
+### Perguntas e curiosidades
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `associacao-pergunta.mp3` | De qual associação a Adália é representante? |  |  |
+| `associacao-curiosidade.mp3` | Das Mulheres Rurais do Distrito da Glória! |  |  |
+
+## João de Assis · Cataguases (pasta `joao-de-assis`)
+
+**Como fala:** Um mestre de Charola, respeitoso e alegre, que fala como quem puxa a cantoria.
+
+### Quando a criança entra
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `entrada.mp3` | Oi! Essa é a casa do João de Assis, fundador da Charola de São Sebastião do bairro Sol Nascente! |  |  |
+
+### Quando acerta
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `acerto-1.mp3` | Viva São Sebastião! Acertou! |  |  |
+
+### Quando erra
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `erro-1.mp3` | Quase! Escuta que eu explico. |  |  |
+
+### Perguntas e curiosidades
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `elementos-pergunta.mp3` | Quais são os elementos da Charola? |  |  |
+| `elementos-curiosidade.mp3` | Bandeira, cantores, músicos, mestre e contramestre. Em alguns lugares tem palhaços ou bastiões! |  |  |
+
+## Renata · Leopoldina (pasta `renata-assum-preto`)
+
+**Como fala:** Uma professora de artes animada e acolhedora, que fala com alegria de dança e de cultura brasileira.
+
+### Quando a criança entra
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `entrada.mp3` | Olá! Aqui mora a Renata, professora de artes e fundadora do Grupo Folclórico Assum Preto. O grupo dança, canta e conta a cultura brasileira! |  |  |
+
+### Quando acerta
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `acerto-1.mp3` | Isso! Que beleza, vamos dançar! |  |  |
+
+### Quando erra
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `erro-1.mp3` | Quase! Vem que eu te conto. |  |  |
+
+### Perguntas e curiosidades
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `grupo-pergunta.mp3` | O Grupo Assum Preto é um grupo de qual manifestação artística? |  |  |
+| `grupo-curiosidade.mp3` | Grupo de dança! Com música, poesia e teatro também. |  |  |
+
+## Amaury · Leopoldina (pasta `amaury-perola-negra`)
+
+**Como fala:** Um produtor musical animado, que fala com ritmo e orgulho do projeto com as crianças e os jovens.
+
+### Quando a criança entra
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `entrada.mp3` | Esse é o espaço do Amaury, coordenador e produtor musical do Projeto Pérola Negra. Aqui crianças e jovens dançam e celebram a identidade negra! |  |  |
+
+### Quando acerta
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `acerto-1.mp3` | Acertou! Isso é Pérola Negra! |  |  |
+
+### Quando erra
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `erro-1.mp3` | Quase! Presta atenção que eu explico. |  |  |
+
+### Perguntas e curiosidades
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `participantes-pergunta.mp3` | Que tipo de participantes formam o Grupo Pérola Negra? |  |  |
+| `participantes-curiosidade.mp3` | Crianças e jovens! Dançando juntos com a comunidade. |  |  |
+
+## Folião da Serra · Leopoldina (pasta `folia-serra-barbosas`)
+
+**Como fala:** Um folião da roça, alegre e respeitoso, que fala como quem chega cantando na casa dos outros.
+
+### Quando a criança entra
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `entrada.mp3` | Aqui na Serra dos Barbosas, há mais de 100 anos, nasceu a primeira Folia de Reis de Leopoldina! Hoje ela também é chamada de Folia dos Medeiros. |  |  |
+
+### Quando acerta
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `acerto-1.mp3` | Ô de casa! Acertou! |  |  |
+
+### Quando erra
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `erro-1.mp3` | Quase! Escuta a Folia. |  |  |
+
+### Perguntas e curiosidades
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `serra-pergunta.mp3` | De qual serra é a Folia mais antiga de Leopoldina? |  |  |
+| `serra-curiosidade.mp3` | Da Serra dos Barbosas! É a Folia de Reis mais antiga de Leopoldina. |  |  |
+
+## Mestre Carlinhos · Itamarati de Minas (pasta `mestre-carlinhos`)
+
+**Como fala:** Um mestre de samba alegre e acolhedor, que fala com ritmo, como quem puxa a bateria.
+
+### Quando a criança entra
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `entrada.mp3` | Essa é a casa do Carlos Romanhol Tavares, o Mestre Carlinhos! Ele é presidente da Escola de Samba Renascer, criada em 1999 aqui em Itamarati de Minas. |  |  |
+
+### Quando acerta
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `acerto-1.mp3` | Acertou! Samba no pé! |  |  |
+
+### Quando erra
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `erro-1.mp3` | Quase! Escuta que eu te conto. |  |  |
+
+### Perguntas e curiosidades
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `agremiacao-pergunta.mp3` | O Mestre Carlinhos é presidente de qual tipo de grupo? |  |  |
+| `agremiacao-curiosidade.mp3` | Escola de samba! A Renascer, fundada em 1999. |  |  |
+
+## Seu Nerval · Itamarati de Minas (pasta `seu-nerval`)
+
+**Como fala:** Um violeiro da roça, calmo, que fala devagar e com carinho, no jeitinho mineiro.
+
+### Quando a criança entra
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `entrada.mp3` | Aqui é a casa do Seu Nerval, mestre violeiro! Ele está nos registros do projeto Violas de Minas, mas é mestre de verdade na viola! |  |  |
+
+### Quando acerta
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `acerto-1.mp3` | Ô beleza! Acertou! |  |  |
+
+### Quando erra
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `erro-1.mp3` | Uai, quase! Escuta só. |  |  |
+
+### Perguntas e curiosidades
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `instrumento-pergunta.mp3` | Qual instrumento o Mestre Minerval toca na sua folia? |  |  |
+| `instrumento-curiosidade.mp3` | A viola! A viola caipira, com cordas duplas. |  |  |
+
+## Dona Wilma · Itamarati de Minas (pasta `dona-wilma`)
+
+**Como fala:** Uma senhora carinhosa e orgulhosa do museu, que fala devagar, como quem mostra um tesouro.
+
+### Quando a criança entra
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `entrada.mp3` | Você está no Museu Arte e Cultura Pedra Branca, em Itamarati de Minas! A Dona Wilma é a criadora e cuida de todo esse acervo. |  |  |
+
+### Quando acerta
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `acerto-1.mp3` | Muito bem! Que memória boa! |  |  |
+
+### Quando erra
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `erro-1.mp3` | Quase! Olha só que eu te mostro. |  |  |
+
+### Perguntas e curiosidades
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `museu-pergunta.mp3` | Qual é o nome do museu em Itamarati de Minas? |  |  |
+| `museu-curiosidade.mp3` | Museu Arte e Cultura Pedra Branca! Criado pela Dona Wilma. |  |  |
+
+## Seu Zico (acerto e erro padrão) (pasta `seu-zico`)
+
+**Como fala:** Um vovô da roça, calmo e brincalhão. Pode engrossar um pouquinho a voz e falar devagar, sem pressa.
+
+### Quando acerta
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `acerto-1.mp3` | Ô trem bão! Acertou! |  |  |
+
+### Quando erra
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `erro-1.mp3` | Uai, quase! Escuta só. |  |  |
+
+## Dona Rosa (acerto e erro padrão) (pasta `dona-rosa`)
+
+**Como fala:** Uma vovó carinhosa. Fala devagar e com doçura, como quem conversa com um netinho.
 
 ### Quando acerta
 
@@ -206,14 +528,3 @@ São 76 falas curtas, gravadas por crianças, e **cada uma é gravada duas vezes
 | Arquivo | Fala | Menina | Menino |
 | --- | --- | --- | --- |
 | `erro-1.mp3` | Quase, meu anjo! Escuta só. | gravada |  |
-
-### Perguntas e curiosidades
-
-| Arquivo | Fala | Menina | Menino |
-| --- | --- | --- | --- |
-| `agulha-pergunta.mp3` | Pra bordar, a gente usa o quê? | gravada |  |
-| `agulha-curiosidade.mp3` | Agulha e linha! Cada furinho vira um pontinho. | gravada |  |
-| `ponto-cruz-pergunta.mp3` | Tem um ponto feito de xizinhos. Qual é? | gravada |  |
-| `ponto-cruz-curiosidade.mp3` | Ponto cruz! Feito de xizinhos. | gravada |  |
-| `aprender-pergunta.mp3` | Como será que eu aprendi a bordar? | gravada |  |
-| `aprender-curiosidade.mp3` | Com quem já sabe! Eu aprendi com a minha avó. | gravada |  |

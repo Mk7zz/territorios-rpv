@@ -1,16 +1,16 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
-import { CityWorld } from '../../components/CityWorld';
-import { useDayTime } from '../../components/Scene';
-import { CITY_PLACES, sfx } from '../../lib/cidade';
+import { MenuBackdrop, shuffleMenuCity } from '../../components/MenuBackdrop';
+import { sfx } from '../../lib/cidade';
 import { APP_NAME, enterFullscreenOnTouch, TAGLINE, useCityTitle } from './CityHud';
 
 /** Tela de abertura: a cidade viva ao fundo, o título em pixel (como o do Multiverso) e o botão Começar, que leva à criação do personagem. */
 export function StartScreen() {
   useCityTitle();
   const navigate = useNavigate();
-  const time = useDayTime();
   const [leaving, setLeaving] = useState(false);
+  /** Cada jogo novo começa com outra cidade desfocada ao fundo (a mesma segue até a escolha da cidade). */
+  const [city] = useState(shuffleMenuCity);
 
   const play = () => {
     enterFullscreenOnTouch();
@@ -30,8 +30,7 @@ export function StartScreen() {
 
   return (
     <div className="start-screen">
-      <CityWorld places={CITY_PLACES} time={time} demo paused={leaving} />
-      <div className="start-shade" aria-hidden />
+      <MenuBackdrop city={city} paused={leaving} />
       <main className="start-center">
         <p className="title-welcome">Sejam bem-vindos ao</p>
         <h1 className="title-logo start-title" aria-label={APP_NAME}>

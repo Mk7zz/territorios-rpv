@@ -5,12 +5,12 @@
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { clean } from '../src/lib/cidade';
+import { clean, MASTER_PLACES, RETIRED_MASTERS } from '../src/lib/cidade';
 import { allClips, POMBA, pombaClips } from '../src/lib/vozes';
 
 const blocks = [
   { who: POMBA, blocks: pombaClips() },
-  ...['seu-zico', 'sektor', 'dona-rosa'].map((who) => ({ who, blocks: allClips(who) })),
+  ...[...Object.keys(MASTER_PLACES), ...Object.keys(RETIRED_MASTERS)].map((who) => ({ who, blocks: allClips(who) })),
 ];
 const falas = blocks.flatMap(({ who, blocks }) => blocks.flatMap((b) => b.clips.filter((c) => c.id).map((c) => ({ who, id: c.id!, text: clean(c.text) }))));
 const out = resolve(process.cwd(), 'node_modules/.cache/falas-ia.json');

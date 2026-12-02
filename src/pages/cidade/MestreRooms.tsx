@@ -3,6 +3,7 @@ import { tagRuns } from '../../components/MestreHouses';
 import { Pixels, type DayTime } from '../../components/Scene';
 import { fromAscii, outline, seeded, shade, toRuns } from '../../lib/pixel';
 import type { Place } from '../../lib/world';
+import { NEW_ROOMS } from './NewRooms';
 
 /*
  * O lado de dentro da casa de cada Mestre do Saber, em pixel arte (240×90 pixels lógicos).
@@ -18,20 +19,20 @@ import type { Place } from '../../lib/world';
 
 export const VW = 240;
 export const VH = 90;
-const FLOOR = 64;
+export const FLOOR = 64;
 const INK = '#1b2b33';
 
-type R = [x: number, y: number, w: number, h: number, fill: string];
-const rects = (list: R[], key = 'r') => list.map(([x, y, w, h, f], i) => <rect key={`${key}${i}`} x={x} y={y} width={w} height={h} fill={f} />);
+export type R = [x: number, y: number, w: number, h: number, fill: string];
+export const rects = (list: R[], key = 'r') => list.map(([x, y, w, h, f], i) => <rect key={`${key}${i}`} x={x} y={y} width={w} height={h} fill={f} />);
 /** Retângulo com contorno escuro (estilo adesivo dos sprites). */
-const box = (x: number, y: number, w: number, h: number, fill: string, key?: string) => (
+export const box = (x: number, y: number, w: number, h: number, fill: string, key?: string) => (
   <g key={key}>
     <rect x={x - 1} y={y - 1} width={w + 2} height={h + 2} fill={INK} />
     <rect x={x} y={y} width={w} height={h} fill={fill} />
   </g>
 );
 /** Círculo em pixels (linhas horizontais). */
-function disc(cx: number, cy: number, r: number, fill: string, key = 'd') {
+export function disc(cx: number, cy: number, r: number, fill: string, key = 'd') {
   const out: ReactNode[] = [];
   for (let dy = -r; dy <= r; dy++) {
     const hw = Math.round(Math.sqrt(r * r - dy * dy));
@@ -43,7 +44,7 @@ function disc(cx: number, cy: number, r: number, fill: string, key = 'd') {
 const SKY: Record<DayTime, [string, string]> = { day: ['#6cc4ea', '#dff5f1'], dusk: ['#d9739a', '#ffcf8a'], night: ['#0b1730', '#24405a'] };
 
 /** Vista da janela: céu da hora certa, serra e uma arvorezinha (e, na roça, a cerca e uma galinha no terreiro). */
-function View({ x, y, w, h, time, id, farm }: { x: number; y: number; w: number; h: number; time: DayTime; id: string; farm?: boolean }) {
+export function View({ x, y, w, h, time, id, farm }: { x: number; y: number; w: number; h: number; time: DayTime; id: string; farm?: boolean }) {
   const night = time === 'night';
   return (
     <g>
@@ -71,7 +72,7 @@ function View({ x, y, w, h, time, id, farm }: { x: number; y: number; w: number;
 }
 
 /** Faixa de luz do sol entrando pela janela e caindo no chão (só de dia). */
-function Sunbeam({ x, y, w, time, drift = 26 }: { x: number; y: number; w: number; time: DayTime; drift?: number }) {
+export function Sunbeam({ x, y, w, time, drift = 26 }: { x: number; y: number; w: number; time: DayTime; drift?: number }) {
   if (time === 'night') return null;
   return <path d={`M${x} ${y} H${x + w} L${x + w + drift} ${VH} H${x + drift} Z`} fill={time === 'dusk' ? '#ffcf8a' : '#fff6d0'} opacity={0.16} />;
 }
@@ -87,7 +88,7 @@ function BrickPatch({ x, y, k }: { x: number; y: number; k: string }) {
 }
 
 /** Sombra suave onde a parede encontra o chão e embaixo do teto. */
-function Ambient() {
+export function Ambient() {
   return (
     <g fill="#000000">
       <rect y={FLOOR} width={VW} height={2} opacity={0.18} />
@@ -97,7 +98,7 @@ function Ambient() {
 }
 
 /** Vapor subindo (panela, bule, café). */
-function Steam({ x, y, n = 3 }: { x: number; y: number; n?: number }) {
+export function Steam({ x, y, n = 3 }: { x: number; y: number; n?: number }) {
   return (
     <g className="mz-steam" fill="#ffffff">
       {Array.from({ length: n }, (_, i) => (
@@ -583,4 +584,5 @@ export const ROOMS: Record<NonNullable<Place['variant']>, { fx: number; floor: s
   roca: { fx: 150, floor: '#a24a35', Scene: Kitchen },
   hiphop: { fx: 150, floor: '#3a281d', Scene: Studio },
   bordado: { fx: 150, floor: '#8a5a2b', Scene: Atelier },
+  ...NEW_ROOMS,
 };

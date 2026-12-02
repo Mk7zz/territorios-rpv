@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router';
 import { PixelIcon } from '../../components/PixelIcon';
 import { GuideSprite, useDayTime } from '../../components/Scene';
-import { addPoints, CITY_INFO, getPoints, markSeen, nextQuestion, say, sfx, shuffle, stopVoice, type CityPlace, type Option } from '../../lib/cidade';
+import { addPoints, CITY_INFO, cityOfPlace, getPoints, markSeen, nextQuestion, say, sfx, shuffle, stopVoice, type CityPlace, type Option } from '../../lib/cidade';
 import { placeClips, POMBA, POMBA_CLIPS } from '../../lib/vozes';
 import { ScoreBadge, SoundToggle, useCityTitle } from './CityHud';
 import { ChacaraScene } from './ChacaraScene';
@@ -14,9 +14,34 @@ import { NanzitaScene } from './NanzitaScene';
 import { PlaceScene } from './PlaceScene';
 import { PonteScene } from './PonteScene';
 import { SicrediScene } from './SicrediScene';
+import { CachoeiraScene, PierScene, PorticoScene, RuaCobertaScene, UsinaScene } from './ItamaratiScenes';
+import { CasaMemoriaScene, CatedralScene, CentroCulturalScene, CruzQueimadaScene, PracaFelixScene, PrincesaScene, RuaPedrasScene } from './LeopoldinaScenes';
 
 /** Cena de cada ponto focal (a Praça Santa Rita é a cena padrão). */
-const SCENES: Record<string, typeof PlaceScene> = { ponte: PonteScene, museu: MuseuScene, estacao: EstacaoScene, chacara: ChacaraScene, cultural: CulturalScene, nanzita: NanzitaScene, educandario: EducandarioScene, sicredi: SicrediScene };
+const SCENES: Record<string, typeof PlaceScene> = {
+  ponte: PonteScene,
+  museu: MuseuScene,
+  estacao: EstacaoScene,
+  chacara: ChacaraScene,
+  cultural: CulturalScene,
+  nanzita: NanzitaScene,
+  educandario: EducandarioScene,
+  sicredi: SicrediScene,
+  // Leopoldina
+  catedral: CatedralScene,
+  'casa-memoria': CasaMemoriaScene,
+  'princesa-leopoldina': PrincesaScene,
+  'centro-cultural-mauro': CentroCulturalScene,
+  'praca-felix-martins': PracaFelixScene,
+  'rua-das-pedras': RuaPedrasScene,
+  'cruz-queimada': CruzQueimadaScene,
+  // Itamarati de Minas
+  'usina-mauricio': UsinaScene,
+  'cachoeira-poeira': CachoeiraScene,
+  'pier-represa': PierScene,
+  'portico-ze-felix': PorticoScene,
+  'rua-coberta': RuaCobertaScene,
+};
 
 const CONFETTI = ['#f2b705', '#12a3a0', '#d64545', '#8cc63f', '#2f5fb3', '#ec6a8c'];
 
@@ -45,6 +70,7 @@ export function PlaceVisit() {
 
 function Visit({ place }: { place: CityPlace }) {
   useCityTitle(place.title);
+  const back = `/mapa/${cityOfPlace(place.id)}`;
   const Scene = SCENES[place.id] ?? PlaceScene;
   const time = useDayTime();
   const [question, setQuestion] = useState(() => nextQuestion(place.id));
@@ -72,7 +98,7 @@ function Visit({ place }: { place: CityPlace }) {
     if (ready && question) say([placeClips(place.id, question).ask], POMBA);
   }, [ready, question]);
 
-  if (!question) return <Navigate to="/mapa" replace />;
+  if (!question) return <Navigate to={back} replace />;
   const clips = placeClips(place.id, question);
 
   const pick = (c: Choice) => {
@@ -107,7 +133,7 @@ function Visit({ place }: { place: CityPlace }) {
       </div>
 
       <header className="visit-top">
-        <Link to="/mapa" className="visit-back" onClick={() => sfx('pop')}>
+        <Link to={back} className="visit-back" onClick={() => sfx('pop')}>
           ‹ Mapa
         </Link>
         <h1 className="visit-title">
@@ -195,7 +221,7 @@ function Visit({ place }: { place: CityPlace }) {
               <button className="kid-btn" onClick={another} autoFocus>
                 Outra pergunta ▶
               </button>
-              <Link className="kid-btn secondary" to="/mapa" onClick={() => sfx('pop')}>
+              <Link className="kid-btn secondary" to={back} onClick={() => sfx('pop')}>
                 🗺️ Voltar ao mapa
               </Link>
             </div>

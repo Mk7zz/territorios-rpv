@@ -6,7 +6,8 @@
  */
 import { existsSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { clean, MASTER_PLACES } from '../src/lib/cidade';
+import { clean, cityOfPlace, MASTER_PLACES, RETIRED_MASTERS } from '../src/lib/cidade';
+import { CITIES } from '../src/lib/cidades';
 import type { Gender } from '../src/lib/personagem';
 import { allClips, POMBA, pombaClips, type Clip } from '../src/lib/vozes';
 
@@ -22,13 +23,11 @@ interface Voice {
   blocks: { title: string; clips: Clip[] }[];
 }
 
-const master = (folder: string, how: string): Voice => ({ folder, name: MASTER_PLACES[folder].master!.name, how, blocks: allClips(folder) });
-
 const VOICES: Voice[] = [
   { folder: POMBA, name: 'Pomba (narradora dos lugares)', how: 'A pombinha guia, alegre e animada, que passeia com a criança pela cidade.', blocks: pombaClips() },
-  master('seu-zico', 'Um vovô da roça, calmo e brincalhão. Pode engrossar um pouquinho a voz e falar devagar, sem pressa.'),
-  master('sektor', 'Um rapaz animado do Hip Hop. Fala com ritmo e alegria, como quem está numa roda de dança.'),
-  master('dona-rosa', 'Uma vovó carinhosa. Fala devagar e com doçura, como quem conversa com um netinho.'),
+  ...Object.values(MASTER_PLACES).map((p) => ({ folder: p.id, name: `${p.master!.name} · ${CITIES[cityOfPlace(p.id)].name}`, how: p.master!.how ?? '', blocks: allClips(p.id) })),
+  // Saíram do mapa: só o acerto e o erro deles continuam tocando (acerto/erro padrão do jogo).
+  ...Object.values(RETIRED_MASTERS).map((p) => ({ folder: p.id, name: `${p.master!.name} (acerto e erro padrão)`, how: p.master!.how ?? '', blocks: allClips(p.id).slice(1, 3) })),
 ];
 
 /** Se a fala já tem gravação na pasta (em qualquer formato aceito; o id pode ter subpasta). */
