@@ -55,200 +55,324 @@ function Lancet({ x, y, h, glass }: { x: number; y: number; h: number; glass: st
 
 /* ---- Leopoldina ---- */
 
+/** Cipreste (fininho e alto, em forma de chama), como os da Casa da Memória. */
+function cypress(cx: number, base: number, h: number, c = '#2f6b3a'): Part[] {
+  const rows: Part[] = [];
+  for (let k = 0; k < h; k += 2) {
+    const rel = k / h;
+    const hw = Math.max(0.8, 3.2 * Math.sin(Math.PI * (0.08 + rel * 0.62)));
+    rows.push([cx - hw, base - h + k, hw * 2, 2, c]);
+  }
+  rows.push([cx - 0.6, base - 2, 1.2, 2, '#6b4423']);
+  return rows;
+}
+
+/** Bandeirinha que tremula (presa no mastro pela esquerda). */
+function Flag({ x, y, kind, delay = 0 }: { x: number; y: number; kind: 'brasil' | 'minas'; delay?: number }) {
+  return (
+    <g className="cw-flag" style={{ animationDelay: `${delay}s` }}>
+      {kind === 'brasil' ? (
+        <>
+          {R(x, y, 6, 4, '#2f9a4a')}
+          {R(x + 1.5, y + 1, 3, 2, '#f2c200')}
+          {R(x + 2.5, y + 0.5, 1, 3, '#f2c200')}
+          {R(x + 2.4, y + 1.4, 1.2, 1.2, '#1f4fa8')}
+        </>
+      ) : (
+        <>
+          {R(x, y, 6, 4, '#ffffff')}
+          {R(x + 2, y + 1, 2, 2, '#d64545')}
+          {R(x + 2.5, y + 0.5, 1, 1, '#d64545')}
+        </>
+      )}
+    </g>
+  );
+}
+
+/**
+ * Catedral de São Sebastião: pedra cor de areia, a torre bem alta na frente (sino, relógio e o
+ * vitral em forma de cruz) com a agulha escura, a nave de telhado vermelho e a cúpula atrás.
+ */
 function catedral(p: Place, glass: string): HouseParts {
   const { x, y } = p;
   const night = glass === NIGHT;
-  const wall = '#efe3c3';
-  const wallD = '#d8c79c';
-  const roof = '#9a4a34';
-  const tw = '#f4ecd6';
-  const g = night ? NIGHT : '#5d7f96';
+  const stone = '#cdbb94';
+  const stoneD = '#b09c72';
+  const stoneL = '#e2d5b2';
+  const roof = '#a4513a';
+  const spire = '#6f6358';
+  const dome = '#b0583c';
+  const g = night ? NIGHT : '#4f6878';
   const body: Part[] = [
-    [x - 24, y - 24, 48, 24, wall],
-    ...Array.from({ length: 7 }, (_, i) => [x - 25 + i * 2, y - 25 - i, 50 - i * 4, 1, roof] as Part),
-    [x - 7, y - 50, 14, 26, tw],
-    [x - 8, y - 52, 16, 2, tw],
-    ...[6, 5, 4, 3, 2, 1].map((hw, i) => [x - hw, y - 54 - i * 2, hw * 2, 2, '#7fa3b8'] as Part),
-    [x - 0.5, y - 70, 1, 4, '#f2b705'],
+    // Cúpula atrás, no cruzeiro (tambor, meia-laranja e a lanterninha)
+    [x + 9, y - 34, 14, 8, stone],
+    ...Array.from({ length: 6 }, (_, i) => {
+      const hw = Math.round(Math.sqrt(36 - i * i) * 1.1);
+      return [x + 16 - hw, y - 35 - i, hw * 2, 1, dome] as Part;
+    }),
+    [x + 15, y - 44, 2, 3, stoneL],
+    // Torrinha redonda do lado esquerdo
+    [x - 24, y - 30, 5, 8, stone],
+    [x - 23, y - 32, 3, 2, roof],
+    // Nave com o telhado vermelho
+    [x - 24, y - 22, 48, 22, stone],
+    ...Array.from({ length: 6 }, (_, i) => [x - 25 + i * 2, y - 23 - i, 50 - i * 4, 1, roof] as Part),
+    // Torre da frente e a agulha escura bem alta
+    [x - 8, y - 50, 16, 50, stone],
+    [x - 9, y - 52, 18, 2, stoneL],
+    [x - 9, y - 56, 2, 4, stoneL],
+    [x + 7, y - 56, 2, 4, stoneL],
+    ...[6, 5.5, 5, 4.5, 4, 3.5, 3, 2.5, 2, 1.5, 1].map((hw, i) => [x - hw, y - 54 - i * 1.8, hw * 2, 1.8, spire] as Part),
+    [x - 0.5, y - 78, 1, 4, '#f2b705'],
   ];
+  const courses: ReactNode[] = [];
+  for (let k = 1; k < 6; k++) courses.push(R(x - 24, y - 22 + k * 4, 48, 0.4, stoneD));
+  for (let k = 1; k < 12; k++) courses.push(R(x - 8, y - 50 + k * 4, 16, 0.4, stoneD));
   return {
     body,
-    details: [[x - 4, y - 12, 8, 12, night ? '#a8742e' : '#6b4423']],
-    sign: [x + 12, y - 44],
+    details: [[x - 3.5, y - 10, 7, 10, night ? '#a8742e' : '#5c3a1c']],
+    sign: [x + 12, y - 52],
     under: (
       <g>
-        {R(x - 24, y - 3, 48, 3, wallD)}
-        {[x - 21, x - 15, x + 12, x + 18].map((wx) => (
-          <Lancet key={wx} x={wx} y={y - 20} h={11} glass={g} />
-        ))}
-        {/* Pináculos dos cantos */}
-        {[x - 25, x + 23].map((px) => (
-          <g key={px}>
-            {R(px, y - 30, 2, 6, tw)}
-            {R(px + 0.5, y - 32, 1, 2, tw)}
-          </g>
-        ))}
+        {courses}
+        {R(x - 24, y - 3, 48, 3, stoneD)}
+        {/* Contrafortes da nave */}
+        {[x - 17, x + 12].map((bx) => R(bx, y - 22, 1.5, 22, stoneL))}
+        {/* Janelinhas do tambor da cúpula */}
+        {[x + 11, x + 15, x + 19].map((wx) => R(wx, y - 32, 1.4, 3, g))}
+        {/* Gomos da cúpula */}
+        {R(x + 15.6, y - 40, 0.8, 6, shade(dome, 0.25))}
+        {R(x + 11, y - 36, 0.8, 2, shade(dome, 0.25))}
+        {R(x + 20, y - 36, 0.8, 2, shade(dome, 0.25))}
       </g>
     ),
     extra: (
       <g>
-        {/* Telhas da nave */}
-        {Array.from({ length: 7 }, (_, i) => R(x - 25 + i * 2, y - 25 - i, 50 - i * 4, 0.5, shade(roof, i % 2 ? -0.2 : 0.15)))}
-        {/* Torre: cornijas, relógio, janela do sino e o sino que balança */}
-        {R(x - 7, y - 36, 14, 1, wallD)}
-        {R(x - 8, y - 50, 16, 1, wallD)}
-        <circle cx={x} cy={y - 30} r={3} fill="#fbf7ec" />
-        <circle cx={x} cy={y - 30} r={2.2} fill="#ffffff" />
-        {R(x - 0.3, y - 32, 0.6, 2, INK)}
-        {R(x, y - 30.3, 1.6, 0.6, INK)}
-        {R(x - 3, y - 47, 6, 8, '#2a3a44')}
-        {R(x - 3, y - 47, 6, 1, '#fbf7ec')}
-        <rect className="w-bell" x={x - 1.5} y={y - 45} width={3} height={3} fill="#f2b705" />
-        {/* Agulha da torre com o brilho e a cruz */}
-        {[6, 5, 4, 3, 2, 1].map((hw, i) => R(x, y - 54 - i * 2, hw, 2, '#5f879e'))}
-        {R(x - 2, y - 67.5, 4, 1, '#f2b705')}
-        {/* Rosácea e porta em arco */}
-        <circle cx={x} cy={y - 18} r={2.6} fill="#fbf7ec" />
-        <circle cx={x} cy={y - 18} r={1.8} fill={night ? NIGHT : '#d64545'} />
-        {R(x - 0.3, y - 19.5, 0.6, 3, '#2f5fb3')}
-        {R(x - 1.5, y - 18.3, 3, 0.6, '#2f5fb3')}
-        {R(x - 5, y - 13, 10, 1, '#fbf7ec')}
-        {R(x - 0.3, y - 12, 0.6, 12, '#4a2c17')}
+        {Array.from({ length: 6 }, (_, i) => R(x - 25 + i * 2, y - 23 - i, 50 - i * 4, 0.5, shade(roof, i % 2 ? -0.2 : 0.15)))}
+        {[x - 21, x - 14, x + 7, x + 16].map((wx) => (
+          <Lancet key={wx} x={wx} y={y - 19} h={11} glass={g} />
+        ))}
+        {/* Torre: quinas claras, cornijas, sino, relógio e o vitral em cruz */}
+        {R(x - 8, y - 50, 1.2, 50, stoneL)}
+        {R(x + 6.8, y - 50, 1.2, 50, stoneL)}
+        {R(x - 8, y - 41, 16, 1, stoneL)}
+        {R(x - 8, y - 32, 16, 1, stoneL)}
+        {R(x - 5, y - 49, 3.5, 7, '#2a3a44')}
+        {R(x + 1.5, y - 49, 3.5, 7, '#2a3a44')}
+        {R(x - 4.5, y - 50, 2.5, 1, '#2a3a44')}
+        {R(x + 2, y - 50, 2.5, 1, '#2a3a44')}
+        <rect className="w-bell" x={x - 4.2} y={y - 47} width={2} height={2.4} fill="#f2b705" />
+        <rect className="w-bell" x={x + 2.2} y={y - 47} width={2} height={2.4} fill="#f2b705" style={{ animationDelay: '-0.4s' }} />
+        <circle cx={x} cy={y - 36.5} r={3} fill={stoneL} />
+        <circle cx={x} cy={y - 36.5} r={2.3} fill="#ffffff" />
+        {R(x - 0.3, y - 38.5, 0.6, 2, INK)}
+        {R(x, y - 36.8, 1.6, 0.6, INK)}
+        {/* Frontãozinho e o vitral em forma de cruz */}
+        {[0, 1, 2].map((i) => R(x - 5 + i * 1.6, y - 29.5 - i, 10 - i * 3.2, 1, stoneL))}
+        {R(x - 4, y - 27, 8, 13, night ? NIGHT : '#3e5566')}
+        {R(x - 0.8, y - 26, 1.6, 11, '#fbf7ec')}
+        {R(x - 3.2, y - 23, 6.4, 1.6, '#fbf7ec')}
+        {R(x - 4, y - 27, 8, 0.6, stoneL)}
+        {/* Arco da porta */}
+        {R(x - 4.5, y - 11, 9, 1, stoneL)}
+        {R(x - 0.3, y - 10, 0.6, 10, '#4a2c17')}
+        {/* Brilho na agulha */}
+        {[6, 5.5, 5, 4.5, 4, 3.5, 3, 2.5, 2].map((hw, i) => R(x - hw, y - 54 - i * 1.8, Math.max(0.6, hw * 0.45), 1.8, '#8a7d70'))}
+        {R(x - 2, y - 76.5, 4, 1, '#f2b705')}
         {/* Escadaria */}
         {R(x - 9, y, 18, 1, '#cfc6b0')}
-        {R(x - 7, y + 1, 14, 1, '#bdb49a')}
+        {R(x - 11, y + 1, 22, 1, '#bdb49a')}
+        {night && <circle className="cw-glow" cx={x} cy={y - 21} r={9} fill="#ffd76a" opacity={0.22} />}
       </g>
     ),
   };
 }
 
+/**
+ * Casa da Memória: casarão de tijolinho com o pórtico de quatro colunas brancas, a sacada, as
+ * janelas de veneziana branca, a chaminé, as faixas (lilás e laranja) e os ciprestes dos lados.
+ */
 function casarao(p: Place, glass: string): HouseParts {
   const { x, y } = p;
   const night = glass === NIGHT;
-  const wall = '#cfe3ef';
-  const roof = '#b5523b';
-  const blue = '#2f5fb3';
-  const g = night ? NIGHT : '#3d5560';
+  const brick = '#c8673f';
+  const brickD = '#a24f2f';
+  const roof = '#8f3f2c';
+  const white = '#fbf7ec';
   const x0 = x - 22;
-  const body: Part[] = [[x0, y - 28, 44, 28, wall], ...Array.from({ length: 7 }, (_, i) => [x0 - 2 + i * 2, y - 29 - i, 48 - i * 4, 1, roof] as Part)];
+  const body: Part[] = [
+    ...cypress(x - 27, y, 30),
+    ...cypress(x + 27, y, 28),
+    [x - 16, y - 38, 3, 8, brickD],
+    [x0, y - 26, 44, 26, brick],
+    ...Array.from({ length: 6 }, (_, i) => [x0 - 2 + i * 3, y - 27 - i, 48 - i * 6, 1, roof] as Part),
+    [x - 12, y - 27, 24, 2, white],
+    ...[x - 11, x - 5, x + 3, x + 9].map((cx) => [cx, y - 25, 2, 25, white] as Part),
+  ];
+  const bricks: ReactNode[] = [];
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 9; c++) bricks.push(R(x0 + 1 + c * 5 + (r % 2) * 2.5, y - 24 + r * 3, 1.4, 0.6, brickD));
+  /** Janela de veneziana branca (à noite, a luz escapa pelas frestas). */
+  const shutter = (wx: number, wy: number, w = 5, h = 7) => (
+    <g key={`${wx}:${wy}`}>
+      {R(wx - 0.5, wy - 0.5, w + 1, h + 1, white)}
+      {R(wx, wy, w, h, '#efeadf')}
+      {Array.from({ length: Math.floor(h / 1.5) }, (_, k) => R(wx, wy + 0.8 + k * 1.5, w, 0.5, night ? NIGHT : '#c9c2b2'))}
+      {R(wx + w / 2 - 0.25, wy, 0.5, h, white)}
+    </g>
+  );
   return {
     body,
-    details: [[x - 3, y - 11, 6, 11, '#6b4423']],
+    details: [[x - 3, y - 11, 6, 11, '#5c3a1c']],
     sign: [x - 5, y - 46],
     under: (
       <g>
-        {R(x0, y - 15, 44, 1, '#fbf7ec')}
-        {R(x0, y - 3, 44, 3, shade(wall, -0.2))}
-        {R(x0, y - 28, 2, 28, '#fbf7ec')}
-        {R(x0 + 42, y - 28, 2, 28, '#fbf7ec')}
+        {bricks}
+        {R(x0, y - 3, 44, 3, brickD)}
+        {R(x - 12, y - 25, 24, 25, shade(brick, -0.12))}
       </g>
     ),
     extra: (
       <g>
-        {Array.from({ length: 7 }, (_, i) => R(x0 - 2 + i * 2, y - 29 - i, 48 - i * 4, 0.5, shade(roof, i % 2 ? -0.2 : 0.15)))}
-        {/* Andar de cima: quatro janelas com sacadinha */}
-        {[x0 + 4, x0 + 14, x0 + 26, x0 + 36].map((wx) => (
-          <g key={wx}>
-            <Win x={wx} y={y - 25} glass={g} shutter={blue} />
-            {R(wx - 1, y - 19.5, 6, 0.6, INK)}
-            {[0, 2, 4].map((d) => R(wx - 0.5 + d, y - 19, 0.5, 2, INK))}
-          </g>
-        ))}
-        {/* Térreo: duas janelas de cada lado da porta em arco */}
-        {[x0 + 4, x0 + 12, x0 + 28, x0 + 36].map((wx) => (
-          <Win key={wx} x={wx} y={y - 11} glass={g} shutter={blue} />
-        ))}
-        {R(x - 4, y - 12, 8, 1, '#fbf7ec')}
-        {R(x - 1, y - 9, 2, 5, '#8a5a2b')}
-        {/* Placa com o livrinho aberto (a memória) */}
-        {R(x - 4, y - 15.5, 8, 3, '#fdf6e3')}
-        {R(x - 3, y - 15, 3, 2, '#d64545')}
-        {R(x, y - 15, 3, 2, '#2f5fb3')}
-        {R(x - 0.2, y - 15, 0.4, 2, INK)}
-        {R(x - 8, y, 16, 1, '#cfc6b0')}
+        {Array.from({ length: 6 }, (_, i) => R(x0 - 2 + i * 3, y - 27 - i, 48 - i * 6, 0.5, shade(roof, i % 2 ? -0.2 : 0.15)))}
+        {R(x - 16.5, y - 39, 4, 1, '#6b3a28')}
+        {/* Janelas dos lados (dois andares) */}
+        {shutter(x0 + 3, y - 23)}
+        {shutter(x0 + 36, y - 23)}
+        {shutter(x0 + 3, y - 11)}
+        {shutter(x0 + 36, y - 11)}
+        {/* Dentro do pórtico: a porta da sacada, a grade branca e as janelas de baixo */}
+        {R(x - 2.5, y - 24, 5, 9, night ? NIGHT : '#3d5560')}
+        {R(x - 0.25, y - 24, 0.5, 9, white)}
+        {R(x - 11, y - 14.5, 22, 1, white)}
+        {Array.from({ length: 11 }, (_, i) => R(x - 10.5 + i * 2, y - 14, 0.6, 2.5, white))}
+        {R(x - 11, y - 12, 22, 0.8, white)}
+        {shutter(x - 8.6, y - 10, 3, 6)}
+        {shutter(x + 5.4, y - 10, 3, 6)}
+        {R(x - 3.5, y - 12, 7, 1, white)}
+        {/* As faixas da Casa da Memória, balançando entre as colunas */}
+        <g className="cw-banner">
+          {R(x - 8.6, y - 24.5, 3, 10, '#d7b3d9')}
+          {[0, 2, 4, 6].map((d) => R(x - 7.6, y - 23 + d, 1, 1, '#6a3a7a'))}
+        </g>
+        <g className="cw-banner" style={{ animationDelay: '-1.2s' }}>
+          {R(x + 5.4, y - 24.5, 3, 10, '#ef6a3a')}
+          {[0, 2, 4, 6].map((d) => R(x + 6.4, y - 23 + d, 1, 1, '#fff1e0'))}
+        </g>
+        {/* Degraus brancos e o caminho de pedra */}
+        {R(x - 8, y, 16, 1, '#e9e4d6')}
+        {R(x - 5, y + 1, 10, 1, '#cfc6b0')}
+        {night && <circle className="cw-glow" cx={x} cy={y - 14} r={12} fill="#ffd76a" opacity={0.2} />}
       </g>
     ),
   };
 }
 
+/**
+ * Centro Cultural Mauro de Almeida (o antigo Fórum): sobrado eclético cor-de-rosa com pilastras e
+ * cornijas brancas, janelas e portas vermelhas, platibanda com balaústres e o frontão no meio.
+ * À noite a fachada ganha as luzes coloridas que vão trocando de cor.
+ */
 function forum(p: Place, glass: string): HouseParts {
   const { x, y } = p;
   const night = glass === NIGHT;
-  const wall = '#ead9b4';
+  const pink = '#eba59c';
+  const pinkD = '#cf8a80';
   const white = '#fbf7ec';
+  const red = '#8a2f2a';
   const g = night ? NIGHT : '#4a5d6a';
   const x0 = x - 22;
-  const body: Part[] = [[x0, y - 24, 44, 24, wall], [x0 - 2, y - 26, 48, 2, white], ...Array.from({ length: 6 }, (_, i) => [x - 14 + i * 2.4, y - 27 - i, 28 - i * 4.8, 1, white] as Part)];
+  const body: Part[] = [
+    [x0, y - 26, 44, 26, pink],
+    [x0 - 1, y - 28, 46, 2, white],
+    [x0 - 1, y - 32, 46, 1, white],
+    [x - 7, y - 36, 14, 4, white],
+    [x - 4, y - 38, 8, 2, white],
+  ];
+  const pil = [x0, x0 + 10, x - 7, x + 5.5, x0 + 32.5, x0 + 42.5];
   return {
     body,
-    details: [[x - 4, y - 13, 8, 13, night ? '#a8742e' : '#5c3a1c']],
-    sign: [x - 5, y - 43],
+    details: [[x - 3, y - 11, 6, 11, red]],
+    sign: [x - 5, y - 50],
     under: (
       <g>
-        {R(x0, y - 3, 44, 3, shade(wall, -0.18))}
-        {[x0 + 3, x0 + 13, x0 + 27, x0 + 37].map((wx) => (
-          <Win key={wx} x={wx} y={y - 20} w={4} h={7} glass={g} />
-        ))}
+        {R(x - 7, y - 26, 14, 26, shade(pink, 0.08))}
+        {R(x0, y - 4, 44, 4, pinkD)}
+        {R(x0, y - 14, 44, 1, white)}
+        {pil.map((px) => R(px, y - 26, 1.5, 26, white))}
       </g>
     ),
     extra: (
       <g>
-        {/* Tímpano do frontão com o brasão */}
-        {Array.from({ length: 5 }, (_, i) => R(x - 12 + i * 2.4, y - 27 - i, 24 - i * 4.8, 1, '#f1e7cf'))}
-        {R(x - 1.5, y - 30, 3, 2, '#c9a75c')}
-        {/* Colunas da entrada */}
-        {[x - 8, x - 5, x + 3.5, x + 6.5].map((cx) => (
-          <g key={cx}>
-            {R(cx, y - 23, 1.8, 20, white)}
-            {R(cx + 1.2, y - 23, 0.6, 20, '#d9d2bf')}
+        {/* Balaústres da platibanda */}
+        {Array.from({ length: 15 }, (_, i) => R(x0 + 0.5 + i * 3, y - 31, 0.8, 3, white))}
+        {/* Frontão do meio com a balancinha da justiça */}
+        {R(x - 2, y - 35, 4, 0.5, '#c9a227')}
+        {R(x - 0.25, y - 36, 0.5, 2, '#c9a227')}
+        {/* Janelas de cima em arco e portas de baixo, vermelhas */}
+        {[x0 + 3, x0 + 14, x - 2, x + 9, x0 + 35].map((wx) => (
+          <g key={wx}>
+            {R(wx - 0.5, y - 24, 5, 8, red)}
+            {R(wx + 0.5, y - 23, 3, 6, g)}
+            {R(wx + 1.75, y - 23, 0.5, 6, red)}
           </g>
         ))}
-        {/* Faixas da exposição penduradas */}
-        {R(x0 + 8, y - 22, 3, 7, '#d64545')}
-        {R(x0 + 33, y - 22, 3, 7, '#12a3a0')}
-        {R(x0 + 8.5, y - 20, 2, 1, '#ffffff')}
-        {R(x0 + 33.5, y - 20, 2, 1, '#ffffff')}
-        {/* Escadaria larga */}
-        {R(x - 12, y, 24, 1, '#d9d2bf')}
+        {[x0 + 3, x0 + 14, x + 9, x0 + 35].map((wx) => (
+          <g key={wx}>
+            {R(wx - 0.5, y - 12, 5, 9, red)}
+            {R(wx, y - 12, 4, 2, g)}
+            {R(wx + 1.75, y - 10, 0.5, 7, '#6a2420')}
+          </g>
+        ))}
+        {R(x - 3.5, y - 13, 7, 2, g)}
+        {/* Escadaria */}
+        {R(x - 8, y, 16, 1, '#d9d2bf')}
         {R(x - 10, y + 1, 20, 1, '#c4bca6')}
+        {/* Luzes coloridas da fachada à noite */}
+        {night && pil.map((px, i) => <rect key={`up${px}`} className="cw-uplight" x={px - 2} y={y - 26} width={6} height={26} fill="#a05ad8" opacity={0.35} style={{ animationDelay: `${-i * 1}s` }} />)}
       </g>
     ),
   };
 }
 
+/** Monumento à Princesa Leopoldina: a estátua de bronze de vestido rodado, o pedestal de mármore com as duas placas e as bandeiras. */
 function monumento(p: Place): HouseParts {
   const { x, y } = p;
-  const stone = '#bdb6a3';
-  const bronze = '#7f8f7a';
+  const bronze = '#8a6a3e';
+  const bronzeL = '#b08a52';
+  const marble = '#f1ede2';
   const body: Part[] = [
-    [x - 7, y - 4, 14, 4, stone],
-    [x - 5, y - 13, 10, 9, '#d6cfbb'],
-    [x - 3, y - 15, 6, 2, stone],
-    // Estátua: vestido longo, braços, cabeça com a tiara
-    [x - 3, y - 25, 6, 10, bronze],
-    [x - 2, y - 29, 4, 4, bronze],
+    [x - 8, y - 3, 16, 3, '#cfc8b5'],
+    [x - 6, y - 5, 12, 2, '#e2dccb'],
+    [x - 5, y - 15, 10, 10, marble],
+    [x - 6, y - 16.5, 12, 1.5, '#e2dccb'],
+    // Vestido rodado (sino), corpinho e a cabeça com o coque
+    ...[9, 8, 7.4, 6.6, 6, 5].map((w, i) => [x - w / 2, y - 18 - i * 1.5, w, 1.5, bronze] as Part),
+    [x - 1.5, y - 28, 3, 3, bronze],
+    [x - 1.2, y - 31, 2.4, 3, bronze],
+    [x - 0.8, y - 32.5, 1.6, 1.5, bronze],
   ];
   return {
     body,
     details: [],
-    sign: [x - 5, y - 42],
+    sign: [x - 5, y - 46],
     under: (
       <g>
-        {R(x - 3, y - 11, 6, 3, '#f1ece0')}
-        {R(x - 2, y - 10, 4, 1, '#9a8e70')}
+        {R(x - 4, y - 13, 3.5, 5, '#3a3a3a')}
+        {R(x + 0.5, y - 13, 3.5, 5, '#3a3a3a')}
+        {R(x - 3.5, y - 12, 2.5, 0.5, '#9a9a9a')}
+        {R(x + 1, y - 12, 2.5, 0.5, '#9a9a9a')}
       </g>
     ),
     extra: (
       <g>
-        {R(x - 2, y - 24, 1, 8, shade(bronze, 0.2))}
-        {R(x + 3, y - 23, 2, 1, bronze)}
-        {R(x + 4, y - 25, 1, 2, bronze)}
-        {R(x - 1.5, y - 30, 3, 1, '#f2b705')}
-        {R(x - 0.5, y - 31, 1, 1, '#f2b705')}
-        {R(x - 1, y - 27, 0.6, 0.6, INK)}
-        {R(x + 0.5, y - 27, 0.6, 0.6, INK)}
+        {R(x - 3.5, y - 26, 1, 8, bronzeL)}
+        {R(x - 0.8, y - 30, 0.8, 2, bronzeL)}
+        {/* Mastros com as bandeiras do Brasil e de Minas */}
+        {[x + 10, x + 14].map((mx) => R(mx, y - 30, 0.8, 30, '#c9ced2'))}
+        <Flag x={x + 10.8} y={y - 30} kind="brasil" />
+        <Flag x={x + 14.8} y={y - 27} kind="minas" delay={-0.5} />
         {/* Canteiro de flores em volta */}
-        {[-9, -7, -5, 5, 7, 9].map((d, i) => (
+        {[-12, -10, -8, 6, 8].map((d, i) => (
           <g key={d}>
             {R(x + d, y - 2, 1, 2, '#3a8a35')}
             {R(x + d - 0.5, y - 3, 2, 1, ['#ec6a8c', '#f2b705', '#b77fd8'][i % 3])}
@@ -290,7 +414,7 @@ function concha(p: Place, glass: string): HouseParts {
     ),
     extra: (
       <g>
-        {night && <ellipse cx={x} cy={y - 10} rx={10} ry={5} fill="#ffe9a8" opacity={0.25} />}
+        {night && <ellipse className="cw-glow" cx={x} cy={y - 10} rx={10} ry={5} fill="#ffe9a8" opacity={0.25} />}
         {/* Barraquinhas da feirinha de artesanato dos lados */}
         {[
           [x - 31, '#d64545'],
@@ -307,33 +431,69 @@ function concha(p: Place, glass: string): HouseParts {
             {R((bx as number) + 7, y - 5, 2, 1, '#3aa655')}
           </g>
         ))}
+        {/* O busto na coluna de azulejos azuis */}
+        {R(x + 16, y - 9, 3, 9, '#2f5fb3')}
+        {[0, 2, 4, 6].map((d) => R(x + 16.5 + (d % 4 ? 1 : 0), y - 8 + d, 1, 1, '#e8f0ff'))}
+        {R(x + 15.5, y - 10, 4, 1, '#e2dccb')}
+        {R(x + 16, y - 12, 3, 2, '#7f7a70')}
+        {R(x + 16.6, y - 14, 1.8, 2, '#7f7a70')}
       </g>
     ),
   };
 }
 
+/** Museu Espaço dos Anjos: a casinha branca de portas e janelas azuis, o lambrequim recortado, o óculo e a árvore podada na frente. */
 function anjos(p: Place, glass: string): HouseParts {
   const { x, y } = p;
   const night = glass === NIGHT;
-  const wall = '#f6e1e8';
-  const body: Part[] = [[x - 16, y - 20, 32, 20, wall], ...Array.from({ length: 8 }, (_, i) => [x - 17 + i * 2, y - 21 - i, 34 - i * 4, 1, '#9fb7d6'] as Part)];
+  const wall = '#f7f5ee';
+  const blue = '#1f4fa8';
+  const body: Part[] = [[x - 16, y - 20, 32, 20, wall], ...Array.from({ length: 8 }, (_, i) => [x - 17 + i * 2, y - 21 - i, 34 - i * 4, 1, wall] as Part)];
   return {
     body,
-    details: [[x - 3, y - 11, 6, 11, '#7a5a8a']],
+    details: [[x - 3, y - 12, 6, 12, blue]],
     sign: [x - 5, y - 40],
-    under: R(x - 16, y - 3, 32, 3, shade(wall, -0.18)),
+    under: (
+      <g>
+        {R(x - 16, y - 2, 32, 2, blue)}
+        {R(x - 16, y - 20, 1.2, 20, blue)}
+        {R(x + 14.8, y - 20, 1.2, 20, blue)}
+      </g>
+    ),
     extra: (
       <g>
-        {/* Asas de anjo sobre a porta */}
-        {[-1, 1].map((s) => (
-          <g key={s}>
-            {[0, 1, 2, 3].map((i) => R(x + s * (3 + i * 1.6) - (s < 0 ? 1.6 : 0), y - 18 + i, 1.6, 4 - i * 0.6, '#ffffff'))}
+        {/* Beiral do telhado e o lambrequim recortado */}
+        {Array.from({ length: 8 }, (_, i) => (
+          <g key={i}>
+            {R(x - 18 + i * 2, y - 21 - i, 1.5, 1, '#b5523b')}
+            {R(x + 16.5 - i * 2, y - 21 - i, 1.5, 1, '#b5523b')}
           </g>
         ))}
-        <circle cx={x} cy={y - 17} r={1.2} fill="#f2b705" />
+        {Array.from({ length: 11 }, (_, i) => <circle key={`s${i}`} cx={x - 15 + i * 3} cy={y - 20} r={0.9} fill="#ffffff" stroke="#d9d2bf" strokeWidth={0.3} />)}
+        {/* Óculo no oitão */}
+        <circle cx={x} cy={y - 24} r={1.8} fill={blue} />
+        <circle cx={x} cy={y - 24} r={0.9} fill={night ? NIGHT : '#e8f0ff'} />
+        {/* Janelas azuis */}
         {[x - 12, x + 8].map((wx) => (
-          <Win key={wx} x={wx} y={y - 14} glass={night ? NIGHT : '#5d6f86'} />
+          <Win key={wx} x={wx} y={y - 14} glass={night ? NIGHT : '#e8eef5'} frame={blue} />
         ))}
+        {R(x - 2.5, y - 13, 5, 1, '#fbf7ec')}
+        {/* A árvore podada que abraça a fachada */}
+        {R(x - 15, y - 18, 1.2, 18, '#6b4423')}
+        <g className="cw-tree" style={{ animationDuration: '4.2s' }}>
+          {[
+            [x - 18, y - 21, 12, 4],
+            [x - 8, y - 22, 10, 3],
+            [x + 2, y - 21, 12, 3],
+            [x + 12, y - 20, 6, 3],
+          ].map(([a, bb, w, h]) => (
+            <g key={a}>
+              {R(a - 0.5, bb - 0.5, w + 1, h + 1, '#24552e')}
+              {R(a, bb, w, h, '#3a8a35')}
+              {R(a + 1, bb, w - 3, 1, '#5aa84a')}
+            </g>
+          ))}
+        </g>
       </g>
     ),
   };
@@ -343,10 +503,11 @@ function ruaPedras(p: Place, glass: string): HouseParts {
   const { x, y } = p;
   const night = glass === NIGHT;
   const g = night ? NIGHT : '#3d5560';
+  // Casarões caiados de Piacatuba: parede branca, barrado colorido e janelas e portas pintadas.
   const houses = [
-    { x0: x - 26, w: 15, wall: '#f2d48a', roof: '#b5523b', door: '#2f7f8a' },
-    { x0: x - 11, w: 22, wall: '#f7f4ea', roof: '#a84a32', door: '#2f5fb3' },
-    { x0: x + 11, w: 15, wall: '#e8a0a0', roof: '#b5523b', door: '#3a6b3a' },
+    { x0: x - 26, w: 15, wall: '#f7f4ea', barra: '#e0b84a', roof: '#b5523b', door: '#2f5fb3' },
+    { x0: x - 11, w: 22, wall: '#f4efe0', barra: '#2f7f8a', roof: '#a84a32', door: '#2f7f8a' },
+    { x0: x + 11, w: 15, wall: '#f7f4ea', barra: '#c4553a', roof: '#b5523b', door: '#3a6b3a' },
   ];
   const body: Part[] = houses.flatMap((h, j) => [[h.x0, y - (j === 1 ? 22 : 17), h.w, j === 1 ? 22 : 17, h.wall] as Part, ...Array.from({ length: 4 }, (_, i) => [h.x0 - 1 + i, y - (j === 1 ? 23 : 18) - i, h.w + 2 - 2 * i, 1, h.roof] as Part)]);
   return {
@@ -357,8 +518,9 @@ function ruaPedras(p: Place, glass: string): HouseParts {
       <g>
         {houses.map((h, j) => (
           <g key={j}>
-            {R(h.x0, y - 2, h.w, 2, shade(h.wall, -0.22))}
-            {R(h.x0, y - (j === 1 ? 22 : 17), 1, j === 1 ? 20 : 15, '#fbf7ec')}
+            {R(h.x0, y - 3, h.w, 3, h.barra)}
+            {R(h.x0, y - (j === 1 ? 22 : 17), 1, j === 1 ? 19 : 14, h.door)}
+            {R(h.x0 + h.w - 1, y - (j === 1 ? 22 : 17), 1, j === 1 ? 19 : 14, h.door)}
           </g>
         ))}
       </g>
@@ -371,21 +533,24 @@ function ruaPedras(p: Place, glass: string): HouseParts {
             <g key={j}>
               {j === 1 ? (
                 <>
-                  <Win x={h.x0 + 3} y={y - 19} glass={g} shutter={h.door} />
-                  <Win x={h.x0 + h.w - 7} y={y - 19} glass={g} shutter={h.door} />
-                  <Win x={h.x0 + 3} y={y - 10} glass={g} shutter={h.door} />
-                  <Win x={h.x0 + h.w - 7} y={y - 10} glass={g} shutter={h.door} />
+                  <Win x={h.x0 + 3} y={y - 19} glass={g} frame={h.door} />
+                  <Win x={h.x0 + h.w - 7} y={y - 19} glass={g} frame={h.door} />
+                  <Win x={h.x0 + 3} y={y - 10} glass={g} frame={h.door} />
+                  <Win x={h.x0 + h.w - 7} y={y - 10} glass={g} frame={h.door} />
                   {R(mid - 2, y - 9, 4, 9, h.door)}
                 </>
               ) : (
                 <>
-                  <Win x={h.x0 + 2} y={y - 13} w={3} h={5} glass={g} />
+                  <Win x={h.x0 + 2} y={y - 13} w={3} h={5} glass={g} frame={h.door} />
                   {R(h.x0 + h.w - 6, y - 10, 4, 10, h.door)}
                 </>
               )}
             </g>
           );
         })}
+        {/* Lampião colonial na parede do casarão do meio */}
+        {R(x + 8, y - 16, 2, 0.6, INK)}
+        <rect className={night ? 'cw-glow' : undefined} x={x + 9} y={y - 16} width={1.6} height={2} fill={night ? '#fff2b0' : '#dfe8e6'} />
         {/* Rua de pedra na frente, com a canaleta de água descendo pelo meio */}
         {Array.from({ length: 18 }, (_, i) => R(x - 26 + (i % 9) * 6 + (i > 8 ? 3 : 0), y + 1 + (i > 8 ? 2 : 0), 4, 1.6, i % 3 ? '#b9b2a0' : '#d8d2c2'))}
         <rect className="river-shine" x={x - 26} y={y + 2} width={52} height={0.8} fill="#7fd8d4" />
@@ -394,35 +559,81 @@ function ruaPedras(p: Place, glass: string): HouseParts {
   };
 }
 
+/** Torre da Cruz Queimada: torre branca de três andares com frisos azuis, relógio, sino e a agulha azul; a cruz antiga no arco de baixo. */
 function torreCruz(p: Place, glass: string): HouseParts {
   const { x, y } = p;
   const night = glass === NIGHT;
-  const white = '#f4f1e6';
-  const body: Part[] = [[x - 8, y - 30, 16, 30, white], [x - 9, y - 32, 18, 2, white], ...[8, 6, 4, 2].map((hw, i) => [x - hw, y - 34 - i * 2, hw * 2, 2, '#b5523b'] as Part)];
+  const white = '#f6f4ec';
+  const blue = '#1d3f86';
+  const body: Part[] = [
+    [x - 9, y - 26, 18, 26, white],
+    [x - 10, y - 28, 20, 2, white],
+    [x - 7, y - 40, 14, 12, white],
+    [x - 8, y - 42, 16, 2, white],
+    [x - 5, y - 51, 10, 9, white],
+    [x - 6, y - 53, 12, 2, white],
+    ...[4.5, 3.5, 2.5, 1.5].map((hw, i) => [x - hw, y - 55 - i * 2, hw * 2, 2, blue] as Part),
+  ];
   return {
     body,
-    details: [[x - 5, y - 24, 10, 20, night ? '#5a3a1e' : '#3a2a20']],
-    sign: [x - 5, y - 52],
-    under: R(x - 8, y - 3, 16, 3, '#d9d2bf'),
+    details: [[x - 4.5, y - 20, 9, 20, night ? '#5a3a1e' : '#2e2620']],
+    sign: [x - 5, y - 70],
+    under: (
+      <g>
+        {/* Quinas e frisos azuis de cada andar */}
+        {[
+          [x - 9, y - 26, 26],
+          [x + 7.5, y - 26, 26],
+          [x - 7, y - 40, 12],
+          [x + 5.5, y - 40, 12],
+          [x - 5, y - 51, 9],
+          [x + 3.5, y - 51, 9],
+        ].map(([px, py, h]) => R(px, py, 1.5, h, blue))}
+        {R(x - 10, y - 28, 20, 0.8, blue)}
+        {R(x - 8, y - 42, 16, 0.8, blue)}
+        {R(x - 6, y - 53, 12, 0.8, blue)}
+        {R(x - 9, y - 3, 18, 3, '#d9d2bf')}
+      </g>
+    ),
     extra: (
       <g>
-        {R(x - 0.5, y - 43, 1, 4, '#f2b705')}
-        {R(x - 1.5, y - 42, 3, 1, '#f2b705')}
-        {/* Arco da porta e a cruz escurecida lá dentro */}
-        {R(x - 4, y - 25, 8, 1, white)}
-        {R(x - 3, y - 26, 6, 1, white)}
-        {R(x - 1, y - 22, 2, 15, '#5a3a24')}
-        {R(x - 3.5, y - 19, 7, 2, '#5a3a24')}
-        {R(x - 0.5, y - 22, 0.5, 15, '#8a5a3a')}
-        {/* Velinhas acesas e fitas de promessa */}
-        {[x - 4, x - 2, x + 2, x + 4].map((cx, i) => (
-          <g key={cx}>
-            {R(cx - 0.4, y - 6, 0.8, 2, '#fdf6e3')}
-            <rect className="w-light" x={cx - 0.4} y={y - 7} width={0.8} height={1} fill="#ffb03a" style={{ animationDelay: `${-i * 0.3}s` }} />
+        {/* Arco azul da porta e a cruz escurecida lá dentro */}
+        {R(x - 5.5, y - 21, 11, 1, blue)}
+        {R(x - 4.5, y - 22, 9, 1, blue)}
+        {R(x - 1, y - 18, 2, 14, '#5a3a24')}
+        {R(x - 3.5, y - 15, 7, 2, '#5a3a24')}
+        {R(x - 0.5, y - 18, 0.5, 14, '#8a5a3a')}
+        {/* Relógio e a janela do sino */}
+        <circle cx={x} cy={y - 34} r={2.8} fill={blue} />
+        <circle cx={x} cy={y - 34} r={2.1} fill="#ffffff" />
+        {R(x - 0.3, y - 35.8, 0.6, 1.8, INK)}
+        {R(x, y - 34.3, 1.4, 0.6, INK)}
+        {R(x - 2, y - 49, 4, 5, '#2a3a44')}
+        {R(x - 1.5, y - 50, 3, 1, '#2a3a44')}
+        <rect className="w-bell" x={x - 1} y={y - 48} width={2} height={2.2} fill="#f2b705" />
+        {R(x - 0.5, y - 66, 1, 4, '#f2b705')}
+        {R(x - 1.5, y - 65, 3, 1, '#f2b705')}
+        {/* Azulejos azuis e brancos nas muretas dos lados */}
+        {[x - 16, x + 11].map((bx) => (
+          <g key={bx}>
+            {R(bx - 0.5, y - 5.5, 6, 5.5, INK)}
+            {R(bx, y - 5, 5, 5, '#ffffff')}
+            {[0, 2, 4].map((d) => R(bx + (d % 4 ? 0 : 2) + (d === 4 ? 2 : 0), y - 5 + d, 1, 1, '#2f5fb3'))}
+            {R(bx + 1, y - 4, 1, 1, '#2f5fb3')}
+            {R(bx + 3, y - 2, 1, 1, '#2f5fb3')}
           </g>
         ))}
-        {['#d64545', '#2f5fb3', '#f2b705', '#3aa655', '#ffffff'].map((c, i) => R(x - 7 + i * 3, y - 29, 1, 3 + (i % 2), c))}
-        {night && <ellipse cx={x} cy={y - 8} rx={8} ry={4} fill="#ffb03a" opacity={0.18} />}
+        {/* Velinhas acesas e fitas de promessa */}
+        {[x - 3.5, x - 1.5, x + 1.5, x + 3.5].map((cx, i) => (
+          <g key={cx}>
+            {R(cx - 0.4, y - 3, 0.8, 2, '#fdf6e3')}
+            <rect className="w-light" x={cx - 0.4} y={y - 4} width={0.8} height={1} fill="#ffb03a" style={{ animationDelay: `${-i * 0.3}s` }} />
+          </g>
+        ))}
+        {['#d64545', '#2f5fb3', '#f2b705', '#3aa655', '#ffffff'].map((c, i) => (
+          <rect key={c} className="cw-banner" x={x - 7 + i * 3} y={y - 25} width={1} height={3 + (i % 2)} fill={c} style={{ animationDelay: `${-i * 0.4}s` }} />
+        ))}
+        {night && <ellipse className="cw-glow" cx={x} cy={y - 8} rx={8} ry={4} fill="#ffb03a" opacity={0.18} />}
       </g>
     ),
   };

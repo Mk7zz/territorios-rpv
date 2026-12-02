@@ -168,7 +168,7 @@ const LANDMARKS = [SANTA_RITA, PONTE, MUSEU, ESTACAO, CHACARA, CULTURAL, NANZITA
 
 /*
  * Mestres do Saber: pessoas da cultura popular que guardam histórias, músicas e costumes.
- * Cada um mora numa casinha da "Rua dos Mestres" (embaixo, no mapa) e recebe a criança
+ * Cada um mora numa casinha num lugar sorteado do mapa (lib/sorteio.ts) e recebe a criança
  * dentro de casa, com perguntas. Os visuais são provisórios: trocar quando a equipe definir
  * as características de cada mestre.
  * Em Cataguases ficam o Sektor e os três Mestres reais indicados pela equipe (Alcione Martins,

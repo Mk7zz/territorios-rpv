@@ -232,17 +232,23 @@ function CathedralSkyline({ time }: { time: DayTime }) {
   const night = time === 'night';
   const x = 248;
   const base = ridgeY(42, FAR_PEAKS, x) + 2;
-  const wall = night ? '#5a6a7a' : time === 'dusk' ? '#c9b8c4' : '#efe3c3';
-  const spire = night ? '#3d5060' : time === 'dusk' ? '#8a7f96' : '#7fa3b8';
+  // Pedra cor de areia, agulha escura e a cúpula atrás (como na foto da Catedral).
+  const wall = night ? '#5a6a7a' : time === 'dusk' ? '#c9b0a0' : '#cdbb94';
+  const spire = night ? '#2f3a46' : time === 'dusk' ? '#6a5a66' : '#6f6358';
+  const dome = night ? '#4a3a40' : time === 'dusk' ? '#a0584a' : '#b0583c';
   return (
     <g>
+      <rect x={x + 3} y={base - 9} width={6} height={3} fill={wall} />
+      <rect x={x + 4} y={base - 11} width={4} height={2} fill={dome} />
+      <rect x={x + 5.5} y={base - 13} width={1} height={2} fill={wall} />
       <rect x={x - 9} y={base - 5} width={18} height={6} fill={wall} />
       <rect x={x - 10} y={base - 6} width={20} height={1} fill={night ? '#4a3a36' : '#9a4a34'} />
       <rect x={x - 3} y={base - 17} width={6} height={12} fill={wall} />
-      <rect x={x - 2} y={base - 21} width={4} height={4} fill={spire} />
-      <rect x={x - 1} y={base - 24} width={2} height={3} fill={spire} />
-      <rect x={x - 0.5} y={base - 27} width={1} height={3} fill="#f2b705" />
-      <rect x={x - 1.5} y={base - 26} width={3} height={1} fill="#f2b705" />
+      <rect x={x - 2.5} y={base - 20} width={5} height={3} fill={spire} />
+      <rect x={x - 1.5} y={base - 24} width={3} height={4} fill={spire} />
+      <rect x={x - 0.5} y={base - 27} width={1} height={3} fill={spire} />
+      <rect x={x - 0.5} y={base - 30} width={1} height={3} fill="#f2b705" />
+      <rect x={x - 1.5} y={base - 29} width={3} height={1} fill="#f2b705" />
       <rect x={x - 1} y={base - 14} width={2} height={3} fill={night ? '#ffd76a' : '#2a3a44'} />
       {night && <circle cx={x} cy={base - 12} r={5} fill="#ffd76a" opacity={0.18} />}
     </g>

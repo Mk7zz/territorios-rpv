@@ -6,7 +6,8 @@ import { useDayTime } from '../../components/Scene';
 import { getPoints, PLACES_BY_CITY, sfx } from '../../lib/cidade';
 import { CITIES, isCityId, setCity, type CityId } from '../../lib/cidades';
 import { getHero } from '../../lib/personagem';
-import type { Place } from '../../lib/world';
+import { scatterMasters, scatterSeed } from '../../lib/sorteio';
+import { geoFor, type Place } from '../../lib/world';
 import { FullscreenToggle, Logo, ScoreBadge, SoundToggle, useCityTitle } from './CityHud';
 
 /** O mapa de uma cidade (Cataguases, Leopoldina ou Itamarati de Minas), em tela cheia. */
@@ -25,6 +26,8 @@ function CityMapView({ id }: { id: CityId }) {
   const [leaving, setLeaving] = useState(false);
   const timer = useRef(0);
   const hero = useMemo(getHero, []);
+  // As casinhas dos Mestres do Saber ficam em lugares sorteados (o mesmo sorteio durante a visita).
+  const places = useMemo(() => scatterMasters(PLACES_BY_CITY[id], geoFor(id), scatterSeed(id)), [id]);
 
   useEffect(() => setCity(id), [id]);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -51,7 +54,7 @@ function CityMapView({ id }: { id: CityId }) {
   return (
     <div className={`city-screen city-${id}`}>
       <div className={`city-stage ${entering ? 'entering' : ''}`} style={entering ? { transformOrigin: `${entering.x}px ${entering.y}px` } : undefined}>
-        <CityWorld places={PLACES_BY_CITY[id]} city={city} time={time} onArrive={arrive} introLines={city.intro} introKey={`cidade:intro:v4:${id}`} hero={hero?.look} paused={leaving}>
+        <CityWorld places={places} city={city} time={time} onArrive={arrive} introLines={city.intro} introKey={`cidade:intro:v4:${id}`} hero={hero?.look} paused={leaving}>
           <div className="city-top">
             <div className="city-top-right">
               <button className="city-sound" aria-label="Voltar para o início" title="Início" onClick={() => go('/')}>

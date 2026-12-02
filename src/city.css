@@ -423,6 +423,15 @@ button.visit-dove { left: 6%; top: 34%; background: none; border: 0; padding: 0;
 @keyframes cw-rainbow { 0%, 35%, 100% { opacity: 0; } 50%, 80% { opacity: 1; } }
 .cw-lightup { animation: cw-lightup 0.7s steps(3) both; }
 @keyframes cw-lightup { from { opacity: 0; } to { opacity: 1; } }
+/* Leopoldina: sinos que badalam de vez em quando, bandeiras e faixas ao vento, luzes coloridas da fachada */
+.w-bell { transform-box: fill-box; transform-origin: 50% 0; animation: w-bell 6s ease-in-out infinite; }
+@keyframes w-bell { 0%, 72%, 100% { transform: rotate(0); } 76% { transform: rotate(22deg); } 80% { transform: rotate(-20deg); } 84% { transform: rotate(14deg); } 88% { transform: rotate(-9deg); } 93% { transform: rotate(4deg); } }
+.cw-flag { transform-box: fill-box; transform-origin: 0 50%; animation: cw-flag 0.9s ease-in-out infinite alternate; }
+@keyframes cw-flag { from { transform: skewY(-10deg) scaleX(0.88); } to { transform: skewY(8deg) scaleX(1); } }
+.cw-banner { transform-box: fill-box; transform-origin: 50% 0; animation: cw-banner 2.4s ease-in-out infinite alternate; }
+@keyframes cw-banner { from { transform: skewX(-7deg); } to { transform: skewX(7deg); } }
+.cw-uplight { animation: cw-uplight 6s steps(1) infinite; }
+@keyframes cw-uplight { 0% { fill: #a05ad8; } 33% { fill: #3ad88a; } 66% { fill: #5a8ae8; } }
 
 /* Faixa de chegada: o nome da cidade entra e sai, como uma placa de estrada */
 .cw-arrival { position: absolute; z-index: 15; left: 50%; top: 26%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 2px; pointer-events: none; padding: 10px 28px 12px; background: #fff8e1; border: 4px solid var(--line); border-radius: 10px; box-shadow: 0 6px 0 var(--line), inset 0 -6px 0 var(--city-c, #c8443a); animation: cw-arrival 3.6s ease-in-out both; text-align: center; }
@@ -458,5 +467,5 @@ button.visit-dove { left: 6%; top: 34%; background: none; border: 0; padding: 0;
 .choice-meta { font-weight: 700; font-size: 0.95rem; opacity: 0.85; }
 .choice-go { align-self: center; margin-top: 6px; padding: 6px 18px; background: var(--city-c); color: #fff; border: 3px solid var(--line); border-radius: 8px; box-shadow: 0 3px 0 var(--line); font-weight: 800; font-size: 1.05rem; }
 @media (prefers-reduced-motion: reduce) {
-  .w-fall, .w-mist, .cw-rainbow, .cw-lightup, .cw-arrival, .choice-card, .pc-petal { animation: none !important; }
+  .w-fall, .w-mist, .cw-rainbow, .cw-lightup, .cw-arrival, .choice-card, .pc-petal, .w-bell, .cw-flag, .cw-banner, .cw-uplight { animation: none !important; }
 }
