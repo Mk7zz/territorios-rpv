@@ -270,9 +270,11 @@ function MemoryArt({ t, night, since }: ArtProps) {
   ] as const) {
     const w = 12 * (1 - swingG * 0.85);
     const gx = dir > 0 ? hx : hx - w;
-    out.push(r(gx, MG - 12, w, 1, '#1e2428'), r(gx, MG - 3, w, 1, '#1e2428'));
-    for (let k = 0; k <= 4; k++) out.push(r(gx + (w * k) / 4, MG - 13, 0.9, 13, '#1e2428'));
-    out.push(<circle key={`gc${hx}`} cx={gx + w / 2} cy={MG - 8} r={1.6} fill="none" stroke="#1e2428" strokeWidth={0.6} />);
+    // Cada folha num grupo: fechadas, as duas têm uma barra no mesmo lugar (no meio do portão).
+    const leaf: ReactNode[] = [r(gx, MG - 12, w, 1, '#1e2428'), r(gx, MG - 3, w, 1, '#1e2428')];
+    for (let k = 0; k <= 4; k++) leaf.push(r(gx + (w * k) / 4, MG - 13, 0.9, 13, '#1e2428'));
+    leaf.push(<circle key="gc" cx={gx + w / 2} cy={MG - 8} r={1.6} fill="none" stroke="#1e2428" strokeWidth={0.6} />);
+    out.push(<g key={`gate${hx}`}>{leaf}</g>);
   }
   // Degraus brancos
   out.push(r(130, MG, 60, 2, '#e9e4d6'), r(126, MG + 2, 68, 2, '#d9d2bf'), sh(130, MG + 1.4, 60, 0.6, 0.2));

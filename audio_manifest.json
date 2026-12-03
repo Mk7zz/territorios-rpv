@@ -1,0 +1,3407 @@
+{
+  "versao": 2,
+  "idioma": "pt-BR",
+  "inventario": {
+    "recebidos": 20,
+    "unicos": 18,
+    "transcritos": 18,
+    "duplicatas": 2,
+    "duracao_original_total_segundos": 156.797,
+    "arquivos_finais": 19,
+    "recortes_recodificados": 5,
+    "integrados": 19,
+    "pendentes_integracao": 0
+  },
+  "duplicados": [
+    {
+      "arquivo": "WhatsApp Audio 2026-11-29 at 20.48.00 (1).mp4",
+      "duplicado_de": "WhatsApp Audio 2026-11-29 at 20.48.00.mp4",
+      "id": "audio_07"
+    },
+    {
+      "arquivo": "WhatsApp Ptt 2026-11-30 at 20.51.13 (1).ogg",
+      "duplicado_de": "WhatsApp Ptt 2026-11-30 at 20.51.13.ogg",
+      "id": "audio_17"
+    }
+  ],
+  "tratamento_recebido": "mono, highpass 65 Hz, redução FFT 8 dB, loudnorm alvo -18 LUFS, pico alvo -2 dBTP, MP3 96 kbps; sem cortes destrutivos",
+  "gravacoes": [
+    {
+      "id": "audio_01",
+      "arquivo_original": "WhatsApp Audio 2026-11-28 at 14.19.23.mp4",
+      "sha256_original": "9cd4687f8264987780f392efb7098ee9d5cb9a2309f2b8a21dbe91b2bcf7c69e",
+      "duracao_original_segundos": 10.816,
+      "duracao_mp3_recebido_segundos": 10.867,
+      "modelo": "medium",
+      "compute_type": "int8",
+      "vad": true,
+      "transcricao_automatica": "Bandeira, cantores, instrumentistas, mestre, contramestre, em algumas regiões, palhaços ou bastões.",
+      "quantidade_segmentos": 1,
+      "segmentos": [
+        {
+          "inicio_s": 1.32,
+          "fim_s": 9.9,
+          "texto": "Bandeira, cantores, instrumentistas, mestre, contramestre, em algumas regiões, palhaços ou bastões.",
+          "avg_logprob": -0.20115181894013376,
+          "no_speech_prob": 0.02995794266462326,
+          "palavras": [
+            {
+              "inicio_s": 1.32,
+              "fim_s": 2.48,
+              "texto": " Bandeira,",
+              "probabilidade": 0.8312254746754965
+            },
+            {
+              "inicio_s": 2.86,
+              "fim_s": 3.38,
+              "texto": " cantores,",
+              "probabilidade": 0.9414092600345612
+            },
+            {
+              "inicio_s": 3.74,
+              "fim_s": 4.68,
+              "texto": " instrumentistas,",
+              "probabilidade": 0.9713302850723267
+            },
+            {
+              "inicio_s": 5.18,
+              "fim_s": 5.7,
+              "texto": " mestre,",
+              "probabilidade": 0.979455977678299
+            },
+            {
+              "inicio_s": 6.0,
+              "fim_s": 6.78,
+              "texto": " contramestre,",
+              "probabilidade": 0.9483966628710429
+            },
+            {
+              "inicio_s": 7.36,
+              "fim_s": 7.36,
+              "texto": " em",
+              "probabilidade": 0.9325962066650391
+            },
+            {
+              "inicio_s": 7.36,
+              "fim_s": 7.68,
+              "texto": " algumas",
+              "probabilidade": 0.9965201616287231
+            },
+            {
+              "inicio_s": 7.68,
+              "fim_s": 8.48,
+              "texto": " regiões,",
+              "probabilidade": 0.9897541602452596
+            },
+            {
+              "inicio_s": 8.64,
+              "fim_s": 9.1,
+              "texto": " palhaços",
+              "probabilidade": 0.9972195625305176
+            },
+            {
+              "inicio_s": 9.1,
+              "fim_s": 9.28,
+              "texto": " ou",
+              "probabilidade": 0.9684053659439087
+            },
+            {
+              "inicio_s": 9.28,
+              "fim_s": 9.9,
+              "texto": " bastões.",
+              "probabilidade": 0.8668240010738373
+            }
+          ]
+        }
+      ],
+      "leituras_complementares": [
+        {
+          "modelo": "small",
+          "fonte": "MP3 tratado",
+          "transcricao": "bandeira, cantores, instrumentistas, mestres, contramestres e algumas regiões, palhaços ou bastões.",
+          "quantidade_segmentos": 1
+        },
+        {
+          "modelo": "small",
+          "fonte": "original",
+          "transcricao": "bandeira, cantores, instrumentistas, mestre, contramestre em algumas regiões, palhaços ou bastões.",
+          "quantidade_segmentos": 1
+        },
+        {
+          "modelo": "medium",
+          "fonte": "original",
+          "transcricao": "Bandeira, cantores, instrumentistas, mestre, contramestre, em algumas regiões, palhaços ou bastões.",
+          "quantidade_segmentos": 1
+        }
+      ],
+      "locutores": {
+        "original": {
+          "segmentos": [
+            {
+              "inicio_s": 1.516,
+              "fim_s": 10.072,
+              "locutor": 0
+            }
+          ],
+          "similaridade_mediana_top_3": {
+            "menina": 0.8143,
+            "menino": 0.4812
+          }
+        },
+        "processada": {
+          "segmentos": [
+            {
+              "inicio_s": 1.55,
+              "fim_s": 10.088,
+              "locutor": 0
+            }
+          ],
+          "similaridade_mediana_top_3": {
+            "menina": 0.7935,
+            "menino": 0.5068
+          }
+        }
+      }
+    },
+    {
+      "id": "audio_02",
+      "arquivo_original": "WhatsApp Audio 2026-11-28 at 14.19.23 (1).mp4",
+      "sha256_original": "42d2a7e55ccc9eb4f69a9e408873312373f24f41af35dcfb45875a786c9e4af7",
+      "duracao_original_segundos": 13.44,
+      "duracao_mp3_recebido_segundos": 13.479,
+      "modelo": "medium",
+      "compute_type": "int8",
+      "vad": true,
+      "transcricao_automatica": "Oi, essa é a casa de João de Assis, fundador da Charola de São Sebastião, no bairro São Nascente. Quais os elementos característicos da Charola?",
+      "quantidade_segmentos": 3,
+      "segmentos": [
+        {
+          "inicio_s": 1.99,
+          "fim_s": 7.67,
+          "texto": "Oi, essa é a casa de João de Assis, fundador da Charola de São Sebastião, no bairro São",
+          "avg_logprob": -0.2288256226753702,
+          "no_speech_prob": 0.03542061150074005,
+          "palavras": [
+            {
+              "inicio_s": 1.99,
+              "fim_s": 2.51,
+              "texto": " Oi,",
+              "probabilidade": 0.8563392758369446
+            },
+            {
+              "inicio_s": 2.63,
+              "fim_s": 2.77,
+              "texto": " essa",
+              "probabilidade": 0.9205432534217834
+            },
+            {
+              "inicio_s": 2.77,
+              "fim_s": 2.85,
+              "texto": " é",
+              "probabilidade": 0.8513559103012085
+            },
+            {
+              "inicio_s": 2.85,
+              "fim_s": 2.91,
+              "texto": " a",
+              "probabilidade": 0.9169777631759644
+            },
+            {
+              "inicio_s": 2.91,
+              "fim_s": 3.03,
+              "texto": " casa",
+              "probabilidade": 0.874489963054657
+            },
+            {
+              "inicio_s": 3.03,
+              "fim_s": 3.35,
+              "texto": " de",
+              "probabilidade": 0.9790579676628113
+            },
+            {
+              "inicio_s": 3.35,
+              "fim_s": 3.59,
+              "texto": " João",
+              "probabilidade": 0.9063878655433655
+            },
+            {
+              "inicio_s": 3.59,
+              "fim_s": 3.79,
+              "texto": " de",
+              "probabilidade": 0.6908817887306213
+            },
+            {
+              "inicio_s": 3.79,
+              "fim_s": 4.19,
+              "texto": " Assis,",
+              "probabilidade": 0.9848604500293732
+            },
+            {
+              "inicio_s": 4.41,
+              "fim_s": 4.79,
+              "texto": " fundador",
+              "probabilidade": 0.9730682671070099
+            },
+            {
+              "inicio_s": 4.79,
+              "fim_s": 4.99,
+              "texto": " da",
+              "probabilidade": 0.9900683760643005
+            },
+            {
+              "inicio_s": 4.99,
+              "fim_s": 5.47,
+              "texto": " Charola",
+              "probabilidade": 0.8079098463058472
+            },
+            {
+              "inicio_s": 5.47,
+              "fim_s": 5.79,
+              "texto": " de",
+              "probabilidade": 0.9106074571609497
+            },
+            {
+              "inicio_s": 5.79,
+              "fim_s": 6.41,
+              "texto": " São",
+              "probabilidade": 0.9930199980735779
+            },
+            {
+              "inicio_s": 6.41,
+              "fim_s": 6.95,
+              "texto": " Sebastião,",
+              "probabilidade": 0.9718418518702189
+            },
+            {
+              "inicio_s": 7.09,
+              "fim_s": 7.15,
+              "texto": " no",
+              "probabilidade": 0.979826807975769
+            },
+            {
+              "inicio_s": 7.15,
+              "fim_s": 7.49,
+              "texto": " bairro",
+              "probabilidade": 0.9882575670878092
+            },
+            {
+              "inicio_s": 7.49,
+              "fim_s": 7.67,
+              "texto": " São",
+              "probabilidade": 0.8597233891487122
+            }
+          ]
+        },
+        {
+          "inicio_s": 7.67,
+          "fim_s": 8.51,
+          "texto": "Nascente.",
+          "avg_logprob": -0.2288256226753702,
+          "no_speech_prob": 0.03542061150074005,
+          "palavras": [
+            {
+              "inicio_s": 7.67,
+              "fim_s": 8.51,
+              "texto": " Nascente.",
+              "probabilidade": 0.7760012547175089
+            }
+          ]
+        },
+        {
+          "inicio_s": 10.31,
+          "fim_s": 12.73,
+          "texto": "Quais os elementos característicos da Charola?",
+          "avg_logprob": -0.2288256226753702,
+          "no_speech_prob": 0.03542061150074005,
+          "palavras": [
+            {
+              "inicio_s": 10.31,
+              "fim_s": 10.45,
+              "texto": " Quais",
+              "probabilidade": 0.9959430992603302
+            },
+            {
+              "inicio_s": 10.45,
+              "fim_s": 10.69,
+              "texto": " os",
+              "probabilidade": 0.9845239520072937
+            },
+            {
+              "inicio_s": 10.69,
+              "fim_s": 11.15,
+              "texto": " elementos",
+              "probabilidade": 0.9915763735771179
+            },
+            {
+              "inicio_s": 11.15,
+              "fim_s": 12.05,
+              "texto": " característicos",
+              "probabilidade": 0.8342541754245758
+            },
+            {
+              "inicio_s": 12.05,
+              "fim_s": 12.23,
+              "texto": " da",
+              "probabilidade": 0.9901174902915955
+            },
+            {
+              "inicio_s": 12.23,
+              "fim_s": 12.73,
+              "texto": " Charola?",
+              "probabilidade": 0.9402969181537628
+            }
+          ]
+        }
+      ],
+      "leituras_complementares": [
+        {
+          "modelo": "small",
+          "fonte": "MP3 tratado",
+          "transcricao": "Olhe essa casa de João de Assis, fundador da Xarola, edição Sebastião no bairro Sonocente. Quais os elementos característicos da Xarola?",
+          "quantidade_segmentos": 2
+        },
+        {
+          "modelo": "small",
+          "fonte": "original",
+          "transcricao": "Olhe essa casa de João de Assis, fundador da Xarola de São Sebastião, no bairro Sonocente. Quais os elementos característicos da Xarola?",
+          "quantidade_segmentos": 2
+        },
+        {
+          "modelo": "medium",
+          "fonte": "original",
+          "transcricao": "Oi, essa é a casa de João de Assis, fundador da Charola de São Sebastião, no bairro São Nascente. Quais os elementos característicos da Charola?",
+          "quantidade_segmentos": 2
+        }
+      ],
+      "locutores": {
+        "original": {
+          "segmentos": [
+            {
+              "inicio_s": 2.039,
+              "fim_s": 8.317,
+              "locutor": 0
+            },
+            {
+              "inicio_s": 10.072,
+              "fim_s": 12.721,
+              "locutor": 0
+            }
+          ],
+          "similaridade_mediana_top_3": {
+            "menina": 0.8473,
+            "menino": 0.5618
+          }
+        },
+        "processada": {
+          "segmentos": [
+            {
+              "inicio_s": 2.039,
+              "fim_s": 8.35,
+              "locutor": 0
+            },
+            {
+              "inicio_s": 10.105,
+              "fim_s": 12.755,
+              "locutor": 0
+            }
+          ],
+          "similaridade_mediana_top_3": {
+            "menina": 0.8469,
+            "menino": 0.5585
+          }
+        }
+      }
+    },
+    {
+      "id": "audio_03",
+      "arquivo_original": "WhatsApp Audio 2026-11-29 at 20.47.42.mp4",
+      "sha256_original": "5f3d5b6749a14e9f994cb1281b579f6ea419e85a322e86dbc0a78ec7bff3cf44",
+      "duracao_original_segundos": 3.093,
+      "duracao_mp3_recebido_segundos": 3.135,
+      "modelo": "medium",
+      "compute_type": "int8",
+      "vad": true,
+      "transcricao_automatica": "Boa! Você acertou!",
+      "quantidade_segmentos": 1,
+      "segmentos": [
+        {
+          "inicio_s": 0.2,
+          "fim_s": 2.08,
+          "texto": "Boa! Você acertou!",
+          "avg_logprob": -0.2142821658741344,
+          "no_speech_prob": 0.0931473970413208,
+          "palavras": [
+            {
+              "inicio_s": 0.2,
+              "fim_s": 1.2,
+              "texto": " Boa!",
+              "probabilidade": 0.9468898773193359
+            },
+            {
+              "inicio_s": 1.24,
+              "fim_s": 1.5,
+              "texto": " Você",
+              "probabilidade": 0.9855652451515198
+            },
+            {
+              "inicio_s": 1.5,
+              "fim_s": 2.08,
+              "texto": " acertou!",
+              "probabilidade": 0.9971963763237
+            }
+          ]
+        }
+      ],
+      "leituras_complementares": [
+        {
+          "modelo": "small",
+          "fonte": "MP3 tratado",
+          "transcricao": "Boa você acertou!",
+          "quantidade_segmentos": 1
+        },
+        {
+          "modelo": "small",
+          "fonte": "original",
+          "transcricao": "Boa você acertou!",
+          "quantidade_segmentos": 1
+        },
+        {
+          "modelo": "medium",
+          "fonte": "original",
+          "transcricao": "Boa! Você acertou!",
+          "quantidade_segmentos": 1
+        }
+      ],
+      "locutores": {
+        "original": {
+          "segmentos": [
+            {
+              "inicio_s": 0.352,
+              "fim_s": 2.107,
+              "locutor": 1
+            }
+          ],
+          "similaridade_mediana_top_3": {
+            "menina": 0.7216,
+            "menino": 0.5159
+          }
+        },
+        "processada": {
+          "segmentos": [
+            {
+              "inicio_s": 0.368,
+              "fim_s": 2.123,
+              "locutor": 1
+            }
+          ],
+          "similaridade_mediana_top_3": {
+            "menina": 0.6222,
+            "menino": 0.4467
+          }
+        }
+      }
+    },
+    {
+      "id": "audio_04",
+      "arquivo_original": "WhatsApp Audio 2026-11-29 at 20.47.43.mp4",
+      "sha256_original": "49660c194111ab6ffb63c50134617d3fb89f998b6993662418a16c413bfdd72b",
+      "duracao_original_segundos": 5.163,
+      "duracao_mp3_recebido_segundos": 5.198,
+      "modelo": "medium",
+      "compute_type": "int8",
+      "vad": true,
+      "transcricao_automatica": "Muito bem, você está craque nessa aventura.",
+      "quantidade_segmentos": 1,
+      "segmentos": [
+        {
+          "inicio_s": 0.33,
+          "fim_s": 3.31,
+          "texto": "Muito bem, você está craque nessa aventura.",
+          "avg_logprob": -0.39147759122507914,
+          "no_speech_prob": 0.02628951147198677,
+          "palavras": [
+            {
+              "inicio_s": 0.33,
+              "fim_s": 1.15,
+              "texto": " Muito",
+              "probabilidade": 0.8756247758865356
+            },
+            {
+              "inicio_s": 1.15,
+              "fim_s": 1.55,
+              "texto": " bem,",
+              "probabilidade": 0.9826136231422424
+            },
+            {
+              "inicio_s": 1.73,
+              "fim_s": 1.97,
+              "texto": " você",
+              "probabilidade": 0.9829229116439819
+            },
+            {
+              "inicio_s": 1.97,
+              "fim_s": 2.23,
+              "texto": " está",
+              "probabilidade": 0.9392267465591431
+            },
+            {
+              "inicio_s": 2.23,
+              "fim_s": 2.51,
+              "texto": " craque",
+              "probabilidade": 0.6402889490127563
+            },
+            {
+              "inicio_s": 2.51,
+              "fim_s": 2.73,
+              "texto": " nessa",
+              "probabilidade": 0.9761850237846375
+            },
+            {
+              "inicio_s": 2.73,
+              "fim_s": 3.31,
+              "texto": " aventura.",
+              "probabilidade": 0.99603271484375
+            }
+          ]
+        }
+      ],
+      "leituras_complementares": [
+        {
+          "modelo": "small",
+          "fonte": "MP3 tratado",
+          "transcricao": "Muito bem! Você está crack nessa aventura!",
+          "quantidade_segmentos": 1
+        },
+        {
+          "modelo": "small",
+          "fonte": "original",
+          "transcricao": "Muito bem! Você está crack nessa aventura!",
+          "quantidade_segmentos": 1
+        },
+        {
+          "modelo": "medium",
+          "fonte": "original",
+          "transcricao": "Muito bem, você está craque nessa aventura.",
+          "quantidade_segmentos": 1
+        }
+      ],
+      "locutores": {
+        "original": {
+          "segmentos": [
+            {
+              "inicio_s": 0.487,
+              "fim_s": 3.288,
+              "locutor": 1
+            }
+          ],
+          "similaridade_mediana_top_3": {
+            "menina": 0.7888,
+            "menino": 0.4756
+          }
+        },
+        "processada": {
+          "segmentos": [
+            {
+              "inicio_s": 0.503,
+              "fim_s": 3.322,
+              "locutor": 1
+            }
+          ],
+          "similaridade_mediana_top_3": {
+            "menina": 0.7833,
+            "menino": 0.4557
+          }
+        }
+      }
+    },
+    {
+      "id": "audio_05",
+      "arquivo_original": "WhatsApp Audio 2026-11-29 at 20.47.43 (1).mp4",
+      "sha256_original": "eb297f656658df2f95da3397e367bc406dd453fe03b9d8bc988edd6afa8a6d98",
+      "duracao_original_segundos": 4.309,
+      "duracao_mp3_recebido_segundos": 4.336,
+      "modelo": "medium",
+      "compute_type": "int8",
+      "vad": true,
+      "transcricao_automatica": "Uau! Você é muito esperta!",
+      "quantidade_segmentos": 1,
+      "segmentos": [
+        {
+          "inicio_s": 0.58,
+          "fim_s": 3.16,
+          "texto": "Uau! Você é muito esperta!",
+          "avg_logprob": -0.38690637548764545,
+          "no_speech_prob": 0.015465984120965004,
+          "palavras": [
+            {
+              "inicio_s": 0.58,
+              "fim_s": 1.7,
+              "texto": " Uau!",
+              "probabilidade": 0.8854661285877228
+            },
+            {
+              "inicio_s": 1.88,
+              "fim_s": 2.08,
+              "texto": " Você",
+              "probabilidade": 0.9615616202354431
+            },
+            {
+              "inicio_s": 2.08,
+              "fim_s": 2.22,
+              "texto": " é",
+              "probabilidade": 0.9957700371742249
+            },
+            {
+              "inicio_s": 2.22,
+              "fim_s": 2.58,
+              "texto": " muito",
+              "probabilidade": 0.9938181042671204
+            },
+            {
+              "inicio_s": 2.58,
+              "fim_s": 3.16,
+              "texto": " esperta!",
+              "probabilidade": 0.959743082523346
+            }
+          ]
+        }
+      ],
+      "leituras_complementares": [
+        {
+          "modelo": "small",
+          "fonte": "MP3 tratado",
+          "transcricao": "Uau, você é muito esperta!",
+          "quantidade_segmentos": 1
+        },
+        {
+          "modelo": "small",
+          "fonte": "original",
+          "transcricao": "Uau, você é muito esperta!",
+          "quantidade_segmentos": 1
+        },
+        {
+          "modelo": "medium",
+          "fonte": "original",
+          "transcricao": "Uau! Você é muito esperta!",
+          "quantidade_segmentos": 1
+        }
+      ],
+      "locutores": {
+        "original": {
+          "segmentos": [
+            {
+              "inicio_s": 0.757,
+              "fim_s": 3.237,
+              "locutor": 1
+            }
+          ],
+          "similaridade_mediana_top_3": {
+            "menina": 0.7453,
+            "menino": 0.4266
+          }
+        },
+        "processada": {
+          "segmentos": [
+            {
+              "inicio_s": 0.773,
+              "fim_s": 3.271,
+              "locutor": 1
+            }
+          ],
+          "similaridade_mediana_top_3": {
+            "menina": 0.7082,
+            "menino": 0.4384
+          }
+        }
+      }
+    },
+    {
+      "id": "audio_06",
+      "arquivo_original": "WhatsApp Audio 2026-11-29 at 20.47.43 (2).mp4",
+      "sha256_original": "d716ba50ebe7a5ce01672b3d5c81a56cc137bbe6839f6dd06d6f2a7ba96b64da",
+      "duracao_original_segundos": 4.544,
+      "duracao_mp3_recebido_segundos": 4.571,
+      "modelo": "medium",
+      "compute_type": "int8",
+      "vad": true,
+      "transcricao_automatica": "Aí sim garota, você acertou!",
+      "quantidade_segmentos": 1,
+      "segmentos": [
+        {
+          "inicio_s": 0.9,
+          "fim_s": 3.2,
+          "texto": "Aí sim garota, você acertou!",
+          "avg_logprob": -0.343524483534006,
+          "no_speech_prob": 0.018413493409752846,
+          "palavras": [
+            {
+              "inicio_s": 0.9,
+              "fim_s": 1.48,
+              "texto": " Aí",
+              "probabilidade": 0.8336591124534607
+            },
+            {
+              "inicio_s": 1.48,
+              "fim_s": 1.72,
+              "texto": " sim",
+              "probabilidade": 0.9707549214363098
+            },
+            {
+              "inicio_s": 1.72,
+              "fim_s": 2.28,
+              "texto": " garota,",
+              "probabilidade": 0.9294176697731018
+            },
+            {
+              "inicio_s": 2.46,
+              "fim_s": 2.64,
+              "texto": " você",
+              "probabilidade": 0.992641031742096
+            },
+            {
+              "inicio_s": 2.64,
+              "fim_s": 3.2,
+              "texto": " acertou!",
+              "probabilidade": 0.998962422211965
+            }
+          ]
+        }
+      ],
+      "leituras_complementares": [
+        {
+          "modelo": "small",
+          "fonte": "MP3 tratado",
+          "transcricao": "Aí sim, garota, você acertou!",
+          "quantidade_segmentos": 1
+        },
+        {
+          "modelo": "small",
+          "fonte": "original",
+          "transcricao": "Aí sim garota, você acertou!",
+          "quantidade_segmentos": 1
+        },
+        {
+          "modelo": "medium",
+          "fonte": "original",
+          "transcricao": "Aí sim garota, você acertou!",
+          "quantidade_segmentos": 1
+        }
+      ],
+      "locutores": {
+        "original": {
+          "segmentos": [
+            {
+              "inicio_s": 1.06,
+              "fim_s": 3.203,
+              "locutor": 1
+            }
+          ],
+          "similaridade_mediana_top_3": {
+            "menina": 0.7661,
+            "menino": 0.4975
+          }
+        },
+        "processada": {
+          "segmentos": [
+            {
+              "inicio_s": 1.094,
+              "fim_s": 3.22,
+              "locutor": 1
+            }
+          ],
+          "similaridade_mediana_top_3": {
+            "menina": 0.753,
+            "menino": 0.4945
+          }
+        }
+      }
+    },
+    {
+      "id": "audio_07",
+      "arquivo_original": "WhatsApp Audio 2026-11-29 at 20.48.00.mp4",
+      "sha256_original": "195673af13af1a69a136740c76eed305738e3e266473591703462202069c4e11",
+      "duracao_original_segundos": 2.667,
+      "duracao_mp3_recebido_segundos": 2.717,
+      "modelo": "medium",
+      "compute_type": "int8",
+      "vad": true,
+      "transcricao_automatica": "Viola!",
+      "quantidade_segmentos": 1,
+      "segmentos": [
+        {
+          "inicio_s": 0.23,
+          "fim_s": 1.43,
+          "texto": "Viola!",
+          "avg_logprob": -0.4300111035505931,
+          "no_speech_prob": 0.22745145857334137,
+          "palavras": [
+            {
+              "inicio_s": 0.23,
+              "fim_s": 1.43,
+              "texto": " Viola!",
+              "probabilidade": 0.9287070333957672
+            }
+          ]
+        }
+      ],
+      "leituras_complementares": [
+        {
+          "modelo": "small",
+          "fonte": "MP3 tratado",
+          "transcricao": "Viola",
+          "quantidade_segmentos": 1
+        },
+        {
+          "modelo": "small",
+          "fonte": "original",
+          "transcricao": "Viola!",
+          "quantidade_segmentos": 1
+        },
+        {
+          "modelo": "medium",
+          "fonte": "original",
+          "transcricao": "Viola!",
+          "quantidade_segmentos": 1
+        }
+      ],
+      "locutores": {
+        "original": {
+          "segmentos": [
+            {
+              "inicio_s": 0.402,
+              "fim_s": 2.731,
+              "locutor": 1
+            }
+          ],
+          "similaridade_mediana_top_3": {
+            "menina": 0.3747,
+            "menino": 0.3431
+          }
+        },
+        "processada": {
+          "segmentos": [
+            {
+              "inicio_s": 0.436,
+              "fim_s": 1.82,
+              "locutor": 1
+            },
+            {
+              "inicio_s": 2.326,
+              "fim_s": 2.731,
+              "locutor": 1
+            }
+          ],
+          "similaridade_mediana_top_3": {
+            "menina": 0.3072,
+            "menino": 0.3182
+          }
+        }
+      }
+    },
+    {
+      "id": "audio_08",
+      "arquivo_original": "WhatsApp Audio 2026-11-29 at 20.48.01.mp4",
+      "sha256_original": "8202e997ab15e7c3d380eb02512015aca200264b3f89477e5070fba28a3beb7e",
+      "duracao_original_segundos": 5.696,
+      "duracao_mp3_recebido_segundos": 5.747,
+      "modelo": "medium",
+      "compute_type": "int8",
+      "vad": true,
+      "transcricao_automatica": "Qual instrumento o mestre Nerval toca na sua folia?",
+      "quantidade_segmentos": 1,
+      "segmentos": [
+        {
+          "inicio_s": 0.0,
+          "fim_s": 4.76,
+          "texto": "Qual instrumento o mestre Nerval toca na sua folia?",
+          "avg_logprob": -0.24634325835439894,
+          "no_speech_prob": 0.01535432692617178,
+          "palavras": [
+            {
+              "inicio_s": 0.0,
+              "fim_s": 0.46,
+              "texto": " Qual",
+              "probabilidade": 0.810035228729248
+            },
+            {
+              "inicio_s": 0.46,
+              "fim_s": 1.3,
+              "texto": " instrumento",
+              "probabilidade": 0.9700844883918762
+            },
+            {
+              "inicio_s": 1.3,
+              "fim_s": 1.46,
+              "texto": " o",
+              "probabilidade": 0.7729741334915161
+            },
+            {
+              "inicio_s": 1.46,
+              "fim_s": 1.88,
+              "texto": " mestre",
+              "probabilidade": 0.8897001147270203
+            },
+            {
+              "inicio_s": 1.88,
+              "fim_s": 3.08,
+              "texto": " Nerval",
+              "probabilidade": 0.7894624769687653
+            },
+            {
+              "inicio_s": 3.08,
+              "fim_s": 3.58,
+              "texto": " toca",
+              "probabilidade": 0.9841843843460083
+            },
+            {
+              "inicio_s": 3.58,
+              "fim_s": 3.88,
+              "texto": " na",
+              "probabilidade": 0.9850731492042542
+            },
+            {
+              "inicio_s": 3.88,
+              "fim_s": 4.16,
+              "texto": " sua",
+              "probabilidade": 0.9752930998802185
+            },
+            {
+              "inicio_s": 4.16,
+              "fim_s": 4.76,
+              "texto": " folia?",
+              "probabilidade": 0.905152291059494
+            }
+          ]
+        }
+      ],
+      "leituras_complementares": [
+        {
+          "modelo": "small",
+          "fonte": "MP3 tratado",
+          "transcricao": "Qual instrumento o mestre Nerval toca na sua folia?",
+          "quantidade_segmentos": 1
+        },
+        {
+          "modelo": "small",
+          "fonte": "original",
+          "transcricao": "Qual instrumento o mestre Nerval toca na sua folia?",
+          "quantidade_segmentos": 1
+        },
+        {
+          "modelo": "medium",
+          "fonte": "original",
+          "transcricao": "Qual instrumento o mestre Nerval toca na sua folia?",
+          "quantidade_segmentos": 1
+        }
+      ],
+      "locutores": {
+        "original": {
+          "segmentos": [
+            {
+              "inicio_s": 0.031,
+              "fim_s": 4.807,
+              "locutor": 1
+            }
+          ],
+          "similaridade_mediana_top_3": {
+            "menina": 0.8022,
+            "menino": 0.4334
+          }
+        },
+        "processada": {
+          "segmentos": [
+            {
+              "inicio_s": 0.031,
+              "fim_s": 4.823,
+              "locutor": 1
+            }
+          ],
+          "similaridade_mediana_top_3": {
+            "menina": 0.8113,
+            "menino": 0.4149
+          }
+        }
+      }
+    },
+    {
+      "id": "audio_09",
+      "arquivo_original": "WhatsApp Audio 2026-11-29 at 20.48.01 (1).mp4",
+      "sha256_original": "eeeae3e805214b5b9fb3ccfb8045e37ab85c171c065cafb51b1ffd30bb5942cd",
+      "duracao_original_segundos": 20.928,
+      "duracao_mp3_recebido_segundos": 20.976,
+      "modelo": "medium",
+      "compute_type": "int8",
+      "vad": true,
+      "transcricao_automatica": "Olá, aqui mora Renata Lima Yarrantes, professora de artes e fundadora do grupo folclórico Assum Preto. O grupo pesquisa, registra e divulga manifestações da cultura brasileira por meio de dança, música, poesia e linguagem cênica.",
+      "quantidade_segmentos": 3,
+      "segmentos": [
+        {
+          "inicio_s": 0.08,
+          "fim_s": 7.92,
+          "texto": "Olá, aqui mora Renata Lima Yarrantes, professora de artes e fundadora do grupo folclórico Assum Preto.",
+          "avg_logprob": -0.17110677989753517,
+          "no_speech_prob": 0.2038097083568573,
+          "palavras": [
+            {
+              "inicio_s": 0.08,
+              "fim_s": 1.12,
+              "texto": " Olá,",
+              "probabilidade": 0.9207709431648254
+            },
+            {
+              "inicio_s": 1.38,
+              "fim_s": 1.56,
+              "texto": " aqui",
+              "probabilidade": 0.9846893548965454
+            },
+            {
+              "inicio_s": 1.56,
+              "fim_s": 1.92,
+              "texto": " mora",
+              "probabilidade": 0.9929938018321991
+            },
+            {
+              "inicio_s": 1.92,
+              "fim_s": 2.44,
+              "texto": " Renata",
+              "probabilidade": 0.9544555246829987
+            },
+            {
+              "inicio_s": 2.44,
+              "fim_s": 2.76,
+              "texto": " Lima",
+              "probabilidade": 0.9969960451126099
+            },
+            {
+              "inicio_s": 2.76,
+              "fim_s": 3.58,
+              "texto": " Yarrantes,",
+              "probabilidade": 0.45969903469085693
+            },
+            {
+              "inicio_s": 4.08,
+              "fim_s": 4.44,
+              "texto": " professora",
+              "probabilidade": 0.988611102104187
+            },
+            {
+              "inicio_s": 4.44,
+              "fim_s": 4.68,
+              "texto": " de",
+              "probabilidade": 0.9979403614997864
+            },
+            {
+              "inicio_s": 4.68,
+              "fim_s": 5.02,
+              "texto": " artes",
+              "probabilidade": 0.8074617087841034
+            },
+            {
+              "inicio_s": 5.02,
+              "fim_s": 5.22,
+              "texto": " e",
+              "probabilidade": 0.9863539338111877
+            },
+            {
+              "inicio_s": 5.22,
+              "fim_s": 5.76,
+              "texto": " fundadora",
+              "probabilidade": 0.9952679872512817
+            },
+            {
+              "inicio_s": 5.76,
+              "fim_s": 6.0,
+              "texto": " do",
+              "probabilidade": 0.9962514042854309
+            },
+            {
+              "inicio_s": 6.0,
+              "fim_s": 6.36,
+              "texto": " grupo",
+              "probabilidade": 0.6857850551605225
+            },
+            {
+              "inicio_s": 6.36,
+              "fim_s": 7.04,
+              "texto": " folclórico",
+              "probabilidade": 0.907011941075325
+            },
+            {
+              "inicio_s": 7.04,
+              "fim_s": 7.42,
+              "texto": " Assum",
+              "probabilidade": 0.6322675943374634
+            },
+            {
+              "inicio_s": 7.42,
+              "fim_s": 7.92,
+              "texto": " Preto.",
+              "probabilidade": 0.7913057208061218
+            }
+          ]
+        },
+        {
+          "inicio_s": 8.41,
+          "fim_s": 15.45,
+          "texto": "O grupo pesquisa, registra e divulga manifestações da cultura brasileira",
+          "avg_logprob": -0.17110677989753517,
+          "no_speech_prob": 0.2038097083568573,
+          "palavras": [
+            {
+              "inicio_s": 8.41,
+              "fim_s": 8.57,
+              "texto": " O",
+              "probabilidade": 0.9948741793632507
+            },
+            {
+              "inicio_s": 8.57,
+              "fim_s": 8.95,
+              "texto": " grupo",
+              "probabilidade": 0.9899696707725525
+            },
+            {
+              "inicio_s": 8.95,
+              "fim_s": 9.99,
+              "texto": " pesquisa,",
+              "probabilidade": 0.9982468485832214
+            },
+            {
+              "inicio_s": 10.41,
+              "fim_s": 11.13,
+              "texto": " registra",
+              "probabilidade": 0.9926640093326569
+            },
+            {
+              "inicio_s": 11.13,
+              "fim_s": 11.55,
+              "texto": " e",
+              "probabilidade": 0.9493682980537415
+            },
+            {
+              "inicio_s": 11.55,
+              "fim_s": 12.09,
+              "texto": " divulga",
+              "probabilidade": 0.9933289587497711
+            },
+            {
+              "inicio_s": 12.09,
+              "fim_s": 13.41,
+              "texto": " manifestações",
+              "probabilidade": 0.9958913723627726
+            },
+            {
+              "inicio_s": 13.41,
+              "fim_s": 13.87,
+              "texto": " da",
+              "probabilidade": 0.994415283203125
+            },
+            {
+              "inicio_s": 13.87,
+              "fim_s": 14.57,
+              "texto": " cultura",
+              "probabilidade": 0.9980481863021851
+            },
+            {
+              "inicio_s": 14.57,
+              "fim_s": 15.45,
+              "texto": " brasileira",
+              "probabilidade": 0.9949533939361572
+            }
+          ]
+        },
+        {
+          "inicio_s": 15.45,
+          "fim_s": 20.41,
+          "texto": "por meio de dança, música, poesia e linguagem cênica.",
+          "avg_logprob": -0.17110677989753517,
+          "no_speech_prob": 0.2038097083568573,
+          "palavras": [
+            {
+              "inicio_s": 15.45,
+              "fim_s": 15.95,
+              "texto": " por",
+              "probabilidade": 0.6809322834014893
+            },
+            {
+              "inicio_s": 15.95,
+              "fim_s": 16.39,
+              "texto": " meio",
+              "probabilidade": 0.9937301874160767
+            },
+            {
+              "inicio_s": 16.39,
+              "fim_s": 16.71,
+              "texto": " de",
+              "probabilidade": 0.9905176758766174
+            },
+            {
+              "inicio_s": 16.71,
+              "fim_s": 17.23,
+              "texto": " dança,",
+              "probabilidade": 0.9918498992919922
+            },
+            {
+              "inicio_s": 17.39,
+              "fim_s": 17.77,
+              "texto": " música,",
+              "probabilidade": 0.9898515939712524
+            },
+            {
+              "inicio_s": 18.21,
+              "fim_s": 18.81,
+              "texto": " poesia",
+              "probabilidade": 0.9990187684694926
+            },
+            {
+              "inicio_s": 18.81,
+              "fim_s": 19.05,
+              "texto": " e",
+              "probabilidade": 0.9770283102989197
+            },
+            {
+              "inicio_s": 19.05,
+              "fim_s": 19.93,
+              "texto": " linguagem",
+              "probabilidade": 0.9873149693012238
+            },
+            {
+              "inicio_s": 19.93,
+              "fim_s": 20.41,
+              "texto": " cênica.",
+              "probabilidade": 0.9833679795265198
+            }
+          ]
+        }
+      ],
+      "leituras_complementares": [
+        {
+          "modelo": "small",
+          "fonte": "MP3 tratado",
+          "transcricao": "Olá, aqui mora Renata Lima e Arantes, professora de artes e fundadora do Grupo Folclórico Assom Preto. O grupo pesquisa, registra e divulga manifestações da cultura brasileira, por meio de dança, música, poesia e linguagem cênica.",
+          "quantidade_segmentos": 2
+        },
+        {
+          "modelo": "small",
+          "fonte": "original",
+          "transcricao": "Olá, aqui mora Renata Lima e Arães, professora de artes e fundadora do Grupo Folclórico Assom Preto. O grupo pesquisa, registra e divulga manifestações da cultura brasileira, por meio de dança, música, poesia e linguagem cênica.",
+          "quantidade_segmentos": 2
+        },
+        {
+          "modelo": "medium",
+          "fonte": "original",
+          "transcricao": "Olá, aqui mora Renata Lima Iarantes, professora de artes e fundadora do grupo folclórico Assom Preto. O grupo pesquisa, registra e divulga manifestações da cultura brasileira por meio de dança, música, poesia e linguagem cênica.",
+          "quantidade_segmentos": 3
+        }
+      ],
+      "locutores": {
+        "original": {
+          "segmentos": [
+            {
+              "inicio_s": 0.74,
+              "fim_s": 7.658,
+              "locutor": 0
+            },
+            {
+              "inicio_s": 8.182,
+              "fim_s": 20.551,
+              "locutor": 0
+            }
+          ],
+          "similaridade_mediana_top_3": {
+            "menina": 0.8216,
+            "menino": 0.4918
+          }
+        },
+        "processada": {
+          "segmentos": [
+            {
+              "inicio_s": 0.773,
+              "fim_s": 7.709,
+              "locutor": 0
+            },
+            {
+              "inicio_s": 8.198,
+              "fim_s": 20.534,
+              "locutor": 0
+            }
+          ],
+          "similaridade_mediana_top_3": {
+            "menina": 0.8327,
+            "menino": 0.4845
+          }
+        }
+      }
+    },
+    {
+      "id": "audio_10",
+      "arquivo_original": "WhatsApp Audio 2026-11-29 at 20.48.01 (2).mp4",
+      "sha256_original": "7b0b81a90774093e786235818c9337a2d7703956dfe1429dbb32e75d65dcc1f7",
+      "duracao_original_segundos": 3.52,
+      "duracao_mp3_recebido_segundos": 3.553,
+      "modelo": "medium",
+      "compute_type": "int8",
+      "vad": true,
+      "transcricao_automatica": "Grupo de dança",
+      "quantidade_segmentos": 1,
+      "segmentos": [
+        {
+          "inicio_s": 0.61,
+          "fim_s": 2.65,
+          "texto": "Grupo de dança",
+          "avg_logprob": -0.294851828366518,
+          "no_speech_prob": 0.034287989139556885,
+          "palavras": [
+            {
+              "inicio_s": 0.61,
+              "fim_s": 1.49,
+              "texto": " Grupo",
+              "probabilidade": 0.9248510599136353
+            },
+            {
+              "inicio_s": 1.49,
+              "fim_s": 1.71,
+              "texto": " de",
+              "probabilidade": 0.9830279350280762
+            },
+            {
+              "inicio_s": 1.71,
+              "fim_s": 2.65,
+              "texto": " dança",
+              "probabilidade": 0.8404935002326965
+            }
+          ]
+        }
+      ],
+      "leituras_complementares": [
+        {
+          "modelo": "small",
+          "fonte": "MP3 tratado",
+          "transcricao": "Grupo de Dança",
+          "quantidade_segmentos": 1
+        },
+        {
+          "modelo": "small",
+          "fonte": "original",
+          "transcricao": "Grupo de Dança",
+          "quantidade_segmentos": 1
+        },
+        {
+          "modelo": "medium",
+          "fonte": "original",
+          "transcricao": "Grupo de dança",
+          "quantidade_segmentos": 1
+        }
+      ],
+      "locutores": {
+        "original": {
+          "segmentos": [
+            {
+              "inicio_s": 0.74,
+              "fim_s": 2.748,
+              "locutor": 1
+            }
+          ],
+          "similaridade_mediana_top_3": {
+            "menina": 0.5449,
+            "menino": 0.4598
+          }
+        },
+        "processada": {
+          "segmentos": [
+            {
+              "inicio_s": 0.79,
+              "fim_s": 2.765,
+              "locutor": 1
+            }
+          ],
+          "similaridade_mediana_top_3": {
+            "menina": 0.4912,
+            "menino": 0.3965
+          }
+        }
+      }
+    },
+    {
+      "id": "audio_11",
+      "arquivo_original": "WhatsApp Audio 2026-11-29 at 20.48.01 (3).mp4",
+      "sha256_original": "fcdf81397d00b21c2e554962abd2c74ce7633234e2336b6b2b0a4bf0f9923fe7",
+      "duracao_original_segundos": 18.24,
+      "duracao_mp3_recebido_segundos": 18.286,
+      "modelo": "medium",
+      "compute_type": "int8",
+      "vad": true,
+      "transcricao_automatica": "Aqui é a casa do seu Nerval, mestre e violeiro, faz parte dos registros do projeto, violas de minas, mas seu mestrado vai muito além dos papéis, ele é um verdadeiro mestre da viola.",
+      "quantidade_segmentos": 1,
+      "segmentos": [
+        {
+          "inicio_s": 0.52,
+          "fim_s": 16.68,
+          "texto": "Aqui é a casa do seu Nerval, mestre e violeiro, faz parte dos registros do projeto, violas de minas, mas seu mestrado vai muito além dos papéis, ele é um verdadeiro mestre da viola.",
+          "avg_logprob": -0.23130484840326143,
+          "no_speech_prob": 0.16080692410469055,
+          "palavras": [
+            {
+              "inicio_s": 0.52,
+              "fim_s": 1.58,
+              "texto": " Aqui",
+              "probabilidade": 0.8279475569725037
+            },
+            {
+              "inicio_s": 1.58,
+              "fim_s": 1.76,
+              "texto": " é",
+              "probabilidade": 0.9453576803207397
+            },
+            {
+              "inicio_s": 1.76,
+              "fim_s": 1.78,
+              "texto": " a",
+              "probabilidade": 0.9603937268257141
+            },
+            {
+              "inicio_s": 1.78,
+              "fim_s": 2.06,
+              "texto": " casa",
+              "probabilidade": 0.9936698079109192
+            },
+            {
+              "inicio_s": 2.06,
+              "fim_s": 2.36,
+              "texto": " do",
+              "probabilidade": 0.9570633769035339
+            },
+            {
+              "inicio_s": 2.36,
+              "fim_s": 2.5,
+              "texto": " seu",
+              "probabilidade": 0.584344744682312
+            },
+            {
+              "inicio_s": 2.5,
+              "fim_s": 3.38,
+              "texto": " Nerval,",
+              "probabilidade": 0.8027359048525492
+            },
+            {
+              "inicio_s": 3.88,
+              "fim_s": 4.3,
+              "texto": " mestre",
+              "probabilidade": 0.9779791831970215
+            },
+            {
+              "inicio_s": 4.3,
+              "fim_s": 4.42,
+              "texto": " e",
+              "probabilidade": 0.980333149433136
+            },
+            {
+              "inicio_s": 4.42,
+              "fim_s": 5.16,
+              "texto": " violeiro,",
+              "probabilidade": 0.817013181746006
+            },
+            {
+              "inicio_s": 5.87,
+              "fim_s": 6.03,
+              "texto": " faz",
+              "probabilidade": 0.9822478890419006
+            },
+            {
+              "inicio_s": 6.03,
+              "fim_s": 6.47,
+              "texto": " parte",
+              "probabilidade": 0.9988798499107361
+            },
+            {
+              "inicio_s": 6.47,
+              "fim_s": 6.83,
+              "texto": " dos",
+              "probabilidade": 0.9320573806762695
+            },
+            {
+              "inicio_s": 6.83,
+              "fim_s": 7.55,
+              "texto": " registros",
+              "probabilidade": 0.9960562288761139
+            },
+            {
+              "inicio_s": 7.55,
+              "fim_s": 7.81,
+              "texto": " do",
+              "probabilidade": 0.9871090650558472
+            },
+            {
+              "inicio_s": 7.81,
+              "fim_s": 8.37,
+              "texto": " projeto,",
+              "probabilidade": 0.9761919975280762
+            },
+            {
+              "inicio_s": 8.96,
+              "fim_s": 9.4,
+              "texto": " violas",
+              "probabilidade": 0.748484343290329
+            },
+            {
+              "inicio_s": 9.4,
+              "fim_s": 9.66,
+              "texto": " de",
+              "probabilidade": 0.9922037124633789
+            },
+            {
+              "inicio_s": 9.66,
+              "fim_s": 10.22,
+              "texto": " minas,",
+              "probabilidade": 0.815177321434021
+            },
+            {
+              "inicio_s": 10.62,
+              "fim_s": 10.82,
+              "texto": " mas",
+              "probabilidade": 0.9780617952346802
+            },
+            {
+              "inicio_s": 10.82,
+              "fim_s": 11.22,
+              "texto": " seu",
+              "probabilidade": 0.982313334941864
+            },
+            {
+              "inicio_s": 11.22,
+              "fim_s": 12.06,
+              "texto": " mestrado",
+              "probabilidade": 0.987822026014328
+            },
+            {
+              "inicio_s": 12.06,
+              "fim_s": 12.38,
+              "texto": " vai",
+              "probabilidade": 0.9832786917686462
+            },
+            {
+              "inicio_s": 12.38,
+              "fim_s": 12.72,
+              "texto": " muito",
+              "probabilidade": 0.9955577254295349
+            },
+            {
+              "inicio_s": 12.72,
+              "fim_s": 13.04,
+              "texto": " além",
+              "probabilidade": 0.9967753291130066
+            },
+            {
+              "inicio_s": 13.04,
+              "fim_s": 13.32,
+              "texto": " dos",
+              "probabilidade": 0.9946617484092712
+            },
+            {
+              "inicio_s": 13.32,
+              "fim_s": 13.86,
+              "texto": " papéis,",
+              "probabilidade": 0.9879789352416992
+            },
+            {
+              "inicio_s": 14.28,
+              "fim_s": 14.42,
+              "texto": " ele",
+              "probabilidade": 0.9870152473449707
+            },
+            {
+              "inicio_s": 14.42,
+              "fim_s": 14.6,
+              "texto": " é",
+              "probabilidade": 0.9916866421699524
+            },
+            {
+              "inicio_s": 14.6,
+              "fim_s": 14.7,
+              "texto": " um",
+              "probabilidade": 0.9646677374839783
+            },
+            {
+              "inicio_s": 14.7,
+              "fim_s": 15.46,
+              "texto": " verdadeiro",
+              "probabilidade": 0.9959802031517029
+            },
+            {
+              "inicio_s": 15.46,
+              "fim_s": 15.96,
+              "texto": " mestre",
+              "probabilidade": 0.9925554692745209
+            },
+            {
+              "inicio_s": 15.96,
+              "fim_s": 16.22,
+              "texto": " da",
+              "probabilidade": 0.9635775089263916
+            },
+            {
+              "inicio_s": 16.22,
+              "fim_s": 16.68,
+              "texto": " viola.",
+              "probabilidade": 0.987060934305191
+            }
+          ]
+        }
+      ],
+      "leituras_complementares": [
+        {
+          "modelo": "small",
+          "fonte": "MP3 tratado",
+          "transcricao": "Aqui é a casa do seu Nerval, mestre e violeiro. Faz parte dos registros do projeto, violas de minas, mas seu mestrado vai muito além dos papéis, ele é um verdadeiro mestre da viola.",
+          "quantidade_segmentos": 3
+        },
+        {
+          "modelo": "small",
+          "fonte": "original",
+          "transcricao": "Aqui é a casa do seu Nerval, mestre e violeiro. Faz parte dos registros do projeto. Violas de minas. Mas seu mestrado vai muito além dos papéis. Ele é um verdadeiro mestre da Viola.",
+          "quantidade_segmentos": 5
+        },
+        {
+          "modelo": "medium",
+          "fonte": "original",
+          "transcricao": "Aqui é a casa do seu Nerval, mestre e violeiro. Faz parte dos registros do projeto. Violas de Minas. Mas seu mestrado vai muito além dos papéis. Ele é um verdadeiro mestre da viola.",
+          "quantidade_segmentos": 5
+        }
+      ],
+      "locutores": {
+        "original": {
+          "segmentos": [
+            {
+              "inicio_s": 1.094,
+              "fim_s": 4.79,
+              "locutor": 0
+            },
+            {
+              "inicio_s": 5.583,
+              "fim_s": 8.3,
+              "locutor": 0
+            },
+            {
+              "inicio_s": 8.722,
+              "fim_s": 16.67,
+              "locutor": 0
+            }
+          ],
+          "similaridade_mediana_top_3": {
+            "menina": 0.8363,
+            "menino": 0.5155
+          }
+        },
+        "processada": {
+          "segmentos": [
+            {
+              "inicio_s": 1.128,
+              "fim_s": 4.823,
+              "locutor": 0
+            },
+            {
+              "inicio_s": 5.617,
+              "fim_s": 8.317,
+              "locutor": 0
+            },
+            {
+              "inicio_s": 8.738,
+              "fim_s": 16.703,
+              "locutor": 0
+            }
+          ],
+          "similaridade_mediana_top_3": {
+            "menina": 0.8259,
+            "menino": 0.5006
+          }
+        }
+      }
+    },
+    {
+      "id": "audio_12",
+      "arquivo_original": "WhatsApp Audio 2026-11-29 at 20.48.01 (4).mp4",
+      "sha256_original": "daef248a1eb17f8c9e0286d8abe868ccb0b92de0d5bc4d171cd782d2c2c0c437",
+      "duracao_original_segundos": 9.301,
+      "duracao_mp3_recebido_segundos": 9.352,
+      "modelo": "medium",
+      "compute_type": "int8",
+      "vad": true,
+      "transcricao_automatica": "O grupo Assumpreto é um grupo de qual manifestação artística?",
+      "quantidade_segmentos": 1,
+      "segmentos": [
+        {
+          "inicio_s": 1.32,
+          "fim_s": 7.1,
+          "texto": "O grupo Assumpreto é um grupo de qual manifestação artística?",
+          "avg_logprob": -0.2577283069491386,
+          "no_speech_prob": 0.024067962542176247,
+          "palavras": [
+            {
+              "inicio_s": 1.32,
+              "fim_s": 1.74,
+              "texto": " O",
+              "probabilidade": 0.787641704082489
+            },
+            {
+              "inicio_s": 1.74,
+              "fim_s": 2.04,
+              "texto": " grupo",
+              "probabilidade": 0.7222263216972351
+            },
+            {
+              "inicio_s": 2.04,
+              "fim_s": 3.2,
+              "texto": " Assumpreto",
+              "probabilidade": 0.7571970075368881
+            },
+            {
+              "inicio_s": 3.2,
+              "fim_s": 3.82,
+              "texto": " é",
+              "probabilidade": 0.8614497184753418
+            },
+            {
+              "inicio_s": 3.82,
+              "fim_s": 4.08,
+              "texto": " um",
+              "probabilidade": 0.9925060868263245
+            },
+            {
+              "inicio_s": 4.08,
+              "fim_s": 4.4,
+              "texto": " grupo",
+              "probabilidade": 0.9991119503974915
+            },
+            {
+              "inicio_s": 4.4,
+              "fim_s": 4.74,
+              "texto": " de",
+              "probabilidade": 0.9717319011688232
+            },
+            {
+              "inicio_s": 4.74,
+              "fim_s": 4.96,
+              "texto": " qual",
+              "probabilidade": 0.9249244928359985
+            },
+            {
+              "inicio_s": 4.96,
+              "fim_s": 6.08,
+              "texto": " manifestação",
+              "probabilidade": 0.9745275676250458
+            },
+            {
+              "inicio_s": 6.08,
+              "fim_s": 7.1,
+              "texto": " artística?",
+              "probabilidade": 0.99344535668691
+            }
+          ]
+        }
+      ],
+      "leituras_complementares": [
+        {
+          "modelo": "small",
+          "fonte": "MP3 tratado",
+          "transcricao": "O Grupo Assum Preto é um grupo de qual manifestação artística?",
+          "quantidade_segmentos": 1
+        },
+        {
+          "modelo": "small",
+          "fonte": "original",
+          "transcricao": "O Grupo Assum Preto é um grupo de qual manifestação artística?",
+          "quantidade_segmentos": 1
+        },
+        {
+          "modelo": "medium",
+          "fonte": "original",
+          "transcricao": "O grupo Assum Preto é um grupo de qual manifestação artística?",
+          "quantidade_segmentos": 1
+        }
+      ],
+      "locutores": {
+        "original": {
+          "segmentos": [
+            {
+              "inicio_s": 1.448,
+              "fim_s": 2.95,
+              "locutor": 1
+            },
+            {
+              "inicio_s": 3.507,
+              "fim_s": 7.135,
+              "locutor": 1
+            }
+          ],
+          "similaridade_mediana_top_3": {
+            "menina": 0.7771,
+            "menino": 0.5153
+          }
+        },
+        "processada": {
+          "segmentos": [
+            {
+              "inicio_s": 1.482,
+              "fim_s": 2.967,
+              "locutor": 1
+            },
+            {
+              "inicio_s": 3.524,
+              "fim_s": 7.169,
+              "locutor": 1
+            }
+          ],
+          "similaridade_mediana_top_3": {
+            "menina": 0.7834,
+            "menino": 0.5144
+          }
+        }
+      }
+    },
+    {
+      "id": "audio_13",
+      "arquivo_original": "WhatsApp Ptt 2026-11-30 at 20.45.21.ogg",
+      "sha256_original": "9adf174129a4afcb0e397f46733c1fc90a8bee6f107b2ab00802b98ca0ee12a4",
+      "duracao_original_segundos": 8.666,
+      "duracao_mp3_recebido_segundos": 8.699,
+      "modelo": "medium",
+      "compute_type": "int8",
+      "vad": true,
+      "transcricao_automatica": "Oi, essa é a casa de João Modiacis, fundador da Charola de São Sebastião do bairro São Nascente.",
+      "quantidade_segmentos": 1,
+      "segmentos": [
+        {
+          "inicio_s": 0.55,
+          "fim_s": 8.49,
+          "texto": "Oi, essa é a casa de João Modiacis, fundador da Charola de São Sebastião do bairro São Nascente.",
+          "avg_logprob": -0.3616282361395219,
+          "no_speech_prob": 0.05132749676704407,
+          "palavras": [
+            {
+              "inicio_s": 0.55,
+              "fim_s": 1.17,
+              "texto": " Oi,",
+              "probabilidade": 0.8968859314918518
+            },
+            {
+              "inicio_s": 1.47,
+              "fim_s": 1.61,
+              "texto": " essa",
+              "probabilidade": 0.9163237810134888
+            },
+            {
+              "inicio_s": 1.61,
+              "fim_s": 1.71,
+              "texto": " é",
+              "probabilidade": 0.9885185360908508
+            },
+            {
+              "inicio_s": 1.71,
+              "fim_s": 1.83,
+              "texto": " a",
+              "probabilidade": 0.9888074398040771
+            },
+            {
+              "inicio_s": 1.83,
+              "fim_s": 2.05,
+              "texto": " casa",
+              "probabilidade": 0.9790127277374268
+            },
+            {
+              "inicio_s": 2.05,
+              "fim_s": 2.35,
+              "texto": " de",
+              "probabilidade": 0.9847120046615601
+            },
+            {
+              "inicio_s": 2.35,
+              "fim_s": 2.57,
+              "texto": " João",
+              "probabilidade": 0.9708114266395569
+            },
+            {
+              "inicio_s": 2.57,
+              "fim_s": 3.61,
+              "texto": " Modiacis,",
+              "probabilidade": 0.39080192397038144
+            },
+            {
+              "inicio_s": 3.99,
+              "fim_s": 4.37,
+              "texto": " fundador",
+              "probabilidade": 0.9788073003292084
+            },
+            {
+              "inicio_s": 4.37,
+              "fim_s": 4.61,
+              "texto": " da",
+              "probabilidade": 0.9887189269065857
+            },
+            {
+              "inicio_s": 4.61,
+              "fim_s": 5.35,
+              "texto": " Charola",
+              "probabilidade": 0.7705447375774384
+            },
+            {
+              "inicio_s": 5.35,
+              "fim_s": 6.11,
+              "texto": " de",
+              "probabilidade": 0.962390124797821
+            },
+            {
+              "inicio_s": 6.11,
+              "fim_s": 6.41,
+              "texto": " São",
+              "probabilidade": 0.992196798324585
+            },
+            {
+              "inicio_s": 6.41,
+              "fim_s": 7.09,
+              "texto": " Sebastião",
+              "probabilidade": 0.9700901905695597
+            },
+            {
+              "inicio_s": 7.09,
+              "fim_s": 7.33,
+              "texto": " do",
+              "probabilidade": 0.5448713898658752
+            },
+            {
+              "inicio_s": 7.33,
+              "fim_s": 7.73,
+              "texto": " bairro",
+              "probabilidade": 0.810397336880366
+            },
+            {
+              "inicio_s": 7.73,
+              "fim_s": 7.95,
+              "texto": " São",
+              "probabilidade": 0.9121727347373962
+            },
+            {
+              "inicio_s": 7.95,
+              "fim_s": 8.49,
+              "texto": " Nascente.",
+              "probabilidade": 0.672854778667291
+            }
+          ]
+        }
+      ],
+      "leituras_complementares": [
+        {
+          "modelo": "small",
+          "fonte": "MP3 tratado",
+          "transcricao": "Oi, essa é a casa de João de Assis, fundador da Xarola de São Sebastião do Baio de São Nascente.",
+          "quantidade_segmentos": 1
+        },
+        {
+          "modelo": "small",
+          "fonte": "original",
+          "transcricao": "Põe essa casa de João Mo de Assis, fundador da Charola de São Sebastião do Bairro de São Nascente.",
+          "quantidade_segmentos": 1
+        },
+        {
+          "modelo": "medium",
+          "fonte": "original",
+          "transcricao": "Oi, essa é a casa de João de Assis, fundador da Charola de São Sebastião do Bairro São Nascente.",
+          "quantidade_segmentos": 1
+        }
+      ],
+      "locutores": {
+        "original": {
+          "segmentos": [
+            {
+              "inicio_s": 0.706,
+              "fim_s": 3.305,
+              "locutor": 1
+            },
+            {
+              "inicio_s": 3.777,
+              "fim_s": 8.502,
+              "locutor": 1
+            }
+          ],
+          "similaridade_mediana_top_3": {
+            "menina": 0.5604,
+            "menino": 0.6487
+          }
+        },
+        "processada": {
+          "segmentos": [
+            {
+              "inicio_s": 0.74,
+              "fim_s": 3.338,
+              "locutor": 1
+            },
+            {
+              "inicio_s": 3.794,
+              "fim_s": 8.536,
+              "locutor": 1
+            }
+          ],
+          "similaridade_mediana_top_3": {
+            "menina": 0.5388,
+            "menino": 0.6812
+          }
+        }
+      }
+    },
+    {
+      "id": "audio_14",
+      "arquivo_original": "WhatsApp Ptt 2026-11-30 at 20.46.16.ogg",
+      "sha256_original": "469228958137c9cf56888d7b2bbb0b38622821b9e01c552d6f0fdf725d08a8ab",
+      "duracao_original_segundos": 4.247,
+      "duracao_mp3_recebido_segundos": 4.284,
+      "modelo": "medium",
+      "compute_type": "int8",
+      "vad": true,
+      "transcricao_automatica": "Quais os elementos característicos da xarola?",
+      "quantidade_segmentos": 1,
+      "segmentos": [
+        {
+          "inicio_s": 0.84,
+          "fim_s": 3.68,
+          "texto": "Quais os elementos característicos da xarola?",
+          "avg_logprob": -0.3618649733918054,
+          "no_speech_prob": 0.01578761264681816,
+          "palavras": [
+            {
+              "inicio_s": 0.84,
+              "fim_s": 1.38,
+              "texto": " Quais",
+              "probabilidade": 0.9018326699733734
+            },
+            {
+              "inicio_s": 1.38,
+              "fim_s": 1.6,
+              "texto": " os",
+              "probabilidade": 0.9730488061904907
+            },
+            {
+              "inicio_s": 1.6,
+              "fim_s": 2.1,
+              "texto": " elementos",
+              "probabilidade": 0.8126552700996399
+            },
+            {
+              "inicio_s": 2.1,
+              "fim_s": 2.98,
+              "texto": " característicos",
+              "probabilidade": 0.7241955697536469
+            },
+            {
+              "inicio_s": 2.98,
+              "fim_s": 3.18,
+              "texto": " da",
+              "probabilidade": 0.9430213570594788
+            },
+            {
+              "inicio_s": 3.18,
+              "fim_s": 3.68,
+              "texto": " xarola?",
+              "probabilidade": 0.6738030066092809
+            }
+          ]
+        }
+      ],
+      "leituras_complementares": [
+        {
+          "modelo": "small",
+          "fonte": "MP3 tratado",
+          "transcricao": "Quais os elementos característicos da xarol?",
+          "quantidade_segmentos": 1
+        },
+        {
+          "modelo": "small",
+          "fonte": "original",
+          "transcricao": "Quais os elementos característicos da xarol?",
+          "quantidade_segmentos": 1
+        },
+        {
+          "modelo": "medium",
+          "fonte": "original",
+          "transcricao": "Quais os elementos característicos da xarola?",
+          "quantidade_segmentos": 1
+        }
+      ],
+      "locutores": {
+        "original": {
+          "segmentos": [
+            {
+              "inicio_s": 1.043,
+              "fim_s": 3.693,
+              "locutor": 1
+            }
+          ],
+          "similaridade_mediana_top_3": {
+            "menina": 0.6498,
+            "menino": 0.6094
+          }
+        },
+        "processada": {
+          "segmentos": [
+            {
+              "inicio_s": 1.043,
+              "fim_s": 3.727,
+              "locutor": 1
+            }
+          ],
+          "similaridade_mediana_top_3": {
+            "menina": 0.6528,
+            "menino": 0.6225
+          }
+        }
+      }
+    },
+    {
+      "id": "audio_15",
+      "arquivo_original": "WhatsApp Ptt 2026-11-30 at 20.46.50.ogg",
+      "sha256_original": "a0cb87e0361c24d76e5d3c01f48768be76afc880aae7f57e469e80fada44171b",
+      "duracao_original_segundos": 10.107,
+      "duracao_mp3_recebido_segundos": 10.136,
+      "modelo": "medium",
+      "compute_type": "int8",
+      "vad": true,
+      "transcricao_automatica": "Bandeiras, cantores, instrumentais, mestre, contramestre, em algumas regiões palhaços ou bastiões.",
+      "quantidade_segmentos": 1,
+      "segmentos": [
+        {
+          "inicio_s": 0.9,
+          "fim_s": 10.06,
+          "texto": "Bandeiras, cantores, instrumentais, mestre, contramestre, em algumas regiões palhaços ou bastiões.",
+          "avg_logprob": -0.24101622899373373,
+          "no_speech_prob": 0.06120980158448219,
+          "palavras": [
+            {
+              "inicio_s": 0.9,
+              "fim_s": 2.06,
+              "texto": " Bandeiras,",
+              "probabilidade": 0.8120466570059458
+            },
+            {
+              "inicio_s": 2.46,
+              "fim_s": 3.34,
+              "texto": " cantores,",
+              "probabilidade": 0.9894219934940338
+            },
+            {
+              "inicio_s": 3.8,
+              "fim_s": 4.76,
+              "texto": " instrumentais,",
+              "probabilidade": 0.99343341588974
+            },
+            {
+              "inicio_s": 5.12,
+              "fim_s": 5.9,
+              "texto": " mestre,",
+              "probabilidade": 0.9356662929058075
+            },
+            {
+              "inicio_s": 6.36,
+              "fim_s": 7.08,
+              "texto": " contramestre,",
+              "probabilidade": 0.8804278175036112
+            },
+            {
+              "inicio_s": 7.98,
+              "fim_s": 7.98,
+              "texto": " em",
+              "probabilidade": 0.9781734347343445
+            },
+            {
+              "inicio_s": 7.98,
+              "fim_s": 8.2,
+              "texto": " algumas",
+              "probabilidade": 0.9963520765304565
+            },
+            {
+              "inicio_s": 8.2,
+              "fim_s": 8.74,
+              "texto": " regiões",
+              "probabilidade": 0.9896113077799479
+            },
+            {
+              "inicio_s": 8.74,
+              "fim_s": 9.36,
+              "texto": " palhaços",
+              "probabilidade": 0.8980219960212708
+            },
+            {
+              "inicio_s": 9.36,
+              "fim_s": 9.64,
+              "texto": " ou",
+              "probabilidade": 0.9761897921562195
+            },
+            {
+              "inicio_s": 9.64,
+              "fim_s": 10.06,
+              "texto": " bastiões.",
+              "probabilidade": 0.6854382356007894
+            }
+          ]
+        }
+      ],
+      "leituras_complementares": [
+        {
+          "modelo": "small",
+          "fonte": "MP3 tratado",
+          "transcricao": "bandeiras, cantores, instrumentais, mestres, contramestres em algumas regiões palhaços ou baixiões.",
+          "quantidade_segmentos": 1
+        },
+        {
+          "modelo": "small",
+          "fonte": "original",
+          "transcricao": "bandeiras, cantores, instrumentais, mestres, contramestres em algumas regiões palhaços ou baixiões.",
+          "quantidade_segmentos": 1
+        },
+        {
+          "modelo": "medium",
+          "fonte": "original",
+          "transcricao": "Bandeiras, cantores, instrumentais, mestre, contramestre, em algumas regiões palhaços ou bastiões.",
+          "quantidade_segmentos": 1
+        }
+      ],
+      "locutores": {
+        "original": {
+          "segmentos": [
+            {
+              "inicio_s": 1.06,
+              "fim_s": 10.122,
+              "locutor": 0
+            }
+          ],
+          "similaridade_mediana_top_3": {
+            "menina": 0.5957,
+            "menino": 0.6294
+          }
+        },
+        "processada": {
+          "segmentos": [
+            {
+              "inicio_s": 1.077,
+              "fim_s": 10.122,
+              "locutor": 0
+            }
+          ],
+          "similaridade_mediana_top_3": {
+            "menina": 0.5699,
+            "menino": 0.6302
+          }
+        }
+      }
+    },
+    {
+      "id": "audio_16",
+      "arquivo_original": "WhatsApp Ptt 2026-11-30 at 20.50.21.ogg",
+      "sha256_original": "d5831a11ea82686eb00b7d6f1abcf26d6eb885c871e6c732ecc02e6b10a96bb5",
+      "duracao_original_segundos": 15.986,
+      "duracao_mp3_recebido_segundos": 16.013,
+      "modelo": "medium",
+      "compute_type": "int8",
+      "vad": true,
+      "transcricao_automatica": "Você já ouviu falar da mestra Alcyone Martins? Ela é uma artista que atua com tecidos, macramê e biojoias, utilizando barbantes, linhas, bucha, fibras naturais e a semente de cascas.",
+      "quantidade_segmentos": 2,
+      "segmentos": [
+        {
+          "inicio_s": 0.87,
+          "fim_s": 8.75,
+          "texto": "Você já ouviu falar da mestra Alcyone Martins? Ela é uma artista que atua com tecidos, macramê e",
+          "avg_logprob": -0.25477288383990526,
+          "no_speech_prob": 0.07459766417741776,
+          "palavras": [
+            {
+              "inicio_s": 0.87,
+              "fim_s": 1.39,
+              "texto": " Você",
+              "probabilidade": 0.7685918807983398
+            },
+            {
+              "inicio_s": 1.39,
+              "fim_s": 1.57,
+              "texto": " já",
+              "probabilidade": 0.9946339130401611
+            },
+            {
+              "inicio_s": 1.57,
+              "fim_s": 1.75,
+              "texto": " ouviu",
+              "probabilidade": 0.9949049552281698
+            },
+            {
+              "inicio_s": 1.75,
+              "fim_s": 2.01,
+              "texto": " falar",
+              "probabilidade": 0.9942534565925598
+            },
+            {
+              "inicio_s": 2.01,
+              "fim_s": 2.21,
+              "texto": " da",
+              "probabilidade": 0.9828011989593506
+            },
+            {
+              "inicio_s": 2.21,
+              "fim_s": 2.93,
+              "texto": " mestra",
+              "probabilidade": 0.5923140197992325
+            },
+            {
+              "inicio_s": 2.93,
+              "fim_s": 3.61,
+              "texto": " Alcyone",
+              "probabilidade": 0.6111764709154764
+            },
+            {
+              "inicio_s": 3.61,
+              "fim_s": 4.19,
+              "texto": " Martins?",
+              "probabilidade": 0.8909643888473511
+            },
+            {
+              "inicio_s": 4.85,
+              "fim_s": 5.05,
+              "texto": " Ela",
+              "probabilidade": 0.9044721126556396
+            },
+            {
+              "inicio_s": 5.05,
+              "fim_s": 5.07,
+              "texto": " é",
+              "probabilidade": 0.9745074510574341
+            },
+            {
+              "inicio_s": 5.07,
+              "fim_s": 5.43,
+              "texto": " uma",
+              "probabilidade": 0.9821180105209351
+            },
+            {
+              "inicio_s": 5.43,
+              "fim_s": 5.85,
+              "texto": " artista",
+              "probabilidade": 0.99204221367836
+            },
+            {
+              "inicio_s": 5.85,
+              "fim_s": 6.17,
+              "texto": " que",
+              "probabilidade": 0.992391049861908
+            },
+            {
+              "inicio_s": 6.17,
+              "fim_s": 6.49,
+              "texto": " atua",
+              "probabilidade": 0.8527362942695618
+            },
+            {
+              "inicio_s": 6.49,
+              "fim_s": 6.77,
+              "texto": " com",
+              "probabilidade": 0.9896105527877808
+            },
+            {
+              "inicio_s": 6.77,
+              "fim_s": 7.49,
+              "texto": " tecidos,",
+              "probabilidade": 0.9913707077503204
+            },
+            {
+              "inicio_s": 7.71,
+              "fim_s": 8.43,
+              "texto": " macramê",
+              "probabilidade": 0.9177168011665344
+            },
+            {
+              "inicio_s": 8.43,
+              "fim_s": 8.75,
+              "texto": " e",
+              "probabilidade": 0.9527283310890198
+            }
+          ]
+        },
+        {
+          "inicio_s": 8.75,
+          "fim_s": 15.65,
+          "texto": "biojoias, utilizando barbantes, linhas, bucha, fibras naturais e a semente de cascas.",
+          "avg_logprob": -0.25477288383990526,
+          "no_speech_prob": 0.07459766417741776,
+          "palavras": [
+            {
+              "inicio_s": 8.75,
+              "fim_s": 9.75,
+              "texto": " biojoias,",
+              "probabilidade": 0.6400206337372462
+            },
+            {
+              "inicio_s": 10.03,
+              "fim_s": 10.65,
+              "texto": " utilizando",
+              "probabilidade": 0.9749928414821625
+            },
+            {
+              "inicio_s": 10.65,
+              "fim_s": 11.39,
+              "texto": " barbantes,",
+              "probabilidade": 0.9901886781056722
+            },
+            {
+              "inicio_s": 11.61,
+              "fim_s": 12.07,
+              "texto": " linhas,",
+              "probabilidade": 0.9776992201805115
+            },
+            {
+              "inicio_s": 12.33,
+              "fim_s": 12.65,
+              "texto": " bucha,",
+              "probabilidade": 0.7251046895980835
+            },
+            {
+              "inicio_s": 13.05,
+              "fim_s": 13.33,
+              "texto": " fibras",
+              "probabilidade": 0.9758341908454895
+            },
+            {
+              "inicio_s": 13.33,
+              "fim_s": 14.25,
+              "texto": " naturais",
+              "probabilidade": 0.991688072681427
+            },
+            {
+              "inicio_s": 14.25,
+              "fim_s": 14.55,
+              "texto": " e",
+              "probabilidade": 0.8973431587219238
+            },
+            {
+              "inicio_s": 14.55,
+              "fim_s": 14.63,
+              "texto": " a",
+              "probabilidade": 0.27864891290664673
+            },
+            {
+              "inicio_s": 14.63,
+              "fim_s": 14.99,
+              "texto": " semente",
+              "probabilidade": 0.981438547372818
+            },
+            {
+              "inicio_s": 14.99,
+              "fim_s": 15.33,
+              "texto": " de",
+              "probabilidade": 0.9865822792053223
+            },
+            {
+              "inicio_s": 15.33,
+              "fim_s": 15.65,
+              "texto": " cascas.",
+              "probabilidade": 0.9775687456130981
+            }
+          ]
+        }
+      ],
+      "leituras_complementares": [
+        {
+          "modelo": "small",
+          "fonte": "MP3 tratado",
+          "transcricao": "Você já ouviu falar da Mestra Ausione Martins? Ela é um artista que atuou com tecidos macramê e biojóias, utilizando barbantes, linhas, puxa, fibras naturais, e a semente de cascas.",
+          "quantidade_segmentos": 3
+        },
+        {
+          "modelo": "small",
+          "fonte": "original",
+          "transcricao": "Você já ouviu falar da Mestra Oceânio Artis? Ela é um artista que atua com tecidos macramê e biojóias, utilizando barbantes, linhas, puxa, fibras naturais, e semente de cascas.",
+          "quantidade_segmentos": 3
+        },
+        {
+          "modelo": "medium",
+          "fonte": "original",
+          "transcricao": "Você já ouviu falar da mestra Alcyone Martins? Ela é uma artista que atua com tecidos, macramê e beijóias, utilizando barbantes, linhas, bucha, fibras naturais e a semente de cascas.",
+          "quantidade_segmentos": 2
+        }
+      ],
+      "locutores": {
+        "original": {
+          "segmentos": [
+            {
+              "inicio_s": 1.06,
+              "fim_s": 4.233,
+              "locutor": 0
+            },
+            {
+              "inicio_s": 4.688,
+              "fim_s": 15.978,
+              "locutor": 0
+            }
+          ],
+          "similaridade_mediana_top_3": {
+            "menina": 0.5486,
+            "menino": 0.7534
+          }
+        },
+        "processada": {
+          "segmentos": [
+            {
+              "inicio_s": 1.094,
+              "fim_s": 4.267,
+              "locutor": 0
+            },
+            {
+              "inicio_s": 4.722,
+              "fim_s": 15.978,
+              "locutor": 0
+            }
+          ],
+          "similaridade_mediana_top_3": {
+            "menina": 0.5579,
+            "menino": 0.7458
+          }
+        }
+      }
+    },
+    {
+      "id": "audio_17",
+      "arquivo_original": "WhatsApp Ptt 2026-11-30 at 20.51.13.ogg",
+      "sha256_original": "e42a837f6ad229077819ecbf0fa5b8fc91199e92a442f6a0c17b268fc88819af",
+      "duracao_original_segundos": 8.207,
+      "duracao_mp3_recebido_segundos": 8.229,
+      "modelo": "medium",
+      "compute_type": "int8",
+      "vad": true,
+      "transcricao_automatica": "Você sabe quais as referências que a Ocione utiliza como fonte de inspiração nas suas criações?",
+      "quantidade_segmentos": 1,
+      "segmentos": [
+        {
+          "inicio_s": 1.03,
+          "fim_s": 7.87,
+          "texto": "Você sabe quais as referências que a Ocione utiliza como fonte de inspiração nas suas criações?",
+          "avg_logprob": -0.2910994702372058,
+          "no_speech_prob": 0.008634991012513638,
+          "palavras": [
+            {
+              "inicio_s": 1.03,
+              "fim_s": 1.57,
+              "texto": " Você",
+              "probabilidade": 0.8583657145500183
+            },
+            {
+              "inicio_s": 1.57,
+              "fim_s": 1.91,
+              "texto": " sabe",
+              "probabilidade": 0.9933479428291321
+            },
+            {
+              "inicio_s": 1.91,
+              "fim_s": 2.11,
+              "texto": " quais",
+              "probabilidade": 0.9775121212005615
+            },
+            {
+              "inicio_s": 2.11,
+              "fim_s": 2.47,
+              "texto": " as",
+              "probabilidade": 0.960212230682373
+            },
+            {
+              "inicio_s": 2.47,
+              "fim_s": 3.05,
+              "texto": " referências",
+              "probabilidade": 0.7318058907985687
+            },
+            {
+              "inicio_s": 3.05,
+              "fim_s": 3.43,
+              "texto": " que",
+              "probabilidade": 0.9544017314910889
+            },
+            {
+              "inicio_s": 3.43,
+              "fim_s": 3.55,
+              "texto": " a",
+              "probabilidade": 0.4328044354915619
+            },
+            {
+              "inicio_s": 3.55,
+              "fim_s": 3.93,
+              "texto": " Ocione",
+              "probabilidade": 0.6466384530067444
+            },
+            {
+              "inicio_s": 3.93,
+              "fim_s": 4.63,
+              "texto": " utiliza",
+              "probabilidade": 0.9827822744846344
+            },
+            {
+              "inicio_s": 4.63,
+              "fim_s": 5.01,
+              "texto": " como",
+              "probabilidade": 0.9878240823745728
+            },
+            {
+              "inicio_s": 5.01,
+              "fim_s": 5.39,
+              "texto": " fonte",
+              "probabilidade": 0.9943241775035858
+            },
+            {
+              "inicio_s": 5.39,
+              "fim_s": 5.67,
+              "texto": " de",
+              "probabilidade": 0.9961491823196411
+            },
+            {
+              "inicio_s": 5.67,
+              "fim_s": 6.77,
+              "texto": " inspiração",
+              "probabilidade": 0.9925794005393982
+            },
+            {
+              "inicio_s": 6.77,
+              "fim_s": 7.05,
+              "texto": " nas",
+              "probabilidade": 0.9594301581382751
+            },
+            {
+              "inicio_s": 7.05,
+              "fim_s": 7.35,
+              "texto": " suas",
+              "probabilidade": 0.9960261583328247
+            },
+            {
+              "inicio_s": 7.35,
+              "fim_s": 7.87,
+              "texto": " criações?",
+              "probabilidade": 0.988254725933075
+            }
+          ]
+        }
+      ],
+      "leituras_complementares": [
+        {
+          "modelo": "small",
+          "fonte": "MP3 tratado",
+          "transcricao": "Você sabe quais as experiências que o Oceano utiliza como fonte de inspiração nas suas questões?",
+          "quantidade_segmentos": 1
+        },
+        {
+          "modelo": "small",
+          "fonte": "original",
+          "transcricao": "Você sabe quais as experiências que o oceano utiliza como fonte de inspiração nas suas criações?",
+          "quantidade_segmentos": 1
+        },
+        {
+          "modelo": "medium",
+          "fonte": "original",
+          "transcricao": "Você sabe quais as experiências que a Ocione utiliza como fonte de inspiração nas suas criações?",
+          "quantidade_segmentos": 1
+        }
+      ],
+      "locutores": {
+        "original": {
+          "segmentos": [
+            {
+              "inicio_s": 1.212,
+              "fim_s": 8.013,
+              "locutor": 1
+            }
+          ],
+          "similaridade_mediana_top_3": {
+            "menina": 0.6009,
+            "menino": 0.6847
+          }
+        },
+        "processada": {
+          "segmentos": [
+            {
+              "inicio_s": 1.246,
+              "fim_s": 8.03,
+              "locutor": 1
+            }
+          ],
+          "similaridade_mediana_top_3": {
+            "menina": 0.5627,
+            "menino": 0.6878
+          }
+        }
+      }
+    },
+    {
+      "id": "audio_18",
+      "arquivo_original": "WhatsApp Ptt 2026-11-30 at 20.52.36.ogg",
+      "sha256_original": "f2f9b9b476813b0ccea768ca697bee996ba25bf704f48a31f3deb0cccf4f2196",
+      "duracao_original_segundos": 7.867,
+      "duracao_mp3_recebido_segundos": 7.889,
+      "modelo": "medium",
+      "compute_type": "int8",
+      "vad": true,
+      "transcricao_automatica": "Suas diferenças são paisagens rurais e a zona da Mata Mineira, além de abstações contemporâneas.",
+      "quantidade_segmentos": 1,
+      "segmentos": [
+        {
+          "inicio_s": 0.36,
+          "fim_s": 7.76,
+          "texto": "Suas diferenças são paisagens rurais e a zona da Mata Mineira, além de abstações contemporâneas.",
+          "avg_logprob": -0.20122414175421,
+          "no_speech_prob": 0.014031214639544487,
+          "palavras": [
+            {
+              "inicio_s": 0.36,
+              "fim_s": 0.92,
+              "texto": " Suas",
+              "probabilidade": 0.9214206337928772
+            },
+            {
+              "inicio_s": 0.92,
+              "fim_s": 1.58,
+              "texto": " diferenças",
+              "probabilidade": 0.9025720655918121
+            },
+            {
+              "inicio_s": 1.58,
+              "fim_s": 1.82,
+              "texto": " são",
+              "probabilidade": 0.9955525994300842
+            },
+            {
+              "inicio_s": 1.82,
+              "fim_s": 2.56,
+              "texto": " paisagens",
+              "probabilidade": 0.9943158328533173
+            },
+            {
+              "inicio_s": 2.56,
+              "fim_s": 3.28,
+              "texto": " rurais",
+              "probabilidade": 0.9977616667747498
+            },
+            {
+              "inicio_s": 3.28,
+              "fim_s": 3.64,
+              "texto": " e",
+              "probabilidade": 0.9758278131484985
+            },
+            {
+              "inicio_s": 3.64,
+              "fim_s": 3.82,
+              "texto": " a",
+              "probabilidade": 0.9747655391693115
+            },
+            {
+              "inicio_s": 3.82,
+              "fim_s": 4.08,
+              "texto": " zona",
+              "probabilidade": 0.9265605211257935
+            },
+            {
+              "inicio_s": 4.08,
+              "fim_s": 4.32,
+              "texto": " da",
+              "probabilidade": 0.982700526714325
+            },
+            {
+              "inicio_s": 4.32,
+              "fim_s": 4.56,
+              "texto": " Mata",
+              "probabilidade": 0.8133420646190643
+            },
+            {
+              "inicio_s": 4.56,
+              "fim_s": 5.2,
+              "texto": " Mineira,",
+              "probabilidade": 0.969110518693924
+            },
+            {
+              "inicio_s": 5.58,
+              "fim_s": 5.8,
+              "texto": " além",
+              "probabilidade": 0.9870550632476807
+            },
+            {
+              "inicio_s": 5.8,
+              "fim_s": 5.98,
+              "texto": " de",
+              "probabilidade": 0.991337776184082
+            },
+            {
+              "inicio_s": 5.98,
+              "fim_s": 6.76,
+              "texto": " abstações",
+              "probabilidade": 0.740285853544871
+            },
+            {
+              "inicio_s": 6.76,
+              "fim_s": 7.76,
+              "texto": " contemporâneas.",
+              "probabilidade": 0.9963083565235138
+            }
+          ]
+        }
+      ],
+      "leituras_complementares": [
+        {
+          "modelo": "small",
+          "fonte": "MP3 tratado",
+          "transcricao": "Suas referências são paisagens rurais e a zona da Mata Mineira, além de abestações contemporâneas.",
+          "quantidade_segmentos": 1
+        },
+        {
+          "modelo": "small",
+          "fonte": "original",
+          "transcricao": "Suas referências são paisagens rurais e a zona da Mata Mineira, além de abestações contemporâneas.",
+          "quantidade_segmentos": 1
+        },
+        {
+          "modelo": "medium",
+          "fonte": "original",
+          "transcricao": "Suas diferenças são paisagens rurais e a zona da Mata Mineira, além de abstações contemporâneas.",
+          "quantidade_segmentos": 1
+        }
+      ],
+      "locutores": {
+        "original": {
+          "segmentos": [
+            {
+              "inicio_s": 0.385,
+              "fim_s": 7.81,
+              "locutor": 1
+            }
+          ],
+          "similaridade_mediana_top_3": {
+            "menina": 0.5741,
+            "menino": 0.6508
+          }
+        },
+        "processada": {
+          "segmentos": [
+            {
+              "inicio_s": 0.402,
+              "fim_s": 7.827,
+              "locutor": 1
+            }
+          ],
+          "similaridade_mediana_top_3": {
+            "menina": 0.5825,
+            "menino": 0.6599
+          }
+        }
+      }
+    }
+  ],
+  "audios": [
+    {
+      "id": "cataguases_joao_de_assis_elementos_resposta",
+      "gravacao_id": "audio_01",
+      "cidade": "cataguases",
+      "local": "joao-de-assis",
+      "personagem": "joao-de-assis",
+      "voz": "infantil_feminina",
+      "tipo": "resposta",
+      "ordem": 3,
+      "transcricao": "Bandeira, cantores, instrumentistas, mestre, contramestre e, em algumas regiões, palhaços ou bastiões.",
+      "arquivo_processado": "public/vozes/menina/joao-de-assis/elementos-curiosidade.mp3",
+      "intervalo_fonte_segundos": [
+        0,
+        10.816
+      ],
+      "recodificado_do_original": false,
+      "lufs_integrado": -18.78,
+      "pico_verdadeiro_dbtp": -2.45,
+      "confianca_associacao": "alta",
+      "revisao_necessaria": false,
+      "status": "integrado",
+      "evento": "joao-de-assis/elementos-curiosidade",
+      "evidencia_associacao": "Lista de elementos coincide com a resposta do quiz da Charola. A grafia de bastiões foi conferida no roteiro.",
+      "arquivo_original": "WhatsApp Audio 2026-11-28 at 14.19.23.mp4",
+      "sha256_processado": "a26edb8b12a73600c5ec98985f92d93d701dfa25e6ff25ceeda10673cf447d20",
+      "duracao_segundos": 10.816
+    },
+    {
+      "id": "cataguases_joao_de_assis_entrada",
+      "gravacao_id": "audio_02",
+      "cidade": "cataguases",
+      "local": "joao-de-assis",
+      "personagem": "joao-de-assis",
+      "voz": "infantil_feminina",
+      "tipo": "introducao",
+      "ordem": 1,
+      "transcricao": "Oi, essa é a casa de João de Assis, fundador da Charola de São Sebastião, no bairro Sol Nascente.",
+      "arquivo_processado": "public/vozes/menina/joao-de-assis/entrada.mp3",
+      "intervalo_fonte_segundos": [
+        1.74,
+        8.74
+      ],
+      "recodificado_do_original": true,
+      "lufs_integrado": -18.68,
+      "pico_verdadeiro_dbtp": -2.89,
+      "confianca_associacao": "alta",
+      "revisao_necessaria": false,
+      "status": "integrado",
+      "evento": "joao-de-assis/entrada",
+      "evidencia_associacao": "Nome, Charola de São Sebastião, bairro Sol Nascente e pergunta dos elementos coincidem com o roteiro. Foram separados pela pausa entre as falas.",
+      "arquivo_original": "WhatsApp Audio 2026-11-28 at 14.19.23 (1).mp4",
+      "sha256_processado": "9e5a3cc0beb3764724f1caf89fb04afe3dfade82c9b87fc742e5cdfc4a7849a3",
+      "duracao_segundos": 7.0
+    },
+    {
+      "id": "cataguases_joao_de_assis_elementos_pergunta",
+      "gravacao_id": "audio_02",
+      "cidade": "cataguases",
+      "local": "joao-de-assis",
+      "personagem": "joao-de-assis",
+      "voz": "infantil_feminina",
+      "tipo": "pergunta",
+      "ordem": 2,
+      "transcricao": "Quais os elementos característicos da Charola?",
+      "arquivo_processado": "public/vozes/menina/joao-de-assis/elementos-pergunta.mp3",
+      "intervalo_fonte_segundos": [
+        9.63,
+        13.19
+      ],
+      "recodificado_do_original": true,
+      "lufs_integrado": -18.44,
+      "pico_verdadeiro_dbtp": -4.73,
+      "confianca_associacao": "alta",
+      "revisao_necessaria": false,
+      "status": "integrado",
+      "evento": "joao-de-assis/elementos-pergunta",
+      "evidencia_associacao": "Nome, Charola de São Sebastião, bairro Sol Nascente e pergunta dos elementos coincidem com o roteiro. Foram separados pela pausa entre as falas.",
+      "arquivo_original": "WhatsApp Audio 2026-11-28 at 14.19.23 (1).mp4",
+      "sha256_processado": "20fd18aaaac63993659df0f97ba5972c4d10f03ffdb07d842fca2768e716ac8d",
+      "duracao_segundos": 3.56
+    },
+    {
+      "id": "feedback_acerto_boa",
+      "gravacao_id": "audio_03",
+      "cidade": null,
+      "local": null,
+      "personagem": "pomba",
+      "voz": "nao_identificada",
+      "tipo": "feedback_acerto",
+      "ordem": 1,
+      "transcricao": "Boa, você acertou!",
+      "arquivo_processado": "public/vozes/comum/pomba/acerto-1.mp3",
+      "intervalo_fonte_segundos": [
+        0,
+        3.0933
+      ],
+      "recodificado_do_original": false,
+      "lufs_integrado": -16.65,
+      "pico_verdadeiro_dbtp": -2.39,
+      "confianca_associacao": "alta",
+      "revisao_necessaria": true,
+      "status": "integrado",
+      "evento": "pomba/acerto-1",
+      "evidencia_associacao": "Constatação de acerto genérico. A comparação acústica favorece a referência feminina, com suporte mais fraco pela curta duração.",
+      "arquivo_original": "WhatsApp Audio 2026-11-29 at 20.47.42.mp4",
+      "sha256_processado": "c2cb74561976a0de413e8eb1ffff7b5e46031d2054c13dc29c59f7a6076898eb",
+      "duracao_segundos": 3.093
+    },
+    {
+      "id": "feedback_acerto_muito_bem",
+      "gravacao_id": "audio_04",
+      "cidade": null,
+      "local": null,
+      "personagem": "pomba",
+      "voz": "infantil_feminina",
+      "tipo": "feedback_acerto",
+      "ordem": 1,
+      "transcricao": "Muito bem! Você está craque nessa aventura!",
+      "arquivo_processado": "public/vozes/menina/pomba/acerto-2.mp3",
+      "intervalo_fonte_segundos": [
+        0,
+        5.1627
+      ],
+      "recodificado_do_original": false,
+      "lufs_integrado": -18.9,
+      "pico_verdadeiro_dbtp": -2.4,
+      "confianca_associacao": "alta",
+      "revisao_necessaria": false,
+      "status": "integrado",
+      "evento": "pomba/acerto-2",
+      "evidencia_associacao": "Elogio de acerto genérico com voz classificada como feminina.",
+      "arquivo_original": "WhatsApp Audio 2026-11-29 at 20.47.43.mp4",
+      "sha256_processado": "857f0ef38fcfe0667873a7bc4699a1770b4f08dd4aa85d33a1281b5ba0c7d041",
+      "duracao_segundos": 5.163
+    },
+    {
+      "id": "feedback_acerto_muito_esperta",
+      "gravacao_id": "audio_05",
+      "cidade": null,
+      "local": null,
+      "personagem": "pomba",
+      "voz": "infantil_feminina",
+      "tipo": "feedback_acerto",
+      "ordem": 1,
+      "transcricao": "Uau, você é muito esperta!",
+      "arquivo_processado": "public/vozes/menina/pomba/acerto-para-menina-1.mp3",
+      "intervalo_fonte_segundos": [
+        0,
+        4.3093
+      ],
+      "recodificado_do_original": false,
+      "lufs_integrado": -18.0,
+      "pico_verdadeiro_dbtp": -2.42,
+      "confianca_associacao": "alta",
+      "revisao_necessaria": false,
+      "status": "integrado",
+      "evento": "pomba/acerto-para-menina-1",
+      "evidencia_associacao": "Elogio de acerto genérico. A flexão da fala determina a personagem destinatária.",
+      "arquivo_original": "WhatsApp Audio 2026-11-29 at 20.47.43 (1).mp4",
+      "sha256_processado": "fb7131da2c4bd5b1be5aed7fc72c81d0cc86e601b4f6cca10a5711ead47db16b",
+      "duracao_segundos": 4.309
+    },
+    {
+      "id": "feedback_acerto_ai_sim_garota",
+      "gravacao_id": "audio_06",
+      "cidade": null,
+      "local": null,
+      "personagem": "pomba",
+      "voz": "infantil_feminina",
+      "tipo": "feedback_acerto",
+      "ordem": 1,
+      "transcricao": "Aí sim, garota, você acertou!",
+      "arquivo_processado": "public/vozes/menina/pomba/acerto-para-menina-2.mp3",
+      "intervalo_fonte_segundos": [
+        0,
+        4.544
+      ],
+      "recodificado_do_original": false,
+      "lufs_integrado": -17.55,
+      "pico_verdadeiro_dbtp": -2.86,
+      "confianca_associacao": "alta",
+      "revisao_necessaria": false,
+      "status": "integrado",
+      "evento": "pomba/acerto-para-menina-2",
+      "evidencia_associacao": "A fala reconhece acerto e se dirige a uma garota.",
+      "arquivo_original": "WhatsApp Audio 2026-11-29 at 20.47.43 (2).mp4",
+      "sha256_processado": "5c9b2db62c6b3e0b338c856edca6516ee042b7b91d382103e1f32ecd578719c8",
+      "duracao_segundos": 4.544
+    },
+    {
+      "id": "itamarati_seu_nerval_instrumento_resposta",
+      "gravacao_id": "audio_07",
+      "cidade": "itamarati",
+      "local": "seu-nerval",
+      "personagem": "seu-nerval",
+      "voz": "nao_identificada",
+      "tipo": "resposta",
+      "ordem": 3,
+      "transcricao": "Viola!",
+      "arquivo_processado": "public/vozes/comum/seu-nerval/instrumento-curiosidade.mp3",
+      "intervalo_fonte_segundos": [
+        0,
+        1.9
+      ],
+      "recodificado_do_original": true,
+      "lufs_integrado": -18.44,
+      "pico_verdadeiro_dbtp": -5.94,
+      "confianca_associacao": "alta",
+      "revisao_necessaria": true,
+      "status": "integrado",
+      "evento": "seu-nerval/instrumento-curiosidade",
+      "evidencia_associacao": "Viola é a resposta cadastrada do quiz em que mestre, instrumento e folia aparecem juntos. A palavra isolada tem pouca informação de locutor.",
+      "arquivo_original": "WhatsApp Audio 2026-11-29 at 20.48.00.mp4",
+      "sha256_processado": "6efdf57d27800bbcda218bbfb62814f989b5f404c0a0d74fd3ecdc2fc285e56a",
+      "duracao_segundos": 1.9
+    },
+    {
+      "id": "itamarati_seu_nerval_instrumento_pergunta",
+      "gravacao_id": "audio_08",
+      "cidade": "itamarati",
+      "local": "seu-nerval",
+      "personagem": "seu-nerval",
+      "voz": "infantil_feminina",
+      "tipo": "pergunta",
+      "ordem": 2,
+      "transcricao": "Qual instrumento o Mestre Nerval toca na sua folia?",
+      "arquivo_processado": "public/vozes/menina/seu-nerval/instrumento-pergunta.mp3",
+      "intervalo_fonte_segundos": [
+        0,
+        5.696
+      ],
+      "recodificado_do_original": false,
+      "lufs_integrado": -18.99,
+      "pico_verdadeiro_dbtp": -2.44,
+      "confianca_associacao": "alta",
+      "revisao_necessaria": false,
+      "status": "integrado",
+      "evento": "seu-nerval/instrumento-pergunta",
+      "evidencia_associacao": "Nome do mestre, instrumento e folia coincidem com a pergunta de seu-nerval.",
+      "arquivo_original": "WhatsApp Audio 2026-11-29 at 20.48.01.mp4",
+      "sha256_processado": "54389fd76486425efa51d6408a776de050d22f6f16d02fdfc71a86f76719fca2",
+      "duracao_segundos": 5.696
+    },
+    {
+      "id": "leopoldina_renata_assum_preto_entrada",
+      "gravacao_id": "audio_09",
+      "cidade": "leopoldina",
+      "local": "renata-assum-preto",
+      "personagem": "renata-assum-preto",
+      "voz": "infantil_feminina",
+      "tipo": "introducao",
+      "ordem": 1,
+      "transcricao": "Olá! Aqui mora Renata Lima e Arantes, professora de artes e fundadora do Grupo Folclórico Assum Preto. O grupo pesquisa, registra e divulga manifestações da cultura brasileira por meio de dança, música, poesia e linguagem cênica.",
+      "arquivo_processado": "public/vozes/menina/renata-assum-preto/entrada.mp3",
+      "intervalo_fonte_segundos": [
+        0,
+        20.928
+      ],
+      "recodificado_do_original": false,
+      "lufs_integrado": -19.26,
+      "pico_verdadeiro_dbtp": -2.36,
+      "confianca_associacao": "alta",
+      "revisao_necessaria": false,
+      "status": "integrado",
+      "evento": "renata-assum-preto/entrada",
+      "evidencia_associacao": "Professora, nome e grupo coincidem com o roteiro e com o CEFET-MG.",
+      "arquivo_original": "WhatsApp Audio 2026-11-29 at 20.48.01 (1).mp4",
+      "sha256_processado": "cf301ba1cae6c4c98a1c33a1fcfde62cf9ce513ce8d5c472790ee2f05b1f2d06",
+      "duracao_segundos": 20.928
+    },
+    {
+      "id": "leopoldina_renata_assum_preto_grupo_resposta",
+      "gravacao_id": "audio_10",
+      "cidade": "leopoldina",
+      "local": "renata-assum-preto",
+      "personagem": "renata-assum-preto",
+      "voz": "nao_identificada",
+      "tipo": "resposta",
+      "ordem": 3,
+      "transcricao": "Grupo de dança!",
+      "arquivo_processado": "public/vozes/comum/renata-assum-preto/grupo-curiosidade.mp3",
+      "intervalo_fonte_segundos": [
+        0,
+        3.52
+      ],
+      "recodificado_do_original": false,
+      "lufs_integrado": -16.79,
+      "pico_verdadeiro_dbtp": -2.31,
+      "confianca_associacao": "alta",
+      "revisao_necessaria": true,
+      "status": "integrado",
+      "evento": "renata-assum-preto/grupo-curiosidade",
+      "evidencia_associacao": "A resposta Grupo de dança coincide com a opção correta cadastrada para o Grupo Assum Preto. A fala curta tem pouca informação de locutor.",
+      "arquivo_original": "WhatsApp Audio 2026-11-29 at 20.48.01 (2).mp4",
+      "sha256_processado": "ff6a98ec4430f41cf8eff99fb2f8763038dde64c5e63bca72342ce6c2fb82acf",
+      "duracao_segundos": 3.52
+    },
+    {
+      "id": "itamarati_seu_nerval_entrada",
+      "gravacao_id": "audio_11",
+      "cidade": "itamarati",
+      "local": "seu-nerval",
+      "personagem": "seu-nerval",
+      "voz": "infantil_feminina",
+      "tipo": "introducao",
+      "ordem": 1,
+      "transcricao": "Aqui é a casa do Seu Nerval, mestre e violeiro. Faz parte dos registros do projeto Violas de Minas, mas seu mestrado vai muito além dos papéis. Ele é um verdadeiro mestre da viola.",
+      "arquivo_processado": "public/vozes/menina/seu-nerval/entrada.mp3",
+      "intervalo_fonte_segundos": [
+        0.22,
+        17.2
+      ],
+      "recodificado_do_original": true,
+      "lufs_integrado": -18.6,
+      "pico_verdadeiro_dbtp": -2.84,
+      "confianca_associacao": "alta",
+      "revisao_necessaria": false,
+      "status": "integrado",
+      "evento": "seu-nerval/entrada",
+      "evidencia_associacao": "Nome, instrumento e Violas de Minas identificam a introdução de seu-nerval.",
+      "arquivo_original": "WhatsApp Audio 2026-11-29 at 20.48.01 (3).mp4",
+      "sha256_processado": "24980c66c15677a83d06690e47a636dfb759ddb4a05140d1e8a280d6edb29331",
+      "duracao_segundos": 16.981
+    },
+    {
+      "id": "leopoldina_renata_assum_preto_grupo_pergunta",
+      "gravacao_id": "audio_12",
+      "cidade": "leopoldina",
+      "local": "renata-assum-preto",
+      "personagem": "renata-assum-preto",
+      "voz": "infantil_feminina",
+      "tipo": "pergunta",
+      "ordem": 2,
+      "transcricao": "O Grupo Assum Preto é um grupo de qual manifestação artística?",
+      "arquivo_processado": "public/vozes/menina/renata-assum-preto/grupo-pergunta.mp3",
+      "intervalo_fonte_segundos": [
+        1.06,
+        7.58
+      ],
+      "recodificado_do_original": true,
+      "lufs_integrado": -19.01,
+      "pico_verdadeiro_dbtp": -2.84,
+      "confianca_associacao": "alta",
+      "revisao_necessaria": false,
+      "status": "integrado",
+      "evento": "renata-assum-preto/grupo-pergunta",
+      "evidencia_associacao": "O Grupo Assum Preto e a pergunta coincidem com o texto do quiz de Renata.",
+      "arquivo_original": "WhatsApp Audio 2026-11-29 at 20.48.01 (4).mp4",
+      "sha256_processado": "f2867dd5dddb34bc368a276580c4b57e6a4ef3c6a1469ceb4bf1e7ce4a9aa330",
+      "duracao_segundos": 6.52
+    },
+    {
+      "id": "cataguases_joao_de_assis_entrada_alternativa",
+      "gravacao_id": "audio_13",
+      "cidade": "cataguases",
+      "local": "joao-de-assis",
+      "personagem": "joao-de-assis",
+      "voz": "infantil_masculina",
+      "tipo": "introducao",
+      "ordem": 1,
+      "transcricao": "Oi, essa é a casa de João de Assis, fundador da Charola de São Sebastião, do bairro Sol Nascente.",
+      "arquivo_processado": "public/vozes/menino/joao-de-assis/entrada.mp3",
+      "intervalo_fonte_segundos": [
+        0,
+        8.6535
+      ],
+      "recodificado_do_original": false,
+      "lufs_integrado": -19.01,
+      "pico_verdadeiro_dbtp": -2.45,
+      "confianca_associacao": "alta",
+      "revisao_necessaria": false,
+      "status": "integrado",
+      "evento": "joao-de-assis/entrada",
+      "evidencia_associacao": "Outra tomada da entrada de João de Assis, com voz masculina distinta da tomada de audio_02.",
+      "arquivo_original": "WhatsApp Ptt 2026-11-30 at 20.45.21.ogg",
+      "sha256_processado": "a3dc338bef166b616549320a89b48cb96add8f3ebe5e3fc11b0f8d3c2f2305b0",
+      "duracao_segundos": 8.654
+    },
+    {
+      "id": "cataguases_joao_de_assis_elementos_pergunta_alternativa",
+      "gravacao_id": "audio_14",
+      "cidade": "cataguases",
+      "local": "joao-de-assis",
+      "personagem": "joao-de-assis",
+      "voz": "nao_identificada",
+      "tipo": "pergunta",
+      "ordem": 2,
+      "transcricao": "Quais os elementos característicos da Charola?",
+      "arquivo_processado": "public/vozes/comum/joao-de-assis/elementos-pergunta.mp3",
+      "intervalo_fonte_segundos": [
+        0,
+        4.2335
+      ],
+      "recodificado_do_original": false,
+      "lufs_integrado": -18.79,
+      "pico_verdadeiro_dbtp": -2.44,
+      "confianca_associacao": "alta",
+      "revisao_necessaria": true,
+      "status": "integrado",
+      "evento": "joao-de-assis/elementos-pergunta",
+      "evidencia_associacao": "A tomada alternativa repete a pergunta dos elementos da Charola, completa nos dois resultados do medium. A classificação acústica favorece o grupo de 13 e 15, mas diverge no confronto direto com as referências.",
+      "arquivo_original": "WhatsApp Ptt 2026-11-30 at 20.46.16.ogg",
+      "sha256_processado": "40224719193077ea410fb61f5cca5ae0406247229bf7674f434d3a509030df8b",
+      "duracao_segundos": 4.234
+    },
+    {
+      "id": "cataguases_joao_de_assis_elementos_resposta_alternativa",
+      "gravacao_id": "audio_15",
+      "cidade": "cataguases",
+      "local": "joao-de-assis",
+      "personagem": "joao-de-assis",
+      "voz": "infantil_masculina",
+      "tipo": "resposta",
+      "ordem": 3,
+      "transcricao": "Bandeiras, cantores, instrumentais, mestre, contramestre, em algumas regiões, palhaços ou bastiões.",
+      "arquivo_processado": "public/vozes/menino/joao-de-assis/elementos-curiosidade.mp3",
+      "intervalo_fonte_segundos": [
+        0,
+        10.0935
+      ],
+      "recodificado_do_original": false,
+      "lufs_integrado": -18.74,
+      "pico_verdadeiro_dbtp": -2.41,
+      "confianca_associacao": "alta",
+      "revisao_necessaria": false,
+      "status": "integrado",
+      "evento": "joao-de-assis/elementos-curiosidade",
+      "evidencia_associacao": "Tomada alternativa da resposta. A locução continua até perto do fim físico e o último termo é menos claro do que em audio_01.",
+      "arquivo_original": "WhatsApp Ptt 2026-11-30 at 20.46.50.ogg",
+      "sha256_processado": "1a16343bb1dfee33da1db15f79a8535aac9c2f3120632a7672b9e8c6131e4e75",
+      "duracao_segundos": 10.094
+    },
+    {
+      "id": "cataguases_alcione_martins_entrada",
+      "gravacao_id": "audio_16",
+      "cidade": "cataguases",
+      "local": "alcione-martins",
+      "personagem": "alcione-martins",
+      "voz": "infantil_masculina",
+      "tipo": "introducao",
+      "ordem": 1,
+      "transcricao": "Você já ouviu falar da mestra Alcione Martins? Ela é uma artista que atua com tecidos, macramê e biojoias, utilizando barbantes, linhas, bucha, fibras naturais e […].",
+      "arquivo_processado": "public/vozes/menino/alcione-martins/entrada.mp3",
+      "intervalo_fonte_segundos": [
+        0,
+        15.9735
+      ],
+      "recodificado_do_original": false,
+      "lufs_integrado": -17.99,
+      "pico_verdadeiro_dbtp": -2.39,
+      "confianca_associacao": "alta",
+      "revisao_necessaria": true,
+      "status": "integrado",
+      "evento": "alcione-martins/entrada",
+      "evidencia_associacao": "Tecelagem, macramê, biojoias e nome pelo contexto identificam o ateliê da Alcione. O fim da lista de materiais requer revisão auditiva.",
+      "arquivo_original": "WhatsApp Ptt 2026-11-30 at 20.50.21.ogg",
+      "sha256_processado": "4279ceef092d0b91bdb1cfb942939220fe154cedbf6a21dfdae7d04a4a5186b1",
+      "duracao_segundos": 15.974
+    },
+    {
+      "id": "cataguases_alcione_martins_inspiracao_pergunta",
+      "gravacao_id": "audio_17",
+      "cidade": "cataguases",
+      "local": "alcione-martins",
+      "personagem": "alcione-martins",
+      "voz": "infantil_masculina",
+      "tipo": "pergunta",
+      "ordem": 2,
+      "transcricao": "Você sabe quais as [referências?] que a Alcione utiliza como fonte de inspiração nas suas criações?",
+      "arquivo_processado": "public/vozes/menino/alcione-martins/inspiracao-pergunta.mp3",
+      "intervalo_fonte_segundos": [
+        0,
+        8.1935
+      ],
+      "recodificado_do_original": false,
+      "lufs_integrado": -18.43,
+      "pico_verdadeiro_dbtp": -2.45,
+      "confianca_associacao": "alta",
+      "revisao_necessaria": true,
+      "status": "integrado",
+      "evento": "alcione-martins/inspiracao-pergunta",
+      "evidencia_associacao": "Pergunta sobre a fonte de inspiração das criações coincide com o quiz de Alcione. O reconhecimento inicial oscilou no nome.",
+      "arquivo_original": "WhatsApp Ptt 2026-11-30 at 20.51.13.ogg",
+      "sha256_processado": "902f4198bdee68442385d1f5a4000ac03e5c4382333f748a1ddf13f2d725135c",
+      "duracao_segundos": 8.194
+    },
+    {
+      "id": "cataguases_alcione_martins_inspiracao_resposta",
+      "gravacao_id": "audio_18",
+      "cidade": "cataguases",
+      "local": "alcione-martins",
+      "personagem": "alcione-martins",
+      "voz": "infantil_masculina",
+      "tipo": "resposta",
+      "ordem": 3,
+      "transcricao": "Suas referências são paisagens rurais e a Zona da Mata mineira, além de [palavra incerta] contemporâneas.",
+      "arquivo_processado": "public/vozes/menino/alcione-martins/inspiracao-curiosidade.mp3",
+      "intervalo_fonte_segundos": [
+        0,
+        7.8535
+      ],
+      "recodificado_do_original": false,
+      "lufs_integrado": -19.08,
+      "pico_verdadeiro_dbtp": -2.44,
+      "confianca_associacao": "alta",
+      "revisao_necessaria": true,
+      "status": "integrado",
+      "evento": "alcione-martins/inspiracao-curiosidade",
+      "evidencia_associacao": "Paisagens rurais e Zona da Mata mineira são a resposta cadastrada no quiz de Alcione. Abstrações é a leitura provável tematicamente, com incerteza acústica.",
+      "arquivo_original": "WhatsApp Ptt 2026-11-30 at 20.52.36.ogg",
+      "sha256_processado": "f3d3455d15c380270009f838eed10cd289ce75c1398e517473efdb50d0d94e23",
+      "duracao_segundos": 7.854
+    }
+  ]
+}

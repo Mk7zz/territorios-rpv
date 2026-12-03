@@ -103,8 +103,8 @@ Formato: `options` = [certa, errada, errada]. Use exatamente estes textos (já r
 - P: "O que podemos observar no píer?" — ✅ "A natureza" 🌳 · "Prédios" 🏢 · "O mar" 🌊
 - Fact: "A natureza! A represa, as árvores e os bichos, bem de pertinho."
 
-**`portico-ze-felix` — Pórtico Zé Félix** (kind novo: `portico`; fica na entrada do mapa, perto de onde a criança aparece)
-- Intro: "O Pórtico Zé Félix é um espaço que dá boas-vindas a quem chega a Itamarati de Minas, representando a identidade e o carinho da cidade por seus visitantes."
+**`portico-ze-felix` — Pórtico Zé Felson** (kind novo: `portico`; fica na entrada do mapa, perto de onde a criança aparece)
+- Intro: "O Pórtico Zé Felson é um espaço que dá boas-vindas a quem chega a Itamarati de Minas, representando a identidade e o carinho da cidade por seus visitantes."
 - P: "O que o pórtico representa para quem chega à cidade?" — ✅ "Boas-vindas a Itamarati de Minas" 🤗 · "Um abrigo para guardar bagagens" 🧳 · "Uma estação de trem" 🚂
 - Fact: "Boas-vindas! O pórtico recebe com carinho quem chega a Itamarati de Minas."
 - (No documento, a errada "Uma identidade cultural" também é verdadeira segundo o próprio texto; foi trocada.)
@@ -188,7 +188,7 @@ Cataguases fica como está (Rio Pomba + Ponte Metálica, serras, pombas).
 - **Água:** o rio se abre numa **represa** (lago largo e calmo) num canto do mapa, com o **Píer** de madeira entrando na água e uma canoa/caiaque passando devagar. A travessia é uma passarela de madeira.
 - **Horizonte:** a **Cachoeira Poeira d'Água** descendo pela serra do fundo, animada, com uma **névoa brilhante** ("poeira d'água") e, quando há sol, um **arco-íris** pequenininho que aparece e some. Perto da represa, o casarão da **Usina Maurício** com o cano grande (tubulação forçada) descendo o morro.
 - **Mata:** Itamarati tem natureza preservada: as bordas do mapa com **mata mais densa** (mais árvores, mais variedade de verdes, uma trilha ecológica de terra saindo do mapa).
-- **Entrada:** a criança chega passando pelo **Pórtico Zé Félix**, no começo do caminho principal, com uma faixa "Bem-vindo a Itamarati de Minas!" que balança.
+- **Entrada:** a criança chega passando pelo **Pórtico Zé Felson**, no começo do caminho principal, com uma faixa "Bem-vindo a Itamarati de Minas!" que balança.
 - **Vida:** **garças brancas** na beira da represa (tocáveis: levantam voo), peixinhos pulando na água, **bandeirinhas** coloridas balançando na Rua Coberta e, à noite, as luzes da usina e da Rua Coberta acendendo uma a uma (lembrando que a água vira luz). Som de água de fundo perto da cachoeira (ex.: `splash` suave e espaçado).
 
 ## 4. Pixel art dos pontos focais (mapa + cena)
@@ -209,7 +209,7 @@ Cada ponto focal novo precisa de **dois desenhos**: o prédio no mapa (`MapLandm
 | Museu Parque Usina Maurício | Antiga usina hidrelétrica (uma das primeiras do Brasil, de 1908) em reserva natural (RPPN); galpão com **máquinas antigas**, represa, trilha | turbina e engrenagens girando, lâmpada que acende quando a água passa (`zap`), alavanca, painel de relógios |
 | Cachoeira Poeira d'Água | Queda d'água entre pedras, mata em volta | névoa, arco-íris, pedra de pular, sapo (`ribbit`), borboletas |
 | Píer da Represa | Deck de madeira sobre a represa, caiaque, pescaria | vara de pescar, peixe pulando (`splash`), garça, caiaque passando |
-| Pórtico Zé Félix | Portal de boas-vindas na entrada da cidade | faixa de boas-vindas balançando, carro que buzina ao passar (`honk`), moradores acenando |
+| Pórtico Zé Felson | Portal de boas-vindas na entrada da cidade | faixa de boas-vindas balançando, carro que buzina ao passar (`honk`), moradores acenando |
 | Rua Coberta | Rua com cobertura onde há passeio e eventos | bandeirinhas, barraquinhas, criança brincando, música (`musica`), luzes à noite |
 
 Sprites dos Mestres: mesmo tamanho e animação (piscar, respirar, acenar) dos atuais em `Mestres.tsx`, cada um com o objeto do ofício na mão (bandeira da Folia, tambor, viola, estandarte, novelo/tear etc.).

@@ -48,7 +48,7 @@ function Visit({ place }: { place: Place }) {
 
   const right = question?.options[0];
   const qc = question ? questionClips(question) : null;
-  const shownText = stage === 'intro' ? enter.text : stage === 'ask' ? (question?.hook ?? question?.text ?? '') : react.say.text;
+  const shownText = stage === 'intro' ? enter.text : stage === 'ask' ? (qc?.ask.text ?? '') : react.say.text;
   /** O que o mestre fala em voz alta nesta etapa. */
   const voice: Clip[] = !qc
     ? []
@@ -60,17 +60,15 @@ function Visit({ place }: { place: Place }) {
   const { shown, done, finish } = useTypewriter(ready ? shownText : '', 28);
 
   useEffect(() => {
-    const t = setTimeout(() => setReady(true), 1100);
+    const t = setTimeout(() => {
+      setReady(true);
+      say([enterClip(master)], place.id);
+    }, 1100);
     return () => {
       clearTimeout(t);
       stopVoice();
     };
-  }, []);
-
-  useEffect(() => {
-    if (ready && question) say(voice, place.id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ready, stage, question]);
+  }, [master, place.id]);
 
   useEffect(() => {
     if (stage !== 'ask' || !question) return;
@@ -87,12 +85,13 @@ function Visit({ place }: { place: Place }) {
   const frame: MasterFrame = talking && stage === 'intro' ? (tick % 4 < 2 ? 'wave' : 'stand') : tick % 22 === 0 ? 'blink' : 'stand';
   const mood = stage === 'right' ? 'happy' : stage === 'wrong' ? 'think' : talking ? 'talk' : '';
 
-  if (!question || !right) return <Navigate to={back} replace />;
+  if (!question || !right || !qc) return <Navigate to={back} replace />;
 
   const start = () => {
     if (!done) return finish();
     sfx('pop');
     setStage('ask');
+    say([qc.ask], place.id);
   };
 
   const pick = (c: Choice) => {
@@ -100,21 +99,28 @@ function Visit({ place }: { place: Place }) {
     if (c.right) {
       setEarned(10);
       setPoints(addPoints(10));
-      setReact({ say: rightClip(master, roll(master.right.length)), title: master.win[roll(master.win.length)] });
+      const reaction = rightClip(master, roll(master.right.length));
+      setReact({ say: reaction, title: master.win[roll(master.win.length)] });
       setStage('right');
       sfx('ok');
+      say([reaction, qc.fact], place.id);
     } else {
       setEarned(0);
-      setReact({ say: wrongClip(master, roll(master.wrong.length)), title: master.oops[roll(master.oops.length)] });
+      const reaction = wrongClip(master, roll(master.wrong.length));
+      setReact({ say: reaction, title: master.oops[roll(master.oops.length)] });
       setStage('wrong');
       sfx('oops');
+      say([reaction, qc.fact], place.id);
     }
   };
 
   const another = () => {
     sfx('pop');
-    setQuestion(nextQuestion(place.id, question.id));
+    const next = nextQuestion(place.id, question.id);
+    setQuestion(next);
     setStage('ask');
+    if (next) say([questionClips(next).ask], place.id);
+    else stopVoice();
   };
 
   return (
@@ -179,7 +185,7 @@ function Visit({ place }: { place: Place }) {
               <MasterPortrait id={place.id} size={48} />
             </span>
             <p className="quiz-q">{question.text}</p>
-            <button className="quiz-listen" onClick={() => qc && say([qc.ask], place.id)} aria-label="Ouvir a pergunta" title="Ouvir a pergunta">
+            <button className="quiz-listen" onClick={() => say([qc.ask], place.id)} aria-label="Ouvir a pergunta" title="Ouvir a pergunta">
               🔊
             </button>
           </div>
@@ -223,8 +229,14 @@ function Visit({ place }: { place: Place }) {
               </>
             )}
             <div className="win-fact mz-fact">
-              <strong>{master.tell}</strong>
-              <p>{question.fact}</p>
+              <div>
+                <strong>{master.tell}</strong>
+                <p>{qc.fact.text}</p>
+                {question.spokenAnswer && <p>{question.fact}</p>}
+              </div>
+              <button className="quiz-listen" onClick={() => say([qc.fact], place.id)} aria-label="Ouvir a resposta" title="Ouvir a resposta">
+                🔊
+              </button>
             </div>
             <div className="kid-modal-actions">
               <button className="kid-btn" onClick={another} autoFocus>

@@ -73,12 +73,14 @@ function Visit({ place }: { place: CityPlace }) {
   const back = `/mapa/${cityOfPlace(place.id)}`;
   const Scene = SCENES[place.id] ?? PlaceScene;
   const time = useDayTime();
-  const [question, setQuestion] = useState(() => nextQuestion(place.id));
+  const [firstQuestion] = useState(() => nextQuestion(place.id));
+  const [question, setQuestion] = useState(firstQuestion);
   const choices = useMemo<Choice[]>(() => (question ? shuffle(question.options.map((o, i) => ({ ...o, right: i === 0 }))) : []), [question]);
   /** Opção errada que a criança marcou: a pergunta acaba e a resposta certa aparece. */
   const [wrong, setWrong] = useState<string | null>(null);
   const [popup, setPopup] = useState<'oops' | 'win' | null>(null);
   const [earned, setEarned] = useState(0);
+  const [feedback, setFeedback] = useState('');
   const [points, setPoints] = useState(getPoints);
   const [ready, setReady] = useState(false);
 
@@ -87,16 +89,15 @@ function Visit({ place }: { place: CityPlace }) {
   }, [place.id, question]);
 
   useEffect(() => {
-    const t = setTimeout(() => setReady(true), 1200);
+    const t = setTimeout(() => {
+      setReady(true);
+      if (firstQuestion) say([placeClips(place.id, firstQuestion).ask], POMBA);
+    }, 1200);
     return () => {
       clearTimeout(t);
       stopVoice();
     };
-  }, []);
-
-  useEffect(() => {
-    if (ready && question) say([placeClips(place.id, question).ask], POMBA);
-  }, [ready, question]);
+  }, [place.id, firstQuestion]);
 
   if (!question) return <Navigate to={back} replace />;
   const clips = placeClips(place.id, question);
@@ -105,11 +106,13 @@ function Visit({ place }: { place: CityPlace }) {
     if (popup || wrong) return;
     if (c.right) {
       const n = 10;
+      const reaction = POMBA_CLIPS.right;
       setEarned(n);
       setPoints(addPoints(n));
+      setFeedback(reaction.text);
       setPopup('win');
       sfx('ok');
-      say([POMBA_CLIPS.right, clips.fact], POMBA);
+      say([reaction, clips.fact], POMBA);
     } else {
       // Errou: a fala de erro (de um Mestre) e logo depois a resposta certa, sem tentar de novo.
       setWrong(c.text);
@@ -121,10 +124,19 @@ function Visit({ place }: { place: CityPlace }) {
 
   const another = () => {
     sfx('pop');
-    setQuestion(nextQuestion(place.id, question.id));
+    const next = nextQuestion(place.id, question.id);
+    setQuestion(next);
     setWrong(null);
     setPopup(null);
+    if (next) say([placeClips(place.id, next).ask], POMBA);
+    else stopVoice();
   };
+
+  const listenToFact = (
+    <button className="quiz-listen" onClick={() => say([clips.fact], POMBA)} aria-label="Ouvir a resposta" title="Ouvir a resposta">
+      🔊
+    </button>
+  );
 
   return (
     <div className={`visit time-${time}`}>
@@ -151,7 +163,7 @@ function Visit({ place }: { place: CityPlace }) {
             <span className="quiz-portrait">
               <GuideSprite size={44} />
             </span>
-            <p className="quiz-q">{question.text}</p>
+            <p className="quiz-q">{clips.ask.text}</p>
             <button className="quiz-listen" onClick={() => say([clips.ask], POMBA)} aria-label="Ouvir a pergunta" title="Ouvir a pergunta">
               🔊
             </button>
@@ -184,14 +196,17 @@ function Visit({ place }: { place: CityPlace }) {
             <GuideSprite className="kid-modal-dove" size={80} flying />
             <h2>Quase! 💪</h2>
             <div className="win-fact">
-              <strong>A resposta certa é:</strong>
-              <p>{question.fact}</p>
+              <div>
+                <strong>A resposta certa é:</strong>
+                <p>{clips.fact.text}</p>
+              </div>
+              {listenToFact}
             </div>
             <div className="kid-modal-actions">
               <button className="kid-btn" onClick={another} autoFocus>
                 Outra pergunta ▶
               </button>
-              <button className="kid-btn secondary" onClick={() => (sfx('pop'), setPopup(null))}>
+              <button className="kid-btn secondary" onClick={() => (stopVoice(), sfx('pop'), setPopup(null))}>
                 Ver no quadro
               </button>
             </div>
@@ -208,14 +223,17 @@ function Visit({ place }: { place: CityPlace }) {
               <PixelIcon name="star" size={52} />
               <PixelIcon name="star" size={34} />
             </div>
-            <h2>Parabéns!</h2>
+            <h2>{feedback}</h2>
             <p className="win-earned">
               +{earned} <PixelIcon name="star" size={26} />
             </p>
             <p className="win-total">Você já tem {points} estrelas!</p>
             <div className="win-fact">
-              <strong>Você sabia?</strong>
-              <p>{question.fact}</p>
+              <div>
+                <strong>Você sabia?</strong>
+                <p>{clips.fact.text}</p>
+              </div>
+              {listenToFact}
             </div>
             <div className="kid-modal-actions">
               <button className="kid-btn" onClick={another} autoFocus>

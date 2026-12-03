@@ -26,6 +26,8 @@ export interface Question {
   options: [Option, Option, Option];
   /** Curiosidade mostrada depois do acerto. */
   fact: string;
+  /** Resposta que a gravação diz antes da curiosidade escrita, quando são textos diferentes. */
+  spokenAnswer?: string;
 }
 
 export interface CityPlace extends Place {
@@ -287,7 +289,7 @@ const ALCIONE: Place = {
     room: 'Ateliê da Alcione',
     color: '#b8457a',
     soft: '#fbe3ee',
-    enter: 'Esse é o ateliê da Alcione Martins, a mestra da tecelagem manual! Ela faz tapetes, mantas, almofadas, bolsas, macramê e biojoias.',
+    enter: 'Você já ouviu falar da mestra Alcione Martins? Ela é uma artista que atua com tecidos, macramê e biojoias, utilizando barbantes, linhas, bucha e fibras naturais…',
     right: ['Isso mesmo! Que capricho! 🧶'],
     wrong: ['Quase! Vem ver no tear.'],
     win: ['Que capricho!', 'Acertou!', 'Lindo trabalho!'],
@@ -341,7 +343,7 @@ const JOAO: Place = {
     room: 'Casa da Charola',
     color: '#c0392b',
     soft: '#fde4e1',
-    enter: 'Oi! Essa é a casa do João de Assis, fundador da Charola de São Sebastião do bairro Sol Nascente!',
+    enter: 'Oi! Essa é a casa de João de Assis, fundador da Charola de São Sebastião, no bairro Sol Nascente.',
     right: ['Viva São Sebastião! Acertou! 🚩'],
     wrong: ['Quase! Escuta que eu explico.'],
     win: ['Viva!', 'Acertou!', 'Que beleza!'],
@@ -393,14 +395,14 @@ export const QUESTIONS: Record<string, Question[]> = {
   'alcione-martins': [
     {
       id: 'inspiracao',
-      hook: 'Onde a Alcione busca inspiração para as suas criações?',
+      hook: 'Você sabe quais referências a Alcione utiliza como fonte de inspiração nas suas criações?',
       text: 'Onde a Alcione busca inspiração para as suas criações?',
       options: [
         { text: 'Nas paisagens rurais e na Zona da Mata mineira', emoji: '🌄' },
         { text: 'Nas cidades mineiras', emoji: '🏙️' },
         { text: 'Nos animais da zona rural', emoji: '🐄' },
       ],
-      fact: 'Nas paisagens rurais e na Zona da Mata mineira!',
+      fact: 'Suas referências são paisagens rurais e a Zona da Mata mineira…',
     },
   ],
   'adalia-lobo': [
@@ -419,14 +421,14 @@ export const QUESTIONS: Record<string, Question[]> = {
   'joao-de-assis': [
     {
       id: 'elementos',
-      hook: 'Quais são os elementos da Charola?',
+      hook: 'Quais os elementos característicos da Charola?',
       text: 'Quais são os elementos da Charola?',
       options: [
         { text: 'Bandeira, cantores, músicos, mestre, contramestre e bastiões', emoji: '🚩' },
         { text: 'Peruca, vestidos e cantores', emoji: '👗' },
         { text: 'Atabaque, berimbau, corda e capoeiristas', emoji: '🪘' },
       ],
-      fact: 'Bandeira, cantores, músicos, mestre e contramestre. Em alguns lugares tem palhaços ou bastiões!',
+      fact: 'Bandeira, cantores, músicos, mestre e contramestre. Em algumas regiões, há palhaços ou bastiões.',
     },
   ],
   sektor: [
@@ -880,22 +882,26 @@ export function shuffle<T>(items: readonly T[]): T[] {
 /* ---- Voz e sons ---- */
 
 const MUTE_KEY = 'cidade:mudo';
+let mutedWithoutStorage = false;
 
 export function isMuted() {
   try {
-    return localStorage.getItem(MUTE_KEY) === '1';
+    const saved = localStorage.getItem(MUTE_KEY);
+    return saved === null ? mutedWithoutStorage : saved === '1';
   } catch {
-    return false;
+    return mutedWithoutStorage;
   }
 }
 
 export function setMuted(v: boolean) {
+  mutedWithoutStorage = v;
   try {
     localStorage.setItem(MUTE_KEY, v ? '1' : '0');
   } catch {
     /* ignorado */
   }
   if (v) stopVoice();
+  if (effectsGain && ctx) effectsGain.gain.setValueAtTime(v ? 0 : 1, ctx.currentTime);
 }
 
 /**
@@ -959,27 +965,29 @@ function tts(text: string, who: string, onEnd?: () => void) {
   u.pitch = style.pitch;
   const voice = pickVoice(heroGender() === 'menino' ? 'm' : 'f');
   if (voice) u.voice = voice;
-  if (onEnd) u.onend = onEnd;
+  if (onEnd) u.onend = u.onerror = onEnd;
   synth.speak(u);
 }
 
-let playing: HTMLAudioElement | null = null;
+let voiceAudio: HTMLAudioElement | null = null;
 let turn = 0;
 /** Gravações que não existem (não tenta baixar de novo). */
 const missing = new Set<string>();
 /** Formato que já funcionou para cada pasta de vozes: é o primeiro a tentar nas próximas falas dela. */
 const foundExt: Record<string, string> = {};
 
+function clearAudio(audio: HTMLAudioElement) {
+  audio.onended = audio.onerror = null;
+  audio.pause();
+  audio.removeAttribute('src');
+  audio.load();
+}
+
 /** Para qualquer fala em andamento (gravada ou do navegador). */
 export function stopVoice() {
   turn++;
-  if (playing) {
-    // Solta os avisos antes de pausar: a fala interrompida não pode passar por gravação que falta.
-    playing.onended = playing.onerror = null;
-    playing.pause();
-  }
-  playing = null;
-  window.speechSynthesis?.cancel();
+  if (voiceAudio?.hasAttribute('src')) clearAudio(voiceAudio);
+  if (typeof window !== 'undefined') window.speechSynthesis?.cancel();
 }
 
 /** Formatos aceitos para as gravações, na ordem em que o jogo procura (celular costuma gravar .m4a; WhatsApp, .opus). */
@@ -1009,7 +1017,8 @@ const VOZ_NAVEGADOR = false;
 /**
  * Fala uma sequência de trechos. Para cada trecho, toca a primeira que existir, na voz do personagem
  * da criança (public/vozes/<menina|menino>/...; veja lib/vozes.ts):
- *  1. a gravação de `who` (`id`) e, depois, as alternativas do trecho (`alts`, de outras pastas);
+ *  1. a gravação de `who` (`id`) e, depois, as alternativas do trecho (`alts`, de outras pastas).
+ *     Cada fala pode ter uma gravação comum aos dois personagens;
  *  2. a voz de IA das mesmas falas (public/vozes/ia/..., gerada por `npm run vozes-ia`), se VOZ_IA;
  *  3. por último, a voz do navegador, se VOZ_NAVEGADOR; senão, passa para o próximo trecho.
  */
@@ -1017,44 +1026,59 @@ export function say(parts: Clip[], who = 'narrador') {
   stopVoice();
   if (isMuted()) return;
   const mine = turn;
+  const gender = heroGender();
   const next = (i: number) => {
     if (mine !== turn || i >= parts.length) return;
     const { id, text, alts = [] } = parts[i];
     const speakIt = () => (VOZ_NAVEGADOR ? tts(text, who, () => next(i + 1)) : next(i + 1));
-    const g = heroGender();
-    const own = [...(id ? [{ who, id }] : []), ...alts].map((c) => `${g}/${c.who}/${c.id}`);
-    const keys = VOZ_IA ? [...own, ...own.map((k) => `ia/${k}`)] : own;
+    const paths = [...(id ? [{ who, id }] : []), ...alts].map((c) => `${c.who}/${c.id}`);
+    const keys = paths.flatMap((path) => [`${gender}/${path}`, `comum/${path}`]);
+    if (VOZ_IA) keys.push(...paths.map((path) => `ia/${gender}/${path}`));
     // Arquivos a tentar: pela lista, só os que existem; sem a lista, cada formato aceito (a IA é sempre .mp3).
     const list = audioList;
     const urls = list
       ? keys.filter((k) => list[k]).map((k) => `/vozes/${k}.${list[k]}`)
       : keys.flatMap((k) => {
           const folder = k.slice(0, k.lastIndexOf('/'));
-          const exts = k.startsWith('ia/') ? ['mp3'] : foundExt[folder] ? [foundExt[folder], ...AUDIO_EXT.filter((e) => e !== foundExt[folder])] : AUDIO_EXT;
+          const preferred = foundExt[folder];
+          const exts = k.startsWith('ia/') || k.startsWith('comum/')
+            ? ['mp3']
+            : preferred ? [preferred, ...AUDIO_EXT.filter((e) => e !== preferred)] : AUDIO_EXT;
           return exts.map((e) => `/vozes/${k}.${e}`);
         });
     const tryUrl = (j: number) => {
       if (mine !== turn) return;
       if (j >= urls.length) return speakIt();
       const url = urls[j];
-      if (missing.has(url)) return tryUrl(j + 1);
-      const audio = new Audio(url);
-      playing = audio;
-      let failed = false;
+      if (!list && missing.has(url)) return tryUrl(j + 1);
+      // Reutiliza o elemento autorizado pelo toque do jogador também no restante da sequência.
+      const audio = (voiceAudio ??= new Audio());
+      let finished = false;
+      const finish = () => {
+        if (finished || mine !== turn) return false;
+        finished = true;
+        audio.onended = audio.onerror = null;
+        return true;
+      };
       const fail = () => {
-        if (failed || mine !== turn) return;
-        failed = true;
-        missing.add(url);
+        if (!finish()) return;
+        clearAudio(audio);
+        if (!list) missing.add(url);
         tryUrl(j + 1);
       };
-      audio.onended = () => next(i + 1);
+      audio.src = url;
+      audio.onended = () => { if (finish()) next(i + 1); };
       audio.onerror = fail;
       audio.play().then(
-        () => (foundExt[url.slice('/vozes/'.length, url.lastIndexOf('/'))] = url.slice(url.lastIndexOf('.') + 1)),
+        () => {
+          if (!finished && mine === turn) foundExt[url.slice('/vozes/'.length, url.lastIndexOf('/'))] = url.slice(url.lastIndexOf('.') + 1);
+        },
         (e: unknown) => {
           // Navegador bloqueou o som antes do primeiro toque (NotAllowed) ou a fala foi
           // interrompida por outra (Abort): a gravação existe, não é para cair na voz do navegador.
-          if (!(e instanceof DOMException && (e.name === 'NotAllowedError' || e.name === 'AbortError'))) fail();
+          if (e instanceof DOMException && (e.name === 'NotAllowedError' || e.name === 'AbortError')) {
+            if (finish()) clearAudio(audio);
+          } else fail();
         },
       );
     };
@@ -1069,6 +1093,7 @@ export function speak(text: string, who = 'narrador') {
 }
 
 let ctx: AudioContext | null = null;
+let effectsGain: GainNode | null = null;
 
 export type Sfx = 'ok' | 'oops' | 'pop' | 'bell' | 'splash' | 'rustle' | 'chirp' | 'honk' | 'clang' | 'zap' | 'whir' | 'creak' | 'apito' | 'tictac' | 'ribbit' | 'plim' | 'palmas' | 'musica' | 'zurro';
 
@@ -1100,6 +1125,11 @@ export function sfx(kind: Sfx) {
   if (isMuted()) return;
   try {
     ctx ??= new AudioContext();
+    if (!effectsGain) {
+      effectsGain = ctx.createGain();
+      effectsGain.connect(ctx.destination);
+    }
+    const output = effectsGain;
     const { notes, step, wave, vol, tail = 1.6 } = SOUNDS[kind];
     const detune = kind === 'ok' || kind === 'oops' ? 1 : 0.92 + Math.random() * 0.16;
     notes.forEach((f, i) => {
@@ -1110,7 +1140,7 @@ export function sfx(kind: Sfx) {
       const t = ctx!.currentTime + i * step;
       g.gain.setValueAtTime(vol, t);
       g.gain.exponentialRampToValueAtTime(0.001, t + step * tail);
-      o.connect(g).connect(ctx!.destination);
+      o.connect(g).connect(output);
       o.start(t);
       o.stop(t + step * tail + 0.05);
     });

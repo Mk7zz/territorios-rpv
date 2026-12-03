@@ -272,28 +272,73 @@ function BarbosasTop({ time }: { time: DayTime }) {
   );
 }
 
-/** Itamarati: a Cachoeira Poeira d'Água descendo a serra, com a névoa e o arco-íris que aparece e some. */
+/** Copa redonda em pixel (linhas de 1 de altura), para as árvores desenhadas à mão no chão e na serra. */
+function pixelBlob(key: string, cx: number, cy: number, r: number, fill: string) {
+  const out: ReactNode[] = [];
+  const n = Math.ceil(r);
+  for (let j = -n; j < n; j++) {
+    const m = j + 0.5;
+    const hw = Math.round(Math.sqrt(Math.max(0, r * r - m * m)) * 2) / 2;
+    if (hw > 0) out.push(<rect key={`${key}:${j}`} x={cx - hw} y={cy + j} width={hw * 2} height={1} fill={fill} />);
+  }
+  return out;
+}
+
+/**
+ * Itamarati: a Cachoeira Poeira d'Água no alto da serra, como na foto: o paredão de granito que vai
+ * abrindo morro abaixo, os véus de água escorrendo pela pedra, a mata fechada nas beiradas, a névoa
+ * lá embaixo e o arco-íris que aparece e some.
+ */
 function FallsSkyline({ time }: { time: DayTime }) {
   const night = time === 'night';
+  const dusk = time === 'dusk';
   const [x, top] = FALLS;
   const bottom = 44;
-  const water = night ? '#5a8fa8' : '#d8f2fa';
-  const rock = night ? '#355a4a' : '#7a8a78';
-  // O paredão de pedra vai abrindo morro abaixo, sempre dentro da encosta.
-  const cliff = Array.from({ length: bottom - top - 4 }, (_, i) => {
+  const water = night ? '#6f9fb8' : '#e8f8fc';
+  const rock = night ? '#3e5a52' : dusk ? '#8a7f86' : '#a3a397';
+  const rockL = night ? '#4a6860' : dusk ? '#a0939a' : '#bdbcb0';
+  const rockD = night ? '#304a42' : dusk ? '#6f6670' : '#85857a';
+  const leaf = night ? ['#123a28', '#184a31', '#0c2e1f'] : dusk ? ['#4a6a48', '#5a7a52', '#3a5a3a'] : ['#2a7f45', '#4caf5a', '#1f6b3f'];
+  // O paredão vai abrindo morro abaixo, sempre dentro da encosta.
+  const rows = Array.from({ length: bottom - top - 4 }, (_, i) => {
     const y = top + 4 + i;
-    const hw = Math.min(2 + i * 0.35, ((y - top) / 0.8) * 0.75);
-    return <rect key={i} x={x - hw} y={y} width={hw * 2} height={1} fill={rock} />;
+    return { y, hw: Math.round(Math.min(2.5 + i * 0.42, (y - top) * 1.1) * 2) / 2 };
   });
+  // Copas da mata nas beiradas da pedra (uma de cada lado, a cada três linhas)
+  const crowns = rows.filter((_, i) => i % 3 === 1).flatMap(({ y, hw }, i) => [
+    { cx: x - hw - 1.5, cy: y + (i % 2), k: i % 3 },
+    { cx: x + hw + 1.5, cy: y + 1 - (i % 2), k: (i + 1) % 3 },
+  ]);
+  const veils = [
+    [-1, top + 5, -4, 1.6],
+    [0.5, top + 5, 1, 1.3],
+    [2, top + 10, 6, 1.2],
+  ];
   return (
     <g>
-      {cliff}
-      <rect x={x - 1.5} y={top + 5} width={3} height={bottom - top - 5} fill={water} />
-      <rect x={x - 2.5} y={top + 16} width={5} height={bottom - top - 16} fill={water} />
-      {Array.from({ length: 3 }, (_, i) => (
-        <rect key={i} className="w-fall" x={x - 1.5 + i * 1.4} y={top + 5} width={0.7} height={6} fill="#ffffff" style={{ animationDelay: `${-i * 0.4}s`, animationDuration: '1.4s' }} />
+      {crowns.map(({ cx, cy, k }, i) => (
+        <g key={`c${i}`}>
+          {pixelBlob(`co${i}`, cx, cy, 2.8, leaf[2])}
+          {pixelBlob(`cf${i}`, cx, cy, 2.2, leaf[k === 1 ? 1 : 0])}
+        </g>
       ))}
-      {[-5, -1, 3, 6].map((d, i) => (
+      {rows.map(({ y, hw }) => (
+        <g key={y}>
+          <rect x={x - hw} y={y} width={hw * 2} height={1} fill={rock} />
+          <rect x={x - hw} y={y} width={Math.round(hw * 0.8) / 2} height={1} fill={rockL} />
+          <rect x={x + hw * 0.55} y={y} width={Math.round(hw * 0.9) / 2} height={1} fill={rockD} />
+        </g>
+      ))}
+      {veils.map(([a, y0, c, w], i) => (
+        <g key={`v${i}`}>
+          <polygon points={`${x + a - 0.9},${y0} ${x + a + 0.9},${y0} ${x + c + w + 1.1},${bottom} ${x + c - w - 1.1},${bottom}`} fill={rockD} opacity={0.6} />
+          <polygon points={`${x + a - 0.4},${y0} ${x + a + 0.4},${y0} ${x + c + w},${bottom} ${x + c - w},${bottom}`} fill={water} opacity={0.92} />
+          {[0, 0.45].map((t, j) => (
+            <rect key={j} className="w-fall" x={x + a + (c - a) * t - 0.35} y={y0 + (bottom - y0) * t} width={0.7} height={5} fill="#ffffff" style={{ animationDelay: `${-(i * 0.4 + j * 0.6)}s`, animationDuration: '1.5s' }} />
+          ))}
+        </g>
+      ))}
+      {[-6, -2, 2, 6].map((d, i) => (
         <circle key={d} className="w-mist" cx={x + d} cy={bottom - 1} r={2.6} fill="#ffffff" opacity={0.5} style={{ animationDelay: `${-i * 0.6}s` }} />
       ))}
       {time === 'day' && (
@@ -307,6 +352,68 @@ function FallsSkyline({ time }: { time: DayTime }) {
   );
 }
 
+/** Itamarati: a ilhota no meio da represa, com a primavera florida de rosa e umas pedras na beira. */
+function LakeIsland({ x, y }: { x: number; y: number }) {
+  const dots = [
+    [-2.5, -7],
+    [0.5, -8.5],
+    [2, -6],
+    [-1, -5],
+    [3, -8],
+    [-3.5, -5.5],
+    [1, -3.8],
+  ];
+  return (
+    <g>
+      <ellipse cx={x} cy={y + 0.5} rx={8} ry={3} fill="#0e8f8c" />
+      <ellipse cx={x} cy={y} rx={7} ry={2.5} fill="#d9c48a" />
+      <ellipse cx={x} cy={y - 0.4} rx={5.5} ry={1.8} fill="#5aa845" />
+      <rect x={x + 3.5} y={y - 0.5} width={2} height={1.5} fill="#8d897e" />
+      <rect x={x - 6} y={y} width={1.5} height={1} fill="#8d897e" />
+      <rect x={x - 0.5} y={y - 4} width={1.2} height={4} fill="#6b4423" />
+      {pixelBlob('io', x, y - 6.5, 4.6, '#7a2a52')}
+      {pixelBlob('if', x, y - 6.5, 4, '#2f8a3a')}
+      {pixelBlob('ih', x - 1, y - 7.5, 2, '#4caf50')}
+      {dots.map(([dx, dy], i) => (
+        <rect key={i} x={x + dx} y={y + dy} width={1} height={1} fill={i % 3 ? '#e0559a' : '#f58ab8'} />
+      ))}
+      <rect x={x - 9} y={y + 1.5} width={4} height={0.5} fill="#7fd8d4" />
+      <rect x={x + 5} y={y + 2} width={5} height={0.5} fill="#7fd8d4" />
+    </g>
+  );
+}
+
+/** Itamarati: a barragem da represa, de concreto, com as comportas, as casinhas das máquinas e a água descendo para o rio. */
+function Dam({ x, y }: { x: number; y: number }) {
+  return (
+    <g>
+      <rect x={x - 11} y={y - 3} width={22} height={6} fill="#1b2b33" />
+      <rect x={x - 10} y={y - 2} width={20} height={4} fill="#c9c3b2" />
+      <rect x={x - 10} y={y - 2} width={20} height={1} fill="#e2ddd0" />
+      <rect x={x - 10} y={y + 1.5} width={20} height={0.5} fill="#a8a290" />
+      {[-6.5, -1.5, 3.5].map((d) => (
+        <g key={d}>
+          <rect x={x + d - 0.5} y={y - 1} width={4} height={3} fill="#8a8476" />
+          <rect x={x + d} y={y - 0.5} width={3} height={2.5} fill="#3a4a52" />
+          <rect x={x + d} y={y + 1.2} width={3} height={0.8} fill="#e9fbff" opacity={0.8} />
+        </g>
+      ))}
+      {/* As casinhas das máquinas das comportas, brancas de telhado vermelho */}
+      {[x - 9, x + 6].map((hx) => (
+        <g key={hx}>
+          <rect x={hx - 0.5} y={y - 7} width={4} height={4.5} fill="#1b2b33" />
+          <rect x={hx} y={y - 5.5} width={3} height={2.5} fill="#f4f1e6" />
+          <rect x={hx - 0.5} y={y - 7} width={4} height={1.5} fill="#c0573e" />
+          <rect x={hx + 1} y={y - 4.6} width={1} height={1} fill="#4f6d7a" />
+        </g>
+      ))}
+      <rect x={x - 5} y={y - 3} width={11} height={0.5} fill="#5a5a5a" />
+      {[-5, -1, 3].map((d, i) => (
+        <rect key={d} className="w-fall" x={x + d + 0.5} y={y + 2} width={1} height={3} fill="#ffffff" style={{ animationDuration: '1.2s', animationDelay: `${-i * 0.37}s` }} />
+      ))}
+    </g>
+  );
+}
 /** Chão: grama, caminhos com pedrinhas, praça, rio, ponte e sombras das construções. */
 const Ground = memo(function Ground({ places, scenery, theme, geo }: { places: Place[]; scenery: Scenery; theme: CityTheme; geo: CityGeo }) {
   const { road, riverX, plaza, bridge } = geo;
@@ -476,13 +583,9 @@ const Ground = memo(function Ground({ places, scenery, theme, geo }: { places: P
                   <rect x={LAKE.cx + d} y={LAKE.cy + (i % 2 ? -7 : 5)} width={1} height={2} fill="#6b4423" />
                 </g>
               ))}
-              {/* Muro da barragem, de onde o rio sai, com a água espumando */}
-              <rect x={riverX(LAKE.cy + LAKE.ry) - 9} y={LAKE.cy + LAKE.ry - 2} width={18} height={4} fill="#1b2b33" />
-              <rect x={riverX(LAKE.cy + LAKE.ry) - 8} y={LAKE.cy + LAKE.ry - 1} width={16} height={2} fill="#b9b2a0" />
-              <rect x={riverX(LAKE.cy + LAKE.ry) - 8} y={LAKE.cy + LAKE.ry - 1} width={16} height={1} fill="#d8d2c2" />
-              {[-3, 0, 3].map((d) => (
-                <rect key={d} className="w-fall" x={riverX(LAKE.cy + LAKE.ry) + d} y={LAKE.cy + LAKE.ry + 2} width={1} height={3} fill="#ffffff" style={{ animationDuration: '1.2s', animationDelay: `${d * 0.13}s` }} />
-              ))}
+              {/* A ilhota com a primavera florida e a barragem, de onde o rio sai */}
+              <LakeIsland x={LAKE.cx - 20} y={LAKE.cy - 5} />
+              <Dam x={riverX(LAKE.cy + LAKE.ry)} y={LAKE.cy + LAKE.ry} />
               <WoodBridge bx={bx} y0={bridge.y0} y1={bridge.y1} />
             </>
           ) : (

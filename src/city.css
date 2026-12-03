@@ -326,7 +326,8 @@ button.visit-dove { left: 6%; top: 34%; background: none; border: 0; padding: 0;
 @keyframes star-hop { 50% { transform: translateY(-10px); } }
 .win-earned { display: inline-flex !important; align-items: center; gap: 6px; font-family: var(--font-pixel); font-size: 2rem !important; background: var(--accent); border: 3px solid var(--line); border-radius: 6px; padding: 2px 14px; animation: pop 0.6s steps(2) 3; }
 .win-total { color: #43585a; }
-.win-fact { text-align: left; background: #e2f6f5; border: 3px dashed #12a3a0; border-radius: 8px; padding: 10px 12px; }
+.win-fact { display: flex; align-items: center; gap: 8px; text-align: left; background: #e2f6f5; border: 3px dashed #12a3a0; border-radius: 8px; padding: 10px 12px; }
+.win-fact > div { flex: 1; min-width: 0; }
 .win-fact strong { display: block; font-family: var(--font-pixel); font-size: 1.2rem; color: #12a3a0; text-transform: uppercase; }
 .win-fact p { margin: 4px 0 0; font-size: 1.05rem; line-height: 1.35; }
 
@@ -445,6 +446,9 @@ button.visit-dove { left: 6%; top: 34%; background: none; border: 0; padding: 0;
 .cw-banner { transform-box: fill-box; transform-origin: 50% 0; animation: cw-banner 2.4s ease-in-out infinite alternate; }
 @keyframes cw-banner { from { transform: skewX(-7deg); } to { transform: skewX(7deg); } }
 .cw-uplight { animation: cw-uplight 6s steps(1) infinite; }
+/* Itamarati: o caiaque indo e voltando na represa */
+.cw-kayak { transform-box: fill-box; animation: cw-kayak 12s ease-in-out infinite alternate; }
+@keyframes cw-kayak { from { transform: translateX(-6px); } to { transform: translateX(10px); } }
 @keyframes cw-uplight { 0% { fill: #a05ad8; } 33% { fill: #3ad88a; } 66% { fill: #5a8ae8; } }
 
 /* Faixa de chegada: o nome da cidade entra e sai, como uma placa de estrada */
@@ -479,5 +483,5 @@ button.visit-dove { left: 6%; top: 34%; background: none; border: 0; padding: 0;
 .choice-meta { font-weight: 700; font-size: 0.95rem; opacity: 0.85; }
 .choice-go { align-self: center; margin-top: 6px; padding: 6px 18px; background: var(--city-c); color: #fff; border: 3px solid var(--line); border-radius: 8px; box-shadow: 0 3px 0 var(--line); font-weight: 800; font-size: 1.05rem; }
 @media (prefers-reduced-motion: reduce) {
-  .w-fall, .w-mist, .cw-rainbow, .cw-lightup, .cw-arrival, .choice-card, .pc-petal, .w-bell, .cw-flag, .cw-banner, .cw-uplight { animation: none !important; }
+  .w-fall, .w-mist, .cw-rainbow, .cw-lightup, .cw-arrival, .choice-card, .pc-petal, .w-bell, .cw-flag, .cw-banner, .cw-uplight, .cw-kayak { animation: none !important; }
 }

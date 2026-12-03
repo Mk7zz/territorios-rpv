@@ -111,7 +111,7 @@ export const CITIES: Record<CityId, CityConfig> = {
     color: '#1f8fb3',
     theme: { water: 'represa', skyline: 'cachoeira', ipe: '#f2c230', trees: 42, bird: 'garca' },
     intro: [
-      'Seja bem-vindo a Itamarati de Minas! Você entrou pelo Pórtico Zé Félix!',
+      'Seja bem-vindo a Itamarati de Minas! Você entrou pelo Pórtico Zé Felson!',
       'Olha lá no alto a Cachoeira Poeira d\'Água! E aqui em cima tem a represa, com o píer e as garças.',
       'O Mestre Carlinhos, o Seu Nerval e a Dona Wilma moram espalhados pela cidade. Vamos achar as casinhas deles?',
       'Cada resposta certa vale estrelas. Vamos conhecer a Usina Maurício?',
@@ -125,7 +125,7 @@ export const CITIES: Record<CityId, CityConfig> = {
       'Pruu! Vamos no píer ver a natureza? 🌳',
       'Pruu! A cachoeira faz poeira de água! 💦',
       'Pruu! A Rua Coberta é lugar de encontro! 🎉',
-      'Pruu! O Pórtico Zé Félix dá boas-vindas! 🤗',
+      'Pruu! O Pórtico Zé Felson dá boas-vindas! 🤗',
       'Pruu! Cada vez os Mestres do Saber moram num cantinho diferente! 🏡',
       'Pruu! Arraste o mapa para olhar a cidade! 🗺️',
     ],

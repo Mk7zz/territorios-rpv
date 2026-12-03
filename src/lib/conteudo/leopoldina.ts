@@ -133,7 +133,7 @@ const RENATA: Place = {
     room: 'Sala de ensaio da Renata',
     color: '#c0392b',
     soft: '#fde3df',
-    enter: 'Olá! Aqui mora a Renata, professora de artes e fundadora do Grupo Folclórico Assum Preto. O grupo dança, canta e conta a cultura brasileira!',
+    enter: 'Olá! Aqui mora Renata Lima e Arantes, professora de artes e fundadora do Grupo Folclórico Assum Preto. O grupo pesquisa, registra e divulga manifestações da cultura brasileira por meio de dança, música, poesia e linguagem cênica.',
     right: ['Isso! Que beleza, vamos dançar! 💃'],
     wrong: ['Quase! Vem que eu te conto.'],
     win: ['Que beleza!', 'Arrasou!', 'Bora dançar!'],
@@ -297,7 +297,8 @@ export const LEOPOLDINA_QUESTIONS: Record<string, Question[]> = {
         { text: 'Grupo de futebol', emoji: '⚽' },
         { text: 'Grupo de voo livre', emoji: '🪂' },
       ],
-      fact: 'Grupo de dança! Com música, poesia e teatro também.',
+      spokenAnswer: 'Grupo de dança!',
+      fact: 'Com música, poesia e teatro também.',
     },
   ],
   'amaury-perola-negra': [

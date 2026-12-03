@@ -1,20 +1,19 @@
 /**
  * Vozes gravadas por crianças: os Mestres do Saber e a Pomba, que narra os pontos focais.
  *
- * Toda fala é gravada duas vezes, por uma menina e por um menino: quem joga com personagem menina
- * ouve o jogo todo em vozes de menina; com personagem menino, em vozes de menino (lib/personagem.ts).
- * Cada fala tem um nome de arquivo fixo. Quando existe a gravação em
- * `web/public/vozes/<menina|menino>/<mestre>/<nome>.mp3` (ou .m4a, .opus, .ogg, .wav), o jogo toca ela; quando não existe,
- * lê o texto com a voz do navegador (feminina ou masculina). Dá para gravar aos poucos: o que ainda
- * não foi gravado continua funcionando.
+ * As variantes gravadas por menina e menino acompanham o personagem de quem joga.
+ * Uma gravação disponível para os dois fica em `public/vozes/comum/<personagem>/`.
+ * Cada fala tem um nome de arquivo fixo sob `public/vozes/<menina|menino>/<personagem>/`.
+ * Além de MP3, as variantes aceitam M4A, Opus, Ogg e WAV. As falas sem gravação continuam no texto.
  *
  * Por mestre: 1 fala de entrada, de acerto e de erro e, para cada pergunta dele, a pergunta e a
  * curiosidade. A Pomba (pasta `pomba`) tem uma pasta por ponto focal e, nela, a pergunta e a
  * resposta de cada pergunta (`pomba/<lugar>/pergunta-1`, `pomba/<lugar>/resposta-1`...). Acerto e
- * erro seguem um padrão em todo o jogo (PADRAO, abaixo).
+ * erro usam gravações próprias ou recorrem ao padrão dos Mestres do Saber (PADRAO, abaixo).
  * O roteiro sai de `npm run roteiro` (docs/ROTEIRO-VOZES.md). Mudou o texto, regrave.
  */
 import { CITY_INFO, MASTER_PLACES, QUESTIONS, RETIRED_MASTERS, type Question } from './cidade';
+import { heroGender } from './personagem';
 import type { Master, Place } from './world';
 
 /** Mestres com voz: os do mapa e os que saíram dele (as gravações deles continuam como padrão). */
@@ -39,7 +38,7 @@ export const wrongClip = (m: Master, k: number): Clip => ({ id: `erro-${k + 1}`,
 export function questionClips(q: Question) {
   return {
     ask: { id: `${q.id}-pergunta`, text: q.hook ?? q.text } as Clip,
-    fact: { id: `${q.id}-curiosidade`, text: q.fact } as Clip,
+    fact: { id: `${q.id}-curiosidade`, text: q.spokenAnswer ?? q.fact } as Clip,
   };
 }
 
@@ -52,6 +51,15 @@ export const POMBA = 'pomba';
  */
 const PADRAO = ['dona-rosa', 'sektor', 'seu-zico'];
 
+const POMBA_RIGHT: Clip = { id: 'acerto-1', text: 'Boa, você acertou!' };
+
+const POMBA_RIGHT_FOR_GIRL: readonly Clip[] = [
+  { id: 'acerto-2', text: 'Muito bem! Você está craque nessa aventura!' },
+  // No nome destas duas, "menina" é quem recebe o elogio.
+  { id: 'acerto-para-menina-1', text: 'Uau, você é muito esperta!' },
+  { id: 'acerto-para-menina-2', text: 'Aí sim, garota, você acertou!' },
+];
+
 function padraoAlts(kind: 'acerto' | 'erro') {
   return PADRAO.flatMap((who) => {
     const m = voiced(who).master!;
@@ -59,10 +67,11 @@ function padraoAlts(kind: 'acerto' | 'erro') {
   });
 }
 
-/** Falas comuns da Pomba em todos os pontos focais. Acerto e erro tocam o acerto/erro padrão. */
+/** Falas comuns da Pomba nos pontos focais. */
 export const POMBA_CLIPS = {
   get right(): Clip {
-    return { text: 'Parabéns! Você acertou!', alts: padraoAlts('acerto') };
+    const clips = heroGender() === 'menina' ? [POMBA_RIGHT, ...POMBA_RIGHT_FOR_GIRL] : [POMBA_RIGHT];
+    return { ...clips[Math.floor(Math.random() * clips.length)], alts: padraoAlts('acerto') };
   },
   get wrong(): Clip {
     return { text: 'Quase! Olha a resposta certa.', alts: padraoAlts('erro') };
@@ -84,6 +93,7 @@ export function placeClips(placeId: string, q: Question) {
 export function pombaClips(): { title: string; clips: Clip[] }[] {
   return [
     { title: 'Em todos os lugares', clips: [POMBA_CLIPS.tip] },
+    { title: 'Quando acerta', clips: [POMBA_RIGHT, ...POMBA_RIGHT_FOR_GIRL] },
     ...Object.values(CITY_INFO).map((p) => ({ title: `${p.title} (pasta \`pomba/${p.id}\`)`, clips: (QUESTIONS[p.id] ?? []).flatMap((q) => Object.values(placeClips(p.id, q))) })),
   ];
 }

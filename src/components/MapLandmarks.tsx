@@ -573,7 +573,8 @@ export function painelParts(p: Place, glass: string): HouseParts {
         <path d={`M${px0 + 20} ${y}L${px0 + pw} ${y - 11}L${px0 + pw} ${y - 5}L${px0 + 26} ${y}Z`} fill="#eef1f8" />
         {Array.from({ length: 10 }, (_, k) => R(px0 + k * 3, y - ph, 0.3, ph, '#1a3482', 0.35))}
         {Array.from({ length: 5 }, (_, k) => R(px0, y - 14 + k * 3, pw, 0.3, '#1a3482', 0.35))}
-        {Array.from({ length: 18 }, (_, k) => R(px0 + 1 + ((k * 7) % 28), y - 16 + ((k * 5) % 15), 0.5, 0.5, '#c8d4f2'))}
+        {/* 12 pintinhas: depois da 12ª o desenho se repete (mesmo lugar, mesma chave) */}
+        {Array.from({ length: 12 }, (_, k) => R(px0 + 1 + ((k * 7) % 28), y - 16 + ((k * 5) % 15), 0.5, 0.5, '#c8d4f2'))}
         {R(px0, y - ph, pw, 0.8, '#e9e4da')}
         {doves.map(([dx, dy, s], i) => {
           const cx = px0 + dx;

@@ -1,6 +1,6 @@
 /**
  * Itamarati de Minas: pontos focais, Mestres do Saber e perguntas (texto da equipe pedagógica, revisado).
- * No mapa: a criança entra pelo Pórtico Zé Félix (embaixo, no meio); a Rua Coberta fica no lugar da
+ * No mapa: a criança entra pelo Pórtico Zé Felson (embaixo, no meio); a Rua Coberta fica no lugar da
  * praça; no alto, a Usina Maurício e a represa com o píer; no canto esquerdo, a Cachoeira Poeira d'Água.
  */
 import type { CityPlace, Question } from '../cidade';
@@ -47,10 +47,10 @@ const PIER: CityPlace = {
 
 const PORTICO: CityPlace = {
   id: 'portico-ze-felix',
-  label: 'Pórtico Zé Félix',
-  title: 'Pórtico Zé Félix',
+  label: 'Pórtico Zé Felson',
+  title: 'Pórtico Zé Felson',
   hint: 'As boas-vindas da cidade',
-  intro: 'O Pórtico Zé Félix é um espaço que dá boas-vindas a quem chega a Itamarati de Minas, representando a identidade e o carinho da cidade por seus visitantes.',
+  intro: 'O Pórtico Zé Felson é um espaço que dá boas-vindas a quem chega a Itamarati de Minas, representando a identidade e o carinho da cidade por seus visitantes.',
   to: '/lugar/portico-ze-felix',
   icon: 'portal',
   kind: 'portico',
@@ -118,7 +118,7 @@ const NERVAL: Place = {
     room: 'Varanda do Seu Nerval',
     color: '#9a5a1e',
     soft: '#f8e6cf',
-    enter: 'Aqui é a casa do Seu Nerval, mestre violeiro! Ele está nos registros do projeto Violas de Minas, mas é mestre de verdade na viola!',
+    enter: 'Aqui é a casa do Seu Nerval, mestre e violeiro. Faz parte dos registros do projeto Violas de Minas, mas seu mestrado vai muito além dos papéis. Ele é um verdadeiro mestre da viola.',
     right: ['Ô beleza! Acertou! 🪕'],
     wrong: ['Uai, quase! Escuta só.'],
     win: ['Ô beleza!', 'Acertou, sô!', 'Que trem bão!'],
@@ -237,14 +237,15 @@ export const ITAMARATI_QUESTIONS: Record<string, Question[]> = {
   'seu-nerval': [
     {
       id: 'instrumento',
-      hook: 'Qual instrumento o Mestre Minerval toca na sua folia?',
-      text: 'Qual instrumento o Mestre Minerval toca na sua folia?',
+      hook: 'Qual instrumento o Mestre Nerval toca na sua folia?',
+      text: 'Qual instrumento o Mestre Nerval toca na sua folia?',
       options: [
         { text: 'Viola', emoji: '🪕' },
         { text: 'Tambor', emoji: '🥁' },
         { text: 'Violão', emoji: '🎸' },
       ],
-      fact: 'A viola! A viola caipira, com cordas duplas.',
+      spokenAnswer: 'Viola!',
+      fact: 'A viola caipira tem cordas duplas.',
     },
   ],
   'dona-wilma': [

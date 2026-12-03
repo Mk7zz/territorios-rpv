@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { shade } from '../lib/pixel';
 import type { Place } from '../lib/world';
+import { MiniText } from './Landmarks';
 import { Pot, roofSteps, roofTiles, Window, type HouseParts, type Part } from './MestreHouses';
 
 /*
@@ -15,7 +16,8 @@ import { Pot, roofSteps, roofTiles, Window, type HouseParts, type Part } from '.
  * - folia (Folia da Serra): o mastro alto com a bandeira da Folia de Reis, as fitas e a estrela;
  * - samba (Mestre Carlinhos): o barracão com bandeirinhas verde e branco, a estrela e o surdo;
  * - viola (Seu Nerval): a varanda com a cadeira de palha, a viola encostada e a fumaça do fogão;
- * - museu (Dona Wilma): a fachada de museu com frontão e colunas, a placa e as pedras brancas.
+ * - museu (Dona Wilma): a fachada branca com painéis azul-marinho e arabescos brancos, o frontão, a placa\r
+ *   e as pedras brancas.
  */
 
 const INK = '#1b2b33';
@@ -31,6 +33,8 @@ interface Style {
   flowers: string[];
   w?: number;
   rows?: number;
+  /** Distância da janela até a quina da parede (4 se não disser). */
+  win?: number;
 }
 
 const STYLES: Record<string, Style> = {
@@ -42,7 +46,7 @@ const STYLES: Record<string, Style> = {
   folia: { wall: '#bfe0f5', roof: '#b5523b', door: '#1f6fb3', flowers: ['#f2b705', '#d64545'] },
   samba: { wall: '#eef6ee', roof: '#3d8a5a', door: '#1f8a4c', flowers: ['#1f8a4c', '#ffffff'], w: 40, rows: 6 },
   viola: { wall: '#f1e3c4', roof: '#c4553a', door: '#2f7f8a', flowers: ['#d64545', '#f2b705'] },
-  museu: { wall: '#f4f2ea', roof: '#8a8f88', door: '#5b6fa8', flowers: ['#b48ae0', '#ffffff'], rows: 5 },
+  museu: { wall: '#f7f6f0', roof: '#8a8f88', door: '#26407a', flowers: ['#ffffff', '#b48ae0'], rows: 5, w: 46, win: 6 },
 };
 
 export function newHouseParts(p: Place, glass: string): HouseParts {
@@ -54,7 +58,7 @@ export function newHouseParts(p: Place, glass: string): HouseParts {
   const x0 = x - Math.round(w / 2);
   const top = y - 20;
   const trim = '#fbf7ee';
-  const windows = [x0 + 4, x0 + w - 11];
+  const windows = [x0 + (st.win ?? 4), x0 + w - 7 - (st.win ?? 4)];
   const museum = p.variant === 'museu';
   const body: Part[] = [[x0, top, w, 20, st.wall], [x0, y - 3, w, 3, shade(st.wall, -0.2)], ...(museum ? [] : roofSteps(x0, top, w, st.roof, rows))];
   const details: Part[] = [[x - 3, y - 13, 6, 13, st.door], ...windows.map((wx) => [wx, top + 5, 7, 7, trim] as Part)];
@@ -185,19 +189,51 @@ export function newHouseParts(p: Place, glass: string): HouseParts {
       break;
     }
     case 'museu': {
-      // Fachada de museu: frontão triangular, colunas brancas, a placa e as pedras brancas na frente.
+      // Museu Arte e Cultura Pedra Branca: a fachada branca com os painéis azul-marinho e os arabescos
+      // brancos (como na foto), o frontão com o tímpano azul, as pilastras, a porta azul de duas folhas,
+      // a plaquinha "MUSEU" e as pedras brancas na frente.
+      const navy = '#26407a';
+      const white = '#ffffff';
       const fx0 = x0 - 2;
       const fw = w + 4;
-      for (let i = 0; i < 7; i++) deco.push(R(fx0 + i * 2.6, top - 1 - i, fw - i * 5.2, 1, i % 2 ? '#e4e2dc' : '#f4f2ea'));
-      deco.push(R(fx0 - 1, top - 1, fw + 2, 1, INK, 0.5), R(x - 1.5, top - 5, 3, 2, '#5b6fa8'));
-      [x0 + 1, x0 + w - 4].forEach((cx) => deco.push(R(cx, top + 1, 3, 17, '#ffffff'), R(cx + 2, top + 1, 1, 17, '#d9d6ce'), R(cx - 0.5, top, 4, 1, '#d9d6ce')));
-      deco.push(R(x - 6, top + 1, 12, 3, '#5b6fa8'), R(x - 5, top + 2, 10, 1, '#e4e9f7'));
+      for (let i = 0; i < 9; i++) deco.push(R(fx0 + i * 2.6 - 0.5, top - 1.5 - i, fw - i * 5.2 + 1, 1.5, INK));
+      for (let i = 0; i < 9; i++) deco.push(R(fx0 + i * 2.6, top - 1 - i, fw - i * 5.2, 1, i % 2 ? '#e4e2dc' : '#f4f2ea'));
+      for (let i = 1; i < 7; i++) deco.push(R(fx0 + i * 2.6 + 4, top - 1 - i, fw - i * 5.2 - 8, 1, navy));
+      // Arabesco branco no tímpano
+      deco.push(R(x - 1.5, top - 5.5, 3, 1, white), R(x - 0.5, top - 4.5, 1, 2, white), R(x - 3.5, top - 4.5, 2, 1, white), R(x + 1.5, top - 4.5, 2, 1, white));
+      deco.push(R(x - 4.5, top - 3.5, 1, 1, white), R(x + 3.5, top - 3.5, 1, 1, white), R(x - 7.5, top - 2.5, 2, 0.6, white), R(x + 5.5, top - 2.5, 2, 0.6, white));
+      deco.push(R(fx0 - 1, top - 1, fw + 2, 1, INK, 0.5));
+      // Friso azul no alto da parede, com os pontinhos brancos
+      deco.push(R(x0 + 2, top + 0.5, w - 4, 1.6, navy));
+      for (let k = 0; k < 13; k++) deco.push(R(x0 + 3.5 + k * 3.2, top + 1, 1, 0.6, white));
+      // Painéis azul-marinho dos lados da porta: a moldura branca, as rosetas e os arabescos curvos
+      [x - 6.5, x + 3.5].forEach((px) => {
+        const cx = px + 1.5;
+        deco.push(R(px - 0.5, top + 3.5, 4, 14, INK), R(px, top + 4, 3, 13, navy));
+        deco.push(R(px + 0.4, top + 4.4, 2.2, 0.35, white), R(px + 0.4, top + 16.25, 2.2, 0.35, white), R(px + 0.4, top + 4.4, 0.35, 12.2, white), R(px + 2.25, top + 4.4, 0.35, 12.2, white));
+        [top + 7, top + 13.5].forEach((cy) => {
+          deco.push(R(cx - 0.4, cy - 0.4, 0.8, 0.8, white), R(cx - 0.3, cy - 1.5, 0.6, 0.7, white), R(cx - 0.3, cy + 0.8, 0.6, 0.7, white), R(cx - 1.2, cy - 0.3, 0.6, 0.6, white), R(cx + 0.6, cy - 0.3, 0.6, 0.6, white));
+        });
+        deco.push(<path key={`arab${px}`} d={`M${cx - 0.7} ${top + 9} q1.4 0.6 0 1.2 q-1.4 0.6 0 1.2 q1.4 0.6 0 1.2`} stroke={white} strokeWidth={0.35} fill="none" />);
+      });
+      // A porta de duas folhas com o arco branco em cima
+      deco.push(R(x - 4, y - 15.5, 8, 2, INK), R(x - 3.5, y - 15, 7, 1.5, white), R(x - 0.25, y - 13, 0.5, 13, white));
+      deco.push(R(x - 2, y - 10, 1, 0.5, white), R(x + 1, y - 10, 1, 0.5, white));
+      // Pilastras brancas nas quinas
+      [x0 + 0.5, x0 + w - 3.5].forEach((cx) => deco.push(R(cx, top + 1, 3, 17, white), R(cx + 2, top + 1, 1, 17, '#d9d6ce'), R(cx - 0.5, top, 4, 1, '#d9d6ce')));
+      // A plaquinha "MUSEU"
+      deco.push(R(x - 7, top + 0.5, 14, 4, INK), R(x - 6.5, top + 1, 13, 3, white));
+      deco.push(
+        <g key="mt" transform={`translate(${x - 5.25} ${top + 1.25}) scale(0.5)`}>
+          <MiniText text="MUSEU" x={0} y={0} fill={navy} />
+        </g>,
+      );
+      // As pedras brancas na frente
       [x0 - 4, x0 - 8, x0 + w + 4].forEach((sx, i) => deco.push(R(sx - 0.5, y - 3 - i, 4 + i, 3 + i, INK), R(sx, y - 2.5 - i, 3 + i, 2.5 + i, '#f4f4f0'), R(sx, y - 2.5 - i, 1, 1, '#ffffff')));
       sign = [x - 5, top - 18];
       break;
     }
   }
-
   if (night) deco.push(R(x - 6, y + 1, 12, 1, '#ffe9a8', 0.25));
 
   return {

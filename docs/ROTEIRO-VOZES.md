@@ -2,19 +2,19 @@
 
 > Gerado a partir do jogo (`npm run roteiro`). Não edite à mão: mude a fala no código e gere de novo.
 
-São 131 falas curtas, gravadas por crianças, e **cada uma é gravada duas vezes: por uma menina e por um menino**. No começo do jogo a criança monta o personagem dela; com personagem menina, o jogo inteiro (Pomba e Mestres) fala com as vozes de menina, e com personagem menino, com as de menino. Não precisa gravar tudo de uma vez: o que ainda não tiver gravação fica só no texto da tela, em silêncio.
+São 135 falas. As variantes gravadas por menina e menino acompanham o personagem no jogo. Quando a variante escolhida está ausente, o jogo pode usar uma gravação comum.
 
 ## Como gravar
 
 - **Um arquivo por fala**, com o nome exato da coluna "Arquivo" (ex.: `entrada.mp3`). Vale `.mp3`, `.m4a` (gravador do Windows e iPhone), `.opus` (áudio do WhatsApp), `.ogg` ou `.wav`.
 - A gravação da menina vai em `public/vozes/menina/<pasta>/` e a do menino em `public/vozes/menino/<pasta>/`. O nome da pasta aparece no título de cada personagem, abaixo.
 - **Pomba:** cada lugar tem a sua pasta dentro de `pomba` (ex.: `public/vozes/menina/pomba/ponte/`), com um áudio da pergunta (`pergunta-1`, `pergunta-2`...) e um da resposta certa (`resposta-1`, `resposta-2`...). O número é a ordem da pergunta no lugar.
-- **Acerto e erro nos lugares:** a Pomba não grava. O jogo toca uma das gravações de acerto ou de erro dos Mestres do Saber, na voz do personagem (menina ou menino).
+- **Acerto nos lugares.** A Pomba usa as gravações de acerto comuns. As falas chamadas `acerto-para-menina` se dirigem à personagem menina. O jogo também pode recorrer às gravações de acerto e erro dos Mestres do Saber.
 - Pode gravar no celular, num lugar silencioso, com o aparelho a um palmo da boca.
 - Fale **devagar e bem claro**: quem escuta também são crianças aprendendo a ler.
 - Deixe só um respiro de silêncio no começo e no fim. Se errar, grave a fala inteira de novo.
 - Enquanto uma fala não tem gravação, ela fica **em silêncio** (só o texto na tela). A voz de IA de todas as falas já está pronta em `public/vozes/ia/` e liga com `VOZ_IA = true` em `src/lib/cidade.ts`; a gravação da criança sempre passa na frente.
-- Os emojis foram tirados do roteiro. As colunas "Menina" e "Menino" mostram o que já está em cada pasta.
+- As colunas “Menina” e “Menino” mostram a gravação disponível para cada personagem. “Comum” indica um MP3 que ambos podem ouvir, na pasta `public/vozes/comum/`.
 
 ## Pomba (narradora dos lugares) (pasta `pomba`)
 
@@ -25,6 +25,15 @@ São 131 falas curtas, gravadas por crianças, e **cada uma é gravada duas veze
 | Arquivo | Fala | Menina | Menino |
 | --- | --- | --- | --- |
 | `dica.mp3` | Toque nas coisas para descobrir! |  |  |
+
+### Quando acerta
+
+| Arquivo | Fala | Menina | Menino |
+| --- | --- | --- | --- |
+| `acerto-1.mp3` | Boa, você acertou! | comum | comum |
+| `acerto-2.mp3` | Muito bem! Você está craque nessa aventura! | gravada |  |
+| `acerto-para-menina-1.mp3` | Uau, você é muito esperta! | gravada |  |
+| `acerto-para-menina-2.mp3` | Aí sim, garota, você acertou! | gravada |  |
 
 ### Praça Santa Rita (pasta `pomba/santa-rita`)
 
@@ -185,7 +194,7 @@ São 131 falas curtas, gravadas por crianças, e **cada uma é gravada duas veze
 | `pier-represa/pergunta-1.mp3` | O que podemos observar no píer? |  |  |
 | `pier-represa/resposta-1.mp3` | A natureza! A represa, as árvores e os bichos, bem de pertinho. |  |  |
 
-### Pórtico Zé Félix (pasta `pomba/portico-ze-felix`)
+### Pórtico Zé Felson (pasta `pomba/portico-ze-felix`)
 
 | Arquivo | Fala | Menina | Menino |
 | --- | --- | --- | --- |
@@ -207,7 +216,7 @@ São 131 falas curtas, gravadas por crianças, e **cada uma é gravada duas veze
 
 | Arquivo | Fala | Menina | Menino |
 | --- | --- | --- | --- |
-| `entrada.mp3` | Esse é o ateliê da Alcione Martins, a mestra da tecelagem manual! Ela faz tapetes, mantas, almofadas, bolsas, macramê e biojoias. |  |  |
+| `entrada.mp3` | Você já ouviu falar da mestra Alcione Martins? Ela é uma artista que atua com tecidos, macramê e biojoias, utilizando barbantes, linhas, bucha e fibras naturais… |  | gravada |
 
 ### Quando acerta
 
@@ -225,8 +234,8 @@ São 131 falas curtas, gravadas por crianças, e **cada uma é gravada duas veze
 
 | Arquivo | Fala | Menina | Menino |
 | --- | --- | --- | --- |
-| `inspiracao-pergunta.mp3` | Onde a Alcione busca inspiração para as suas criações? |  |  |
-| `inspiracao-curiosidade.mp3` | Nas paisagens rurais e na Zona da Mata mineira! |  |  |
+| `inspiracao-pergunta.mp3` | Você sabe quais referências a Alcione utiliza como fonte de inspiração nas suas criações? |  | gravada |
+| `inspiracao-curiosidade.mp3` | Suas referências são paisagens rurais e a Zona da Mata mineira… |  | gravada |
 
 ## Sektor · Cataguases (pasta `sektor`)
 
@@ -302,7 +311,7 @@ São 131 falas curtas, gravadas por crianças, e **cada uma é gravada duas veze
 
 | Arquivo | Fala | Menina | Menino |
 | --- | --- | --- | --- |
-| `entrada.mp3` | Oi! Essa é a casa do João de Assis, fundador da Charola de São Sebastião do bairro Sol Nascente! |  |  |
+| `entrada.mp3` | Oi! Essa é a casa de João de Assis, fundador da Charola de São Sebastião, no bairro Sol Nascente. | gravada | gravada |
 
 ### Quando acerta
 
@@ -320,8 +329,8 @@ São 131 falas curtas, gravadas por crianças, e **cada uma é gravada duas veze
 
 | Arquivo | Fala | Menina | Menino |
 | --- | --- | --- | --- |
-| `elementos-pergunta.mp3` | Quais são os elementos da Charola? |  |  |
-| `elementos-curiosidade.mp3` | Bandeira, cantores, músicos, mestre e contramestre. Em alguns lugares tem palhaços ou bastiões! |  |  |
+| `elementos-pergunta.mp3` | Quais os elementos característicos da Charola? | gravada | comum |
+| `elementos-curiosidade.mp3` | Bandeira, cantores, músicos, mestre e contramestre. Em algumas regiões, há palhaços ou bastiões. | gravada | gravada |
 
 ## Renata · Leopoldina (pasta `renata-assum-preto`)
 
@@ -331,7 +340,7 @@ São 131 falas curtas, gravadas por crianças, e **cada uma é gravada duas veze
 
 | Arquivo | Fala | Menina | Menino |
 | --- | --- | --- | --- |
-| `entrada.mp3` | Olá! Aqui mora a Renata, professora de artes e fundadora do Grupo Folclórico Assum Preto. O grupo dança, canta e conta a cultura brasileira! |  |  |
+| `entrada.mp3` | Olá! Aqui mora Renata Lima e Arantes, professora de artes e fundadora do Grupo Folclórico Assum Preto. O grupo pesquisa, registra e divulga manifestações da cultura brasileira por meio de dança, música, poesia e linguagem cênica. | gravada |  |
 
 ### Quando acerta
 
@@ -349,8 +358,8 @@ São 131 falas curtas, gravadas por crianças, e **cada uma é gravada duas veze
 
 | Arquivo | Fala | Menina | Menino |
 | --- | --- | --- | --- |
-| `grupo-pergunta.mp3` | O Grupo Assum Preto é um grupo de qual manifestação artística? |  |  |
-| `grupo-curiosidade.mp3` | Grupo de dança! Com música, poesia e teatro também. |  |  |
+| `grupo-pergunta.mp3` | O Grupo Assum Preto é um grupo de qual manifestação artística? | gravada |  |
+| `grupo-curiosidade.mp3` | Grupo de dança! | comum | comum |
 
 ## Amaury · Leopoldina (pasta `amaury-perola-negra`)
 
@@ -447,7 +456,7 @@ São 131 falas curtas, gravadas por crianças, e **cada uma é gravada duas veze
 
 | Arquivo | Fala | Menina | Menino |
 | --- | --- | --- | --- |
-| `entrada.mp3` | Aqui é a casa do Seu Nerval, mestre violeiro! Ele está nos registros do projeto Violas de Minas, mas é mestre de verdade na viola! |  |  |
+| `entrada.mp3` | Aqui é a casa do Seu Nerval, mestre e violeiro. Faz parte dos registros do projeto Violas de Minas, mas seu mestrado vai muito além dos papéis. Ele é um verdadeiro mestre da viola. | gravada |  |
 
 ### Quando acerta
 
@@ -465,8 +474,8 @@ São 131 falas curtas, gravadas por crianças, e **cada uma é gravada duas veze
 
 | Arquivo | Fala | Menina | Menino |
 | --- | --- | --- | --- |
-| `instrumento-pergunta.mp3` | Qual instrumento o Mestre Minerval toca na sua folia? |  |  |
-| `instrumento-curiosidade.mp3` | A viola! A viola caipira, com cordas duplas. |  |  |
+| `instrumento-pergunta.mp3` | Qual instrumento o Mestre Nerval toca na sua folia? | gravada |  |
+| `instrumento-curiosidade.mp3` | Viola! | comum | comum |
 
 ## Dona Wilma · Itamarati de Minas (pasta `dona-wilma`)
 
