@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Avatar, AVATAR_OPTIONS, AVATAR_PALETTES, AvatarSprite, SPRITE_H, SPRITE_W } from '../../components/Avatar';
 import { MenuBackdrop } from '../../components/MenuBackdrop';
+import { RpvPixelLogo } from '../../components/RpvLogo';
 import { sfx } from '../../lib/cidade';
 import { getHero, saveHero, STARTER, type Gender } from '../../lib/personagem';
 import type { AvatarConfig } from '../../lib/types';
@@ -108,6 +109,7 @@ export function HeroCreator() {
   return (
     <div className="start-screen hc-screen">
       <MenuBackdrop paused={leaving} />
+      <RpvPixelLogo className="menu-corner-logo" />
       <main className={`hc ${gender ? '' : 'hc-first'} ${party ? 'hc-out' : ''}`}>
         <h1 className="hc-title">{gender ? 'Monte seu personagem!' : 'Quem vai passear pela cidade?'}</h1>
 

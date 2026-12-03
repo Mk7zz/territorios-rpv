@@ -2,8 +2,9 @@ import type { ReactNode } from 'react';
 import { randomLook } from '../../components/CityWorld';
 import { Character } from '../../components/World';
 import { shade } from '../../lib/pixel';
+import { auto, b, Bench, Cypress, Flowers, Flyer, glass, hedge, Lamp, Pigeon, r, sh, shift, tiles, WavingFlag } from './sceneArt';
 import { FULL, GROUND_END, INK, PixelText } from './sceneKit';
-import { makeTownScene, type ArtProps, type Prop } from './TownScene';
+import { makeTownScene, type ArtProps } from './TownScene';
 
 /*
  * Cenas dos pontos focais de Leopoldina (veja TownScene.tsx). Cada uma redesenha o lugar de perto,
@@ -23,157 +24,6 @@ import { makeTownScene, type ArtProps, type Prop } from './TownScene';
  * - Torre da Cruz Queimada (Piacatuba): a torre branca de frisos azuis com relógio e sino, a cruz
  *   antiga, as velinhas, as fitas de promessa e os azulejos azuis.
  */
-
-const r = (x: number, y: number, w: number, h: number, fill: string, opacity?: number) => <rect key={`${x}:${y}:${w}:${h}:${fill}`} x={x} y={y} width={w} height={h} fill={fill} opacity={opacity} />;
-/** Retângulo com contorno escuro (estilo adesivo). */
-const b = (x: number, y: number, w: number, h: number, fill: string) => (
-  <g key={`b${x}:${y}:${w}:${h}`}>
-    <rect x={x - 1} y={y - 1} width={w + 2} height={h + 2} fill={INK} />
-    <rect x={x} y={y} width={w} height={h} fill={fill} />
-  </g>
-);
-const glass = (night: boolean, lit = false) => (night || lit ? '#ffd76a' : '#4f6d7a');
-/** Sombra (preto transparente): debaixo de telhados e cornijas, no lado escuro dos volumes e no chão. */
-const sh = (x: number, y: number, w: number, h: number, o = 0.16) => r(x, y, w, h, '#000000', o);
-/** Telhas: fileiras de traços curtos e desencontrados sobre um telhado em degraus. */
-function tiles(out: ReactNode[], x0: number, top: number, w: number, rows: number, dy: number, inset: number, c: string) {
-  for (let i = 0; i < rows; i++) {
-    const y = top - i * dy;
-    const x = x0 + i * inset;
-    const ww = w - i * inset * 2;
-    for (let k = (i % 2) * 2; k < ww - 1; k += 4) out.push(r(x + k, y, 0.8, dy, c));
-  }
-}
-/** Arbusto aparado (cerca viva) com florzinhas. */
-function hedge(out: ReactNode[], x: number, ground: number, w: number, flowers: string[] = []) {
-  out.push(b(x, ground - 6, w, 6, '#3a8a35'), r(x, ground - 6, w, 1.5, '#5aa84a'), sh(x, ground - 2, w, 2, 0.18));
-  for (let k = 0; k < w - 2; k += 5) out.push(r(x + 1 + k, ground - 4.5 + (k % 3), 1.5, 1.5, '#2f6b3a'));
-  flowers.forEach((c, i) => out.push(r(x + 2 + ((i * 7) % Math.max(3, w - 4)), ground - 7 + (i % 2), 2, 2, c)));
-}
-
-/** Reação que também acontece sozinha de tempos em tempos (a cada `every` segundos). */
-const auto = (t: number, every: number, offset = 0) => (t + offset) % every;
-
-/** Poste de luz antigo (aceso à noite ou quando tocado). */
-function Lamp({ x, ground, on }: { x: number; ground: number; on: boolean }) {
-  return (
-    <g>
-      {r(x - 1, ground - 30, 2, 30, '#2f3b42')}
-      {r(x - 2, ground - 2, 4, 2, '#2f3b42')}
-      {b(x - 3, ground - 37, 6, 6, on ? '#fff2b0' : '#dfe8e6')}
-      {r(x - 4, ground - 38, 8, 1, '#2f3b42')}
-      {on && <circle cx={x} cy={ground - 34} r={10} fill="url(#ts-glow)" />}
-    </g>
-  );
-}
-
-/** Banco de praça. */
-function Bench({ x, ground }: { x: number; ground: number }) {
-  return (
-    <g>
-      {r(x, ground - 7, 22, 2, '#7a4a25')}
-      {r(x, ground - 4, 22, 2, '#a0703e')}
-      {r(x + 2, ground - 2, 1, 2, '#2f3b42')}
-      {r(x + 19, ground - 2, 1, 2, '#2f3b42')}
-    </g>
-  );
-}
-
-/** Canteiro de flores. */
-function Flowers({ x, w, ground, colors, shake }: { x: number; w: number; ground: number; colors: string[]; shake?: boolean }) {
-  return (
-    <g className={shake ? 'cw-tree shake' : undefined}>
-      {r(x, ground - 3, w, 4, '#6b4423')}
-      {Array.from({ length: Math.floor(w / 3) }, (_, i) => (
-        <g key={i}>
-          {r(x + 1 + i * 3, ground - 6 - (i % 2), 1, 3, '#3a8a35')}
-          {r(x + i * 3, ground - 8 - (i % 2), 3, 2, colors[i % colors.length])}
-        </g>
-      ))}
-    </g>
-  );
-}
-
-/** Pombinha (de pé, ciscando ou voando). */
-function Pigeon({ x, y, fly, t }: { x: number; y: number; fly: number; t: number }) {
-  const up = fly > 0 ? Math.min(30, fly * 26) : 0;
-  const peck = fly <= 0 && Math.sin(t * 3 + x) > 0.7 ? 1 : 0;
-  return (
-    <g transform={`translate(${x} ${y - up})`}>
-      {r(-3, -3 + peck, 5, 3, '#a7b1b8')}
-      {r(1, -5 + peck * 2, 2, 2, '#a7b1b8')}
-      {r(3, -4 + peck * 2, 1, 1, '#e07a3c')}
-      {r(-4, -2, 2, 1, '#6f7b84')}
-      {fly > 0 && r(-3, Math.sin(t * 30) > 0 ? -6 : -1, 5, 1, '#6f7b84')}
-    </g>
-  );
-}
-
-/** Passarinho voando (de longe): duas asinhas que batem. */
-function Flyer({ x, y, t, c = '#3a4650' }: { x: number; y: number; t: number; c?: string }) {
-  const up = Math.sin(t * 14) > 0;
-  return (
-    <g transform={`translate(${x.toFixed(1)} ${y.toFixed(1)})`}>
-      {r(-0.5, 0, 1.5, 1, c)}
-      {r(-2.5, up ? -1 : 0.5, 2, 0.8, c)}
-      {r(1, up ? -1 : 0.5, 2, 0.8, c)}
-    </g>
-  );
-}
-
-/** Cipreste (fininho, alto, em forma de chama), que balança devagar. */
-function Cypress({ x, ground, h, t, shake }: { x: number; ground: number; h: number; t: number; shake: boolean }) {
-  const rows: ReactNode[] = [];
-  const sway = Math.sin(t * 0.9 + x) * 0.8 + (shake ? Math.sin(t * 30) * 1.5 : 0);
-  for (let k = 0; k < h; k += 2) {
-    const rel = k / h;
-    const hw = Math.max(1, 7 * Math.sin(Math.PI * (0.08 + rel * 0.62)));
-    const dx = sway * (1 - rel);
-    rows.push(
-      <g key={k}>
-        <rect x={x - hw - 1 + dx} y={ground - h + k - (k === 0 ? 1 : 0)} width={hw * 2 + 2} height={2 + (k === 0 ? 1 : 0)} fill={INK} />
-        <rect x={x - hw + dx} y={ground - h + k} width={hw * 2} height={2} fill="#2f6b3a" />
-        <rect x={x - hw + dx} y={ground - h + k} width={Math.max(0.5, hw * 0.6)} height={2} fill="#3f8a48" />
-        <rect x={x + hw * 0.4 + dx} y={ground - h + k} width={hw * 0.6} height={2} fill="#24552e" />
-      </g>,
-    );
-  }
-  return (
-    <g>
-      {rows}
-      {r(x - 1, ground - 3, 2, 3, '#6b4423')}
-    </g>
-  );
-}
-
-/** Bandeira em pixels que tremula (ondinha correndo pelas colunas). */
-function WavingFlag({ x, y, t, kind, fast }: { x: number; y: number; t: number; kind: 'brasil' | 'minas'; fast: boolean }) {
-  const cols: ReactNode[] = [];
-  const W = 16;
-  const H = 11;
-  const speed = fast ? 12 : 6;
-  for (let i = 0; i < W; i++) {
-    const dy = Math.sin(t * speed - i * 0.55) * (i / W) * 1.6;
-    const parts: ReactNode[] = [];
-    if (kind === 'brasil') {
-      parts.push(<rect key="g" x={0} y={0} width={1} height={H} fill="#2f9a4a" />);
-      const d = Math.abs(i - W / 2 + 0.5);
-      const half = Math.max(0, 4.2 - d * 0.62);
-      if (half > 0) parts.push(<rect key="y" x={0} y={H / 2 - half} width={1} height={half * 2} fill="#f2c200" />);
-      if (d < 2.6) parts.push(<rect key="b" x={0} y={H / 2 - (2.6 - d) * 0.9} width={1} height={(2.6 - d) * 1.8} fill="#1f4fa8" />);
-    } else {
-      parts.push(<rect key="w" x={0} y={0} width={1} height={H} fill="#ffffff" />);
-      const d = Math.abs(i - W / 2 + 0.5);
-      if (d < 3) parts.push(<rect key="t" x={0} y={3 + d} width={1} height={Math.max(0.6, 4 - d * 1.2)} fill="#d64545" />);
-    }
-    cols.push(
-      <g key={i} transform={`translate(${x + i} ${(y + dy).toFixed(2)})`}>
-        {parts}
-      </g>,
-    );
-  }
-  return <g>{cols}</g>;
-}
 
 /* ================= Catedral de São Sebastião ================= */
 
@@ -305,7 +155,6 @@ function CathedralArt({ t, night, since }: ArtProps) {
 
 /** A Catedral é alta: a cena toda desce um pouco para a cruz da torre caber na tela. */
 const CDY = 8;
-const shift = (props: Prop[], dy: number) => props.map((p) => ({ ...p, hit: { ...p.hit, y: p.hit.y + dy }, at: p.at && { ...p.at, y: p.at.y + dy } }));
 
 export const CatedralScene = makeTownScene({
   ground: CG + CDY,

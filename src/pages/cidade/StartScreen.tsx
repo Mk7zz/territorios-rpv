@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { MenuBackdrop, shuffleMenuCity } from '../../components/MenuBackdrop';
+import { RpvPixelLogo } from '../../components/RpvLogo';
 import { sfx } from '../../lib/cidade';
 import { APP_NAME, enterFullscreenOnTouch, TAGLINE, useCityTitle } from './CityHud';
 
@@ -32,6 +33,7 @@ export function StartScreen() {
     <div className="start-screen">
       <MenuBackdrop city={city} paused={leaving} />
       <main className="start-center">
+        <RpvPixelLogo className="start-rpv" />
         <p className="title-welcome">Sejam bem-vindos ao</p>
         <h1 className="title-logo start-title" aria-label={APP_NAME}>
           {/* Palavra por palavra: em telas estreitas o título quebra entre elas, nunca no meio. */}
