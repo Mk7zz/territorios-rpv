@@ -1,25 +1,17 @@
-import { memo, useMemo, type CSSProperties, type ReactNode } from 'react';
-import { tagRuns } from '../../components/MestreHouses';
+import { memo, useMemo, type ReactNode } from 'react';
 import { Pixels, type DayTime } from '../../components/Scene';
 import { fromAscii, outline, seeded, shade, toRuns } from '../../lib/pixel';
 import type { Place } from '../../lib/world';
-import { NEW_ROOMS } from './NewRooms';
+import { CATAGUASES_ROOMS } from './mestres/CataguasesRooms';
+import { ITAMARATI_ROOMS } from './mestres/ItamaratiRooms';
+import { LEOPOLDINA_ROOMS } from './mestres/LeopoldinaRooms';
+import { ROOM_HEIGHT, ROOM_WIDTH } from './mestres/roomArt';
 
-/*
- * O lado de dentro da casa de cada Mestre do Saber, em pixel arte (240×90 pixels lógicos).
- * - Cozinha mineira do Seu Zico: fogão a lenha com panela e coador de pano, filtro de barro,
- *   mesa com toalha xadrez e pão de queijo, gato dormindo.
- * - Estúdio do Sektor: muro de tijolo com grafite "HIP HOP", toca-discos girando, caixas de som
- *   pulsando no ritmo, luzes de palco, discos na parede e o tapete de breaking.
- * - Ateliê da Dona Rosa: papel de parede florido, quadro em ponto cruz, bastidores pendurados,
- *   máquina de costura, carretéis coloridos, cesta de novelos e gatinho brincando.
- * Em todos: luz do sol entrando pela janela e sombra onde a parede encontra o chão e o teto.
- * O Mestre aparece por cima, à esquerda; `fx` é o centro do enquadramento no celular em pé.
- */
+/* Cômodos dos primeiros Mestres do Saber e registro das casas dos três mapas. */
 
-export const VW = 240;
-export const VH = 90;
-export const FLOOR = 64;
+export const VW = ROOM_WIDTH;
+export const VH = ROOM_HEIGHT;
+const FLOOR = 64;
 const INK = '#1b2b33';
 
 export type R = [x: number, y: number, w: number, h: number, fill: string];
@@ -276,157 +268,6 @@ const Kitchen = memo(function Kitchen({ time }: { time: DayTime }) {
   );
 });
 
-/* ---- Estúdio do Sektor ---- */
-
-const HIPHOP = tagRuns('HIP HOP', ['#ffe27a', '#f2b705', '#ec6a8c', '#d64545', '#6b4fa0']);
-const LIGHT_C = ['#ec6a8c', '#12a3a0', '#f2b705', '#8cc63f'];
-
-const Studio = memo(function Studio({ time }: { time: DayTime }) {
-  const night = time === 'night';
-  const bricks = useMemo(() => {
-    const out: R[] = [];
-    for (let r = 0, y = 8; y < FLOOR; r++, y += 4) {
-      out.push([0, y + 3, VW, 1, '#5e2c24']);
-      for (let x = r % 2 ? 4 : 0; x < VW; x += 8) out.push([x, y, 1, 3, '#5e2c24']);
-      if (r % 2) out.push([(r * 37) % 220, y + 1, 3, 1, '#8f4a3d']);
-    }
-    return out;
-  }, []);
-  // Tijolos com tons diferentes, pra parede não ficar chapada.
-  const shades = useMemo(() => {
-    const rand = seeded(11);
-    const out: R[] = [];
-    for (let r = 0, y = 8; y < FLOOR; r++, y += 4)
-      for (let x = r % 2 ? 4 : 0; x < VW; x += 8) {
-        const k = rand();
-        if (k < 0.18) out.push([x + 1, y, 7, 3, '#86443a']);
-        else if (k < 0.3) out.push([x + 1, y, 7, 3, '#6b322a']);
-      }
-    return out;
-  }, []);
-  return (
-    <g>
-      {/* Parede de tijolo, teto escuro e neon */}
-      <rect width={VW} height={FLOOR} fill="#7a3b30" />
-      {rects(shades, 'bs')}
-      {rects(bricks, 'br')}
-      <rect width={VW} height={7} fill="#2a1f3d" />
-      <rect className="mz-neon" y={7} width={VW} height={1} fill="#ff6fd8" />
-      <rect className="mz-neon" y={8} width={VW} height={1} fill="#6be8ff" opacity={0.6} style={{ animationDelay: '-0.7s' }} />
-      {/* Muro grafitado: manchas de spray, letras HIP HOP, coroa e respingos */}
-      <g>
-        <path d="M58 22 L70 14 L96 18 L120 11 L150 16 L176 13 L184 26 L178 44 L150 48 L120 44 L92 49 L64 44 Z" fill="#2a1f3d" opacity={0.35} />
-        {disc(72, 32, 9, '#6b4fa0', 'g1')}
-        {disc(170, 28, 10, '#12a3a0', 'g2')}
-        {disc(118, 40, 7, '#ec6a8c', 'g3')}
-        {rects([[60, 40, 120, 3, '#12a3a0'], [62, 43, 2, 4, '#12a3a0'], [96, 43, 1, 6, '#12a3a0'], [140, 43, 2, 3, '#12a3a0'], [168, 43, 1, 5, '#12a3a0']], 'sp')}
-        <g transform="translate(71 18) scale(2.5)">
-          <Pixels runs={HIPHOP} />
-        </g>
-        {rects([[118, 9, 9, 3, '#f2b705'], [118, 7, 1, 2, '#f2b705'], [122, 6, 1, 3, '#f2b705'], [126, 7, 1, 2, '#f2b705'], [181, 18, 2, 2, '#ffffff'], [64, 18, 1, 1, '#ffffff'], [180, 36, 1, 1, '#ffe27a']], 'cr')}
-      </g>
-      {/* Discos de vinil na parede e pôster */}
-      {[18, 34].map((x, i) => (
-        <g key={x}>
-          {disc(x, 20, 6, INK, `v${i}`)}
-          {disc(x, 20, 5, '#2a2a2a', `w${i}`)}
-          {disc(x, 20, 2, i ? '#f2b705' : '#d64545', `l${i}`)}
-          <rect x={x - 3} y={16} width={2} height={1} fill="#5c5c5c" />
-        </g>
-      ))}
-      {box(14, 32, 26, 20, '#f2b705', 'poster')}
-      {rects([[16, 34, 22, 6, '#2a1f3d'], [18, 42, 3, 8, '#2a1f3d'], [23, 44, 12, 2, '#d64545'], [23, 48, 9, 1, '#2a1f3d'], [27, 35, 1, 4, '#ec6a8c'], [29, 36, 3, 2, '#ffffff']], 'po')}
-      {/* Prateleira com latas de spray */}
-      {box(196, 24, 34, 2, '#3c4a52', 'prat')}
-      {['#d64545', '#f2b705', '#12a3a0', '#ec6a8c', '#8cc63f', '#6b4fa0'].map((c, i) => (
-        <g key={c}>
-          {box(198 + i * 5, 17, 3, 7, c)}
-          <rect x={198 + i * 5} y={16} width={3} height={1} fill="#f4f4f4" />
-        </g>
-      ))}
-      {/* Chão de madeira escura e o tapete de breaking */}
-      <rect y={FLOOR} width={VW} height={VH - FLOOR} fill="#4a3426" />
-      {Array.from({ length: 4 }, (_, i) => (
-        <rect key={i} y={FLOOR + 3 + i * 7} width={VW} height={1} fill="#3a281d" />
-      ))}
-      <path d={`M74 ${FLOOR + 3} H170 L182 ${VH - 2} H62 Z`} fill="#c9ced2" />
-      <path d={`M74 ${FLOOR + 3} H170 L171 ${FLOOR + 5} H73 Z`} fill="#e9eef2" />
-      {rects([[68, 76, 108, 1, '#aeb4b8'], [64, 84, 116, 1, '#aeb4b8']], 'tp')}
-      <path d={`M74 ${FLOOR + 3} L62 ${VH - 2}`} stroke="#f2b705" strokeWidth={1} />
-      <path d={`M170 ${FLOOR + 3} L182 ${VH - 2}`} stroke="#f2b705" strokeWidth={1} />
-      {/* Pedestal com microfone */}
-      {rects([[128, 38, 1, 28, '#5c6970'], [124, 66, 9, 1, '#5c6970'], [126, 36, 4, 3, '#3c4a52'], [127, 35, 2, 1, '#9aa5ad']], 'mic')}
-      {/* Caixas de som (os falantes pulsam no ritmo) */}
-      {[150, 228].map((x, i) => (
-        <g key={x}>
-          {box(x, 28, 14, 36, '#1f1a24')}
-          <g className="mz-woofer" style={{ animationDelay: `${-i * 0.25}s` } as CSSProperties}>
-            {disc(x + 7, 50, 5, '#3c3646', `wo${i}`)}
-            {disc(x + 7, 50, 3, '#5c5470', `wi${i}`)}
-            {disc(x + 7, 50, 1, '#9aa5ad', `wc${i}`)}
-          </g>
-          {disc(x + 7, 36, 2, '#3c3646', `tw${i}`)}
-        </g>
-      ))}
-      {/* Mesa de DJ com dois toca-discos girando e o mixer */}
-      {box(168, 44, 56, 4, '#2a2a2a', 'tampo')}
-      {box(170, 48, 52, 16, '#3c4a52', 'frente')}
-      {rects([[172, 50, 48, 1, '#5c6970'], [190, 54, 12, 6, '#6b4fa0'], [192, 56, 8, 2, '#ffe27a']], 'dj')}
-      {[180, 212].map((cx, i) => (
-        <g key={cx}>
-          {rects([[cx - 9, 40, 18, 4, '#9aa5ad']], `tt${i}`)}
-          <g className="mz-spin" style={{ transformOrigin: `${cx}px 41px` }}>
-            {rects([[cx - 7, 40, 14, 2, '#1b1b1b'], [cx - 2, 40, 4, 2, i ? '#d64545' : '#12a3a0'], [cx + 3, 40, 2, 1, '#5c5c5c']], `rec${i}`)}
-          </g>
-          <rect x={cx + 6} y={37} width={1} height={4} fill="#cfd8dc" />
-        </g>
-      ))}
-      {rects([[193, 38, 6, 6, '#2a2a2a'], [194, 39, 1, 1, '#8cc63f'], [196, 39, 1, 1, '#f2b705'], [194, 41, 4, 1, '#ec6a8c']], 'mx')}
-      {/* Disco de ouro emoldurado */}
-      {box(184, 28, 10, 12, '#2a2a2a', 'ouro')}
-      {disc(189, 33, 3, '#f2b705', 'od')}
-      {rects([[189, 33, 1, 1, '#2a2a2a'], [187, 31, 1, 1, '#ffe27a'], [185, 38, 8, 1, '#f2b705']], 'oo')}
-      {/* Cabos da mesa até as caixas de som */}
-      <path d="M222 60 Q226 70 234 66" stroke={INK} strokeWidth={0.8} fill="none" />
-      <path d="M170 60 Q164 72 158 66" stroke={INK} strokeWidth={0.8} fill="none" />
-      {/* Caixote de discos no chão */}
-      {box(198, 68, 22, 10, '#d9a066', 'cx')}
-      {rects([[198, 71, 22, 1, '#a0703e'], [198, 74, 22, 1, '#a0703e'], [200, 64, 2, 4, '#1b1b1b'], [203, 63, 2, 5, '#1b1b1b'], [206, 64, 2, 4, '#d64545'], [209, 63, 2, 5, '#1b1b1b'], [212, 64, 2, 4, '#12a3a0'], [215, 63, 2, 5, '#1b1b1b']], 'cxd')}
-      {/* Fone em cima da mesa */}
-      {rects([[200, 41, 1, 2, INK], [204, 41, 1, 2, INK], [200, 40, 5, 1, INK]], 'fn')}
-      {/* Caixinha de som portátil e tênis no chão */}
-      {box(66, 66, 18, 10, '#3c4a52', 'boom')}
-      {disc(70, 71, 2, '#9aa5ad', 'b1')}
-      {disc(80, 71, 2, '#9aa5ad', 'b2')}
-      {rects([[73, 67, 4, 2, '#12a3a0'], [70, 64, 10, 1, INK], [70, 64, 1, 2, INK], [79, 64, 1, 2, INK]], 'bb')}
-      {rects([[100, 80, 6, 2, '#f4f4f4'], [99, 81, 1, 1, '#f4f4f4'], [101, 79, 3, 1, '#d64545'], [108, 81, 6, 2, '#f4f4f4'], [109, 80, 3, 1, '#d64545']], 'tn')}
-      {/* Luzes de palco varrendo o estúdio */}
-      {[96, 196].map((x, i) => (
-        <g key={x}>
-          <g className="mz-beam" style={{ transformOrigin: `${x}px 8px`, animationDelay: `${-i * 1.6}s` }}>
-            <path d={`M${x - 1} 9 L${x - 14} ${FLOOR + 10} H${x + 14} L${x + 1} 9 Z`} fill={LIGHT_C[i]} opacity={0.16} />
-          </g>
-          {rects([[x - 2, 7, 4, 3, '#2a2a2a'], [x - 1, 10, 2, 1, LIGHT_C[i]]], `lp${i}`)}
-        </g>
-      ))}
-      {/* Notinhas musicais saindo das caixas */}
-      <g className="mz-notes">
-        {[0, 1, 2].map((i) => (
-          <g key={i} style={{ animationDelay: `${-i * 0.9}s` }} fill={LIGHT_C[i]}>
-            <rect x={156 + i * 4} y={24} width={2} height={2} />
-            <rect x={157.5 + i * 4} y={20} width={1} height={4} />
-          </g>
-        ))}
-      </g>
-      {/* Poças de luz colorida no chão */}
-      <ellipse className="mz-pool" cx={96} cy={FLOOR + 12} rx={16} ry={3} fill={LIGHT_C[0]} opacity={0.18} />
-      <ellipse className="mz-pool" cx={196} cy={FLOOR + 12} rx={16} ry={3} fill={LIGHT_C[1]} opacity={0.18} style={{ animationDelay: '-1.6s' }} />
-      <Ambient />
-      {!night && <rect width={VW} height={VH} fill="#2a1f3d" opacity={0.08} />}
-    </g>
-  );
-});
-
 /* ---- Ateliê da Dona Rosa ---- */
 
 const STITCH = toRuns(
@@ -582,7 +423,8 @@ const Atelier = memo(function Atelier({ time }: { time: DayTime }) {
 /** Cômodo do mestre, o centro do enquadramento no celular em pé e a cor do chão (que continua embaixo do quiz). */
 export const ROOMS: Record<NonNullable<Place['variant']>, { fx: number; floor: string; Scene: (p: { time: DayTime }) => ReactNode }> = {
   roca: { fx: 150, floor: '#a24a35', Scene: Kitchen },
-  hiphop: { fx: 150, floor: '#3a281d', Scene: Studio },
   bordado: { fx: 150, floor: '#8a5a2b', Scene: Atelier },
-  ...NEW_ROOMS,
+  ...CATAGUASES_ROOMS,
+  ...LEOPOLDINA_ROOMS,
+  ...ITAMARATI_ROOMS,
 };

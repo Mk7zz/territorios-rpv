@@ -57,6 +57,8 @@ html, body { overscroll-behavior: none; }
 .visit.mz { --zh: clamp(150px, 44vh, 400px); --zx: max(4%, 14px); background: #7dbb45; }
 .mz-cloud { animation: mz-cloud linear infinite; }
 @keyframes mz-cloud { from { transform: translateX(-60px); } to { transform: translateX(260px); } }
+.mz-room-spark { animation: mz-room-spark 4s steps(3) infinite; }
+@keyframes mz-room-spark { 0%, 100% { opacity: 0.2; } 55% { opacity: 0.7; } }
 .mz-zico { position: absolute; z-index: 4; left: var(--zx); bottom: calc(var(--quiz-h) - 6px); height: var(--zh); width: calc(var(--zh) * var(--zr, 0.667)); padding: 0; background: none; border: 0; cursor: pointer; animation: mz-in 1s steps(8) both; }
 .mz-zico svg { position: relative; display: block; width: 100%; height: 100%; image-rendering: pixelated; filter: drop-shadow(0 6px 0 rgba(0, 0, 0, 0.18)); }
 .mz-glow { position: absolute; left: -20%; right: -20%; bottom: -4%; height: 26%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 226, 122, 0.85), rgba(255, 226, 122, 0)); animation: mz-glow 2.4s ease-in-out infinite; }
@@ -114,6 +116,7 @@ html, body { overscroll-behavior: none; }
 @keyframes w-light { 50% { opacity: 0.35; } }
 
 @media (max-width: 560px) {
+  .visit.mz { --zh: clamp(138px, 31dvh, 250px); --zx: max(3%, 12px); }
   .visit.mz { --zh: clamp(120px, 26vh, 200px); }
   .mz-bubble { bottom: calc(var(--quiz-h) + var(--zh) * 0.45); }
   .mz-bubble p { font-size: 0.98rem; }
@@ -332,6 +335,7 @@ button.visit-dove { left: 6%; top: 34%; background: none; border: 0; padding: 0;
 .win-fact p { margin: 4px 0 0; font-size: 1.05rem; line-height: 1.35; }
 
 @media (prefers-reduced-motion: reduce) {
+  .mz-room-spark { animation: none; }
   .city-stage.entering, .w-smoke rect, .start-tagline, .cw-featured, .mz-cloud, .mz-steam rect, .mz-fire, .mz-tail, .mz-neon, .mz-woofer, .mz-spin, .mz-beam, .mz-notes > g, .mz-roll, .w-light, .mz-zico, .mz-zico svg, .mz-glow, .mz-bubble, .mz-modal-zico svg, .mz-talk .kid-btn.mz-go, .cw-sway, .cw-tree, .start-play, .visit-scene, .visit-dove, .quiz, .ps-drag, .ps-found-list span, .ps-ray, .ps-canopy, .pn-streak, .quiz-opt, .kid-modal, .win-stars .px-icon { animation: none !important; }
   .city-flash { animation-duration: 0.3s; }
 }
@@ -348,6 +352,38 @@ button.visit-dove { left: 6%; top: 34%; background: none; border: 0; padding: 0;
 .mz-pool { animation: mz-pool 2.4s ease-in-out infinite alternate; }
 @keyframes mz-pool { to { opacity: 0.06; } }
 @media (prefers-reduced-motion: reduce) { .mz-peek, .mz-pool { animation: none !important; } }
+/* Interior dos Mestres: poeira no feixe da janela, bichos dormindo e ciscando, brilhos, música */
+.mz-mote { animation: mz-mote 6s ease-in-out infinite; }
+@keyframes mz-mote { 0%, 100% { opacity: 0; transform: translate(0, 0); } 30% { opacity: 0.9; } 55% { opacity: 0.6; transform: translate(2px, -3px); } 85% { opacity: 0; transform: translate(3px, -1px); } }
+.mz-breathe { transform-box: fill-box; transform-origin: 50% 100%; animation: mz-breathe 3.6s steps(2) infinite; }
+@keyframes mz-breathe { 50% { transform: scaleY(1.09); } }
+.mz-zzz > g { animation: mz-zzz 3.6s linear infinite; opacity: 0; }
+@keyframes mz-zzz { 0% { transform: translate(0, 0); opacity: 0; } 20% { opacity: 0.95; } 100% { transform: translate(6px, -12px); opacity: 0; } }
+.mz-moth { animation: mz-moth 3.4s steps(14) infinite; }
+@keyframes mz-moth { 0%, 100% { transform: translate(-5px, 14px); } 20% { transform: translate(9px, 12px); } 40% { transform: translate(12px, 18px); } 60% { transform: translate(3px, 21px); } 80% { transform: translate(-8px, 17px); } }
+.mz-flap { transform-box: fill-box; transform-origin: 50% 50%; animation: mz-flap 0.2s steps(2) infinite; }
+@keyframes mz-flap { 50% { transform: scaleX(0.34); } }
+.mz-hop { animation: mz-hop 4.6s steps(1) infinite; }
+@keyframes mz-hop { 0%, 58% { transform: none; } 60% { transform: translateY(-2px); } 63% { transform: none; } 66% { transform: translateY(-2px); } 69%, 100% { transform: none; } }
+.mz-fa { animation: mz-fa 3.8s steps(1) infinite; }
+.mz-fb { opacity: 0; animation: mz-fb 3.8s steps(1) infinite; }
+@keyframes mz-fa { 0% { opacity: 1; } 64% { opacity: 0; } 72% { opacity: 1; } 78% { opacity: 0; } 86%, 100% { opacity: 1; } }
+@keyframes mz-fb { 0% { opacity: 0; } 64% { opacity: 1; } 72% { opacity: 0; } 78% { opacity: 1; } 86%, 100% { opacity: 0; } }
+.mz-twinkle { transform-box: fill-box; transform-origin: 50% 50%; animation: mz-twinkle 2.8s steps(3) infinite; }
+@keyframes mz-twinkle { 0%, 55%, 100% { opacity: 0; transform: scale(0.4); } 75% { opacity: 1; transform: scale(1); } }
+.mz-firefly { animation: mz-firefly 4s ease-in-out infinite; }
+@keyframes mz-firefly { 0%, 100% { opacity: 0; transform: translate(0, 0); } 25% { opacity: 1; } 50% { opacity: 0.85; transform: translate(4px, -3px); } 75% { opacity: 0; transform: translate(7px, 1px); } }
+.mz-confetti { animation: mz-confetti 6s linear infinite; }
+@keyframes mz-confetti { 0% { opacity: 0; transform: translate(0, 0); } 8% { opacity: 1; } 25% { transform: translate(2px, 14px); } 50% { transform: translate(-1px, 28px); } 75% { transform: translate(2px, 42px); } 92% { opacity: 1; } 100% { opacity: 0; transform: translate(0, 56px); } }
+.mz-eq { transform-box: fill-box; transform-origin: 50% 100%; animation: mz-eq 0.5s steps(3) infinite alternate; }
+@keyframes mz-eq { from { transform: scaleY(0.2); } to { transform: scaleY(1); } }
+.mz-shuttle { animation: mz-shuttle 3.4s ease-in-out infinite alternate; }
+@keyframes mz-shuttle { from { transform: translateX(0); } to { transform: translateX(var(--d, 30px)); } }
+.mz-pendulum { transform-box: fill-box; transform-origin: 50% 0; animation: mz-pendulum 2s ease-in-out infinite alternate; }
+@keyframes mz-pendulum { from { transform: rotate(-9deg); } to { transform: rotate(9deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .mz-mote, .mz-breathe, .mz-zzz > g, .mz-moth, .mz-flap, .mz-hop, .mz-fa, .mz-fb, .mz-twinkle, .mz-firefly, .mz-confetti, .mz-eq, .mz-shuttle, .mz-pendulum { animation: none !important; }
+}
 
 /* ---- Criação de personagem (/personagem) ---- */
 .hc { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom)); overflow-y: auto; font-family: 'Nunito Sans', var(--font); color: var(--line); }

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { Link, Navigate, useParams } from 'react-router';
 import { useTypewriter } from '../../components/Dialogue';
 import { MasterPixels, MasterPortrait, masterHeight, type MasterFrame } from '../../components/Mestres';
@@ -124,7 +124,7 @@ function Visit({ place }: { place: Place }) {
   };
 
   return (
-    <div className={`visit mz mz-${place.variant ?? 'roca'} time-${time}`} style={{ '--mz-c': master.color, '--mz-soft': master.soft, '--zr': 16 / masterHeight(place.id), background: ROOMS[place.variant ?? 'roca'].floor } as CSSProperties}>
+    <div className={`visit mz mz-${place.variant ?? 'roca'} time-${time}`} style={{ '--mz-c': master.color, '--mz-soft': master.soft, '--zr': 16 / masterHeight(place.id), background: backdrop(ROOMS[place.variant ?? 'roca'].floor, time) } as CSSProperties}>
       <div className="visit-scene">
         <Room place={place} time={time} />
       </div>
@@ -253,18 +253,44 @@ function Visit({ place }: { place: Place }) {
   );
 }
 
-/** O cômodo do mestre; no celular em pé, a câmera aproxima no centro da cena. */
+/**
+ * O piso que continua abaixo da sala recebe as mesmas camadas de luz do cenário (o tom da hora,
+ * o escuro da noite e os cantos sombreados), para não aparecer uma emenda entre os dois.
+ */
+function backdrop(floor: string, time: DayTime) {
+  const layer = (rgba: string) => `linear-gradient(${rgba}, ${rgba})`;
+  const layers =
+    time === 'night'
+      ? ['rgba(18, 10, 24, 0.14)', 'rgba(12, 11, 34, 0.3)', 'rgba(23, 23, 52, 0.24)']
+      : time === 'dusk'
+        ? ['rgba(18, 10, 24, 0.09)', 'rgba(243, 151, 101, 0.09)']
+        : ['rgba(18, 10, 24, 0.08)'];
+  return [...layers.map(layer), floor].join(', ');
+}
+
+/** A câmera do interior mantém o objeto principal em quadro nas telas estreitas. */
 function Room({ place, time }: { place: Place; time: DayTime }) {
   const room = ROOMS[place.variant ?? 'roca'];
-  const [portrait, setPortrait] = useState(() => window.matchMedia('(orientation: portrait)').matches);
+  const art = useRef<SVGSVGElement>(null);
+  const [aspect, setAspect] = useState(VW / VH);
   useEffect(() => {
-    const mq = window.matchMedia('(orientation: portrait)');
-    const f = () => setPortrait(mq.matches);
-    mq.addEventListener('change', f);
-    return () => mq.removeEventListener('change', f);
+    if (!art.current) return;
+    const observer = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect;
+      if (height > 0) setAspect(width / height);
+    });
+    observer.observe(art.current);
+    return () => observer.disconnect();
   }, []);
+
+  const width = Math.max(1, Math.min(VW, Math.round(VH * aspect)));
+  const height = Math.max(1, Math.min(VH, Math.round(VW / aspect)));
+  const closeUp = Math.max(0, Math.min(1, (146 - width) / 65));
+  const focus = VW / 2 + (room.fx - VW / 2) * closeUp;
+  const left = Math.max(0, Math.min(VW - width, Math.round(focus - width / 2)));
+  const top = Math.max(VH - 24 - height, Math.round((VH - height) / 2));
   return (
-    <svg className="visit-art" viewBox={portrait ? `${room.fx - 60} 0 120 ${VH}` : `0 0 ${VW} ${VH}`} preserveAspectRatio="xMidYMax slice" shapeRendering="crispEdges" aria-hidden>
+    <svg ref={art} className="visit-art" viewBox={`${left} ${top} ${width} ${height}`} preserveAspectRatio="xMidYMid slice" shapeRendering="crispEdges" aria-hidden>
       <room.Scene time={time} />
     </svg>
   );
